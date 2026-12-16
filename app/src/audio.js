@@ -1,5 +1,5 @@
 /* محرّك الصوت: مقاطع mp3 جوّه التطبيق، وكلام الجهاز كخطة بديلة */
-import { AUDIO, AUDIO_DIR } from "./audioManifest.js";
+import { AUDIO, AUDIO_ALIAS, AUDIO_DIR } from "./audioManifest.js";
 
 let clipsReady = false;
 let available = 0;
@@ -117,7 +117,18 @@ export function speak(text) {
   }
 }
 
+function resolveKey(key) {
+  let k = key;
+  const seen = new Set();
+  while (AUDIO_ALIAS[k] && !seen.has(k)) {
+    seen.add(k);
+    k = AUDIO_ALIAS[k];
+  }
+  return k;
+}
+
 export function say(key, fallbackText) {
+  key = resolveKey(key);
   const entry = AUDIO[key];
   const text = (entry && entry.t) || fallbackText || "";
   if (clipsReady && entry) {
@@ -132,6 +143,7 @@ export function stopSequence() {
 }
 
 export function playSequence(keys, done) {
+  keys = keys.map(resolveKey);
   const token = ++seqToken;
   let i = 0;
   const step = () => {

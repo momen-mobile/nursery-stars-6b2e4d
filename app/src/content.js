@@ -546,5 +546,195 @@ const TYPE_PLAN = {
 // أول سؤالين في كل مستوى أسهل حاجة عشان يبدأ واثق
 const EASY_TYPES = ["color", "shape", "animalName"];
 
+/* ============================================================
+   المنيو، اليومية، والقرآن
+   ============================================================ */
 
-export { CONFIG, LEVEL_NAMES, LEVEL_HINTS, PRAISE, CORRECTION, COLORS, SHAPES, SHAPE_SVG, ANIMALS, COUNT_ITEMS, SAME_POOL, RELATED, CATEGORIES, OPPOSITE_PAIRS, HOT_COLD, ARABIC_LETTERS, FIRST_LETTER_WORDS, ENGLISH_LETTERS, NUM_WORDS, EN_COLORS, EN_NUMBERS, EN_OBJECTS, FACES, USE_OBJECTS, PERSONAL, SAY_IT, PREPOSITIONS, STORIES, MATCH_ASKS, MATCH_DONE, TYPE_PLAN, EASY_TYPES };
+const MENU_MEALS = [
+  {
+    id: "breakfast",
+    name: "الفطار",
+    emoji: "🌅",
+    items: [
+      { id: "egg", name: "بيضة مسلوقة", emoji: "🥚" },
+      { id: "omelette", name: "أومليت", emoji: "🍳" },
+      { id: "pancake", name: "بان كيك", emoji: "🥞" },
+      { id: "white_cheese", name: "جبنة بيضا", emoji: "🧀" },
+      { id: "triangle_cheese", name: "جبنة مثلثات", emoji: "🧈" },
+      { id: "toast", name: "توست", emoji: "🍞" },
+      { id: "jam", name: "مربى", emoji: "🍓" },
+      { id: "yoghurt", name: "زبادي", emoji: "🥛" },
+      { id: "honey", name: "عسل", emoji: "🍯" },
+    ],
+  },
+  {
+    id: "lunch",
+    name: "الغدا",
+    emoji: "🍲",
+    items: [
+      { id: "rice", name: "رز", emoji: "🍚" },
+      { id: "molokhia", name: "ملوخية", emoji: "🥬" },
+      { id: "peas", name: "بسلة", emoji: "🫛" },
+      { id: "pasta", name: "مكرونة", emoji: "🍝" },
+      { id: "koshary", name: "كشري", emoji: "🍛" },
+      { id: "potato", name: "بطاطس", emoji: "🍟" },
+      { id: "chicken", name: "فراخ", emoji: "🍗" },
+      { id: "soup", name: "شوربة", emoji: "🍜" },
+    ],
+  },
+  {
+    id: "dinner",
+    name: "العشا",
+    emoji: "🌙",
+    items: [
+      { id: "cheese_sandwich", name: "ساندوتش جبنة", emoji: "🥪" },
+      { id: "milk", name: "لبن", emoji: "🥛" },
+      { id: "fruit", name: "فاكهة", emoji: "🍎" },
+      { id: "biscuit", name: "بسكوت", emoji: "🍪" },
+      { id: "cornflakes", name: "كورن فليكس", emoji: "🥣" },
+      { id: "banana", name: "موزة", emoji: "🍌" },
+    ],
+  },
+  {
+    id: "sweets",
+    name: "حلو",
+    emoji: "🍰",
+    items: [
+      { id: "cake", name: "كيك", emoji: "🍰" },
+      { id: "chocolate", name: "شوكولاتة", emoji: "🍫" },
+      { id: "icecream", name: "آيس كريم", emoji: "🍨" },
+      { id: "mehalabeya", name: "مهلبية", emoji: "🍮" },
+      { id: "rice_pudding", name: "رز بلبن", emoji: "🍚" },
+    ],
+  },
+];
+
+const DAILY_STORIES = [
+  {
+    id: "wudu",
+    title: "الوضوء",
+    lines: [
+      { t: "بنقول بسم الله", e: "🤲" },
+      { t: "بنغسل إيدينا", e: "🖐️" },
+      { t: "بنتمضمض ونشم مية", e: "💧" },
+      { t: "بنغسل وشنا", e: "😊" },
+      { t: "بنغسل إيدينا للكوع", e: "🦾" },
+      { t: "بنمسح راسنا وودانّا", e: "👂" },
+      { t: "بنغسل رجلينا للكعب", e: "🦶" },
+    ],
+  },
+  {
+    id: "salah",
+    title: "الصلاة",
+    lines: [
+      { t: "بنستقبل القبلة", e: "🕋" },
+      { t: "بنقول الله أكبر", e: "🤲" },
+      { t: "بنقرا الفاتحة", e: "📖" },
+      { t: "بنركع ونقول سبحان ربي العظيم", e: "🙇" },
+      { t: "بنسجد ونقول سبحان ربي الأعلى", e: "🕌" },
+      { t: "وبعدين بنسلّم", e: "🤝" },
+    ],
+  },
+  {
+    id: "bath_in",
+    title: "دخول الحمام",
+    lines: [
+      { t: "بنقول الدعاء قبل ما ندخل", e: "🤲" },
+      { t: "بندخل برجلنا الشمال", e: "🚪" },
+      { t: "بنقعد ونخلص", e: "🚽" },
+    ],
+  },
+  {
+    id: "bath_out",
+    title: "الخروج من الحمام",
+    lines: [
+      { t: "بنخرج برجلنا اليمين", e: "🚪" },
+      { t: "بنقول غفرانك", e: "🤲" },
+      { t: "بنغسل إيدينا", e: "🧼" },
+    ],
+  },
+  {
+    id: "clothes_off",
+    title: "بنقلع هدومنا",
+    lines: [
+      { t: "بنقلع الجزمة الأول", e: "👟" },
+      { t: "بنقلع الشراب", e: "🧦" },
+      { t: "بنقلع التيشيرت", e: "👕" },
+      { t: "بنقلع البنطلون", e: "👖" },
+    ],
+  },
+  {
+    id: "clothes_away",
+    title: "بنرتب هدومنا",
+    lines: [
+      { t: "الهدوم النضيفة في الدولاب", e: "🧺" },
+      { t: "والهدوم الوسخة في سلة الغسيل", e: "🧼" },
+      { t: "وبنقفل الدولاب", e: "🚪" },
+    ],
+  },
+  {
+    id: "tidy_mum",
+    title: "بنلم مع ماما",
+    lines: [
+      { t: "بنلم اللعب مع ماما", e: "🧸" },
+      { t: "كل لعبة في مكانها", e: "📦" },
+      { t: "بنشكر ماما", e: "❤️" },
+    ],
+  },
+  {
+    id: "tidy_dad",
+    title: "بنلم مع بابا",
+    lines: [
+      { t: "بنلم اللعب مع بابا", e: "🧸" },
+      { t: "بنحطها في الصندوق", e: "📦" },
+      { t: "بنشكر بابا", e: "❤️" },
+    ],
+  },
+  {
+    id: "study_dad",
+    title: "بنذاكر مع بابا",
+    lines: [
+      { t: "بنجيب الكتاب", e: "📚" },
+      { t: "بنقعد مع بابا", e: "🪑" },
+      { t: "بنقرا ونلون", e: "🖍️" },
+      { t: "بنقفل الكتاب ونحطه مكانه", e: "📕" },
+    ],
+  },
+  {
+    id: "toys_away",
+    title: "بنلم اللعب",
+    lines: [
+      { t: "خلصنا لعب", e: "🧸" },
+      { t: "بنلم اللعب كلها", e: "🧩" },
+      { t: "بنحطها في الصندوق", e: "📦" },
+      { t: "والصندوق في مكانه", e: "✅" },
+    ],
+  },
+];
+
+const DUAS = [
+  { id: "before_food", title: "قبل الأكل", text: "بسم الله", e: "🍽️" },
+  { id: "after_food", title: "بعد الأكل", text: "الحمد لله", e: "🤲" },
+  { id: "bath_in", title: "دخول الحمام", text: "اللهم إني أعوذ بك من الخبث والخبائث", e: "🚪" },
+  { id: "bath_out", title: "الخروج من الحمام", text: "غفرانك", e: "🚿" },
+  { id: "sleep", title: "قبل النوم", text: "باسمك اللهم أموت وأحيا", e: "🌙" },
+  { id: "wake", title: "الاستيقاظ", text: "الحمد لله الذي أحيانا بعد ما أماتنا وإليه النشور", e: "🌞" },
+  { id: "home_in", title: "دخول البيت", text: "بسم الله ولجنا وبسم الله خرجنا وعلى الله ربنا توكلنا", e: "🏠" },
+  { id: "home_out", title: "الخروج من البيت", text: "بسم الله توكلت على الله ولا حول ولا قوة إلا بالله", e: "🚪" },
+];
+
+// التلاوة الحقيقية للشيخ محمد البنا — الملفات بتتحط في assets/quran/<رقم السورة>.mp3
+const QURAN_SURAHS = [
+  { n: 107, name: "سورة الماعون" },
+  { n: 108, name: "سورة الكوثر" },
+  { n: 109, name: "سورة الكافرون" },
+  { n: 110, name: "سورة النصر" },
+  { n: 111, name: "سورة المسد" },
+  { n: 112, name: "سورة الإخلاص" },
+  { n: 113, name: "سورة الفلق" },
+  { n: 114, name: "سورة الناس" },
+];
+const QURAN_DIR = "assets/quran/";
+
+
+export { CONFIG, LEVEL_NAMES, LEVEL_HINTS, PRAISE, CORRECTION, COLORS, SHAPES, SHAPE_SVG, ANIMALS, COUNT_ITEMS, SAME_POOL, RELATED, CATEGORIES, OPPOSITE_PAIRS, HOT_COLD, ARABIC_LETTERS, FIRST_LETTER_WORDS, ENGLISH_LETTERS, NUM_WORDS, EN_COLORS, EN_NUMBERS, EN_OBJECTS, FACES, USE_OBJECTS, PERSONAL, SAY_IT, PREPOSITIONS, STORIES, MATCH_ASKS, MATCH_DONE, TYPE_PLAN, EASY_TYPES, MENU_MEALS, DAILY_STORIES, DUAS, QURAN_SURAHS, QURAN_DIR };

@@ -377,3 +377,193 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .blob, .win-star { animation: none; }
 }
+
+/* ================= التابات ================= */
+.tabbar {
+  display: flex;
+  gap: clamp(6px, 1.6vmin, 14px);
+  width: 100%;
+  max-width: 620px;
+  justify-content: center;
+  margin-top: var(--space);
+}
+.tabbtn {
+  flex: 1 1 0;
+  min-width: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: #fff;
+  box-shadow: var(--shadow-card);
+  padding: clamp(8px, 1.8vmin, 14px) 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-family: inherit;
+  color: var(--ink);
+  cursor: pointer;
+}
+.tabicon { font-size: clamp(18px, 4.2vmin, 28px); }
+.tablabel { font-size: clamp(11px, 2.4vmin, 15px); font-weight: 700; }
+
+.tabpage-wrap { justify-content: flex-start; }
+.tabpage {
+  width: 100%;
+  max-width: 1080px;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 2vmin, 18px);
+  padding-bottom: var(--space);
+}
+.h3 { margin: 0; font-size: clamp(15px, 3.2vmin, 22px); color: var(--ink-soft); }
+.hint { margin: 0; color: var(--ink-soft); font-size: clamp(12px, 2.6vmin, 16px); }
+
+.meal {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: clamp(10px, 2vmin, 18px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.meal-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  background: #fff6e8;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-family: inherit;
+  font-size: clamp(15px, 3.2vmin, 21px);
+  font-weight: 800;
+  color: var(--ink);
+  cursor: pointer;
+  align-self: flex-start;
+}
+.meal-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; }
+.food {
+  border: 0.5vmin solid var(--card-line);
+  background: #fff;
+  border-radius: var(--radius-md);
+  padding: 8px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-family: inherit;
+  color: var(--ink);
+  cursor: pointer;
+  min-width: 0;
+}
+.food-emoji { font-size: clamp(26px, 6vmin, 40px); line-height: 1; }
+.food-name { font-size: clamp(11px, 2.6vmin, 15px); font-weight: 700; text-align: center; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
+.story-card, .dua-card {
+  border: 0.5vmin solid var(--card-line);
+  background: #fff;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-family: inherit;
+  color: var(--ink);
+  cursor: pointer;
+  min-width: 0;
+}
+.story-card-pic { font-size: clamp(28px, 6.4vmin, 44px); line-height: 1; }
+.story-card-title, .dua-title { font-size: clamp(12px, 2.8vmin, 17px); font-weight: 800; }
+.dua-text { font-size: clamp(10px, 2.4vmin, 14px); color: var(--ink-soft); text-align: center; }
+
+.reader { align-items: center; }
+.reader-top { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.reader-card {
+  width: 100%;
+  max-width: 620px;
+  background: #fff;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: clamp(16px, 3.6vmin, 30px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.reader-pic { font-size: clamp(56px, 16vmin, 120px); line-height: 1; }
+.reader-text { margin: 0; font-size: clamp(17px, 4.2vmin, 28px); font-weight: 800; text-align: center; }
+.reader-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.reader-count { font-size: clamp(12px, 2.6vmin, 16px); color: var(--ink-soft); }
+.cta[disabled] { opacity: 0.45; }
+
+.surah-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 0.5vmin solid var(--card-line);
+  background: #fff;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 12px 14px;
+  font-family: inherit;
+  color: var(--ink);
+  cursor: pointer;
+  min-width: 0;
+  position: relative;
+}
+.surah-card.playing { border-color: #9ad3a3; background: #f2fbf4; }
+.surah-num {
+  flex: 0 0 auto;
+  width: 34px; height: 34px; border-radius: 50%;
+  background: #fff3e0; display: grid; place-items: center;
+  font-weight: 800; font-size: 14px;
+}
+.surah-name { font-weight: 800; font-size: clamp(14px, 3vmin, 19px); }
+.surah-icon { margin-inline-start: auto; font-size: 18px; }
+.surah-missing { position: absolute; bottom: 4px; inset-inline-start: 14px; font-size: 10px; color: var(--ink-soft); }
+
+.quran-card {
+  width: 100%;
+  max-width: 720px;
+  background: #fff;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: clamp(14px, 3vmin, 26px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+.ayah {
+  margin: 0;
+  font-size: clamp(17px, 4vmin, 26px);
+  line-height: 2;
+  text-align: center;
+  color: var(--ink);
+}
+.quran-controls { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.progress {
+  width: min(100%, 420px);
+  height: 8px;
+  border-radius: 999px;
+  background: #f0e0c9;
+  overflow: hidden;
+}
+.progress span { display: block; height: 100%; background: var(--brand); transition: width 0.2s linear; }
+
+/* الشاشة بتظهر بأنيميشن CSS — مش معتمد على الجافاسكريبت */
+.screen-in {
+  animation: screenIn 0.26s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+}
+@keyframes screenIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.99); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .screen-in { animation: none; }
+}

@@ -1,28 +1,90 @@
-match_same	وصّل كل حاجة باللي زيها	q
-match_shadow	وصّل كل حاجة بظلها	q
-match_related	وصّل كل حاجة باللي بتروح معاها	q
-match_letter	وصّل كل حرف بالكلمة اللي بتبدأ بيه	q
-match_count	وصّل كل رقم بالعدد بتاعه	q
-match_done	شاطر يا تميم! خلصت التوصيل كله	praise
-name_w01	تفاحة	q
-name_w02	بطة	q
-name_w03	شمس	q
-name_w04	قمر	q
-name_w05	موزة	q
-name_w06	كتاب	q
-name_w07	جمل	q
-name_w08	سمكة	q
-name_w09	حصان	q
-name_w10	ديك	q
-name_w11	عصفورة	q
-name_w12	نحلة	q
-name_n1	واحد	q
-name_n2	اتنين	q
-name_n3	تلاتة	q
-name_n4	أربعة	q
-name_n5	خمسة	q
-name_n6	ستة	q
-name_n7	سبعة	q
-name_n8	تمانية	q
-name_n9	تسعة	q
-name_n10	عشرة	q
+menu_meal_breakfast	الفطار	q
+menu_egg	بيضة مسلوقة	q
+menu_omelette	أومليت	q
+menu_pancake	بان كيك	q
+menu_white_cheese	جبنة بيضا	q
+menu_triangle_cheese	جبنة مثلثات	q
+menu_toast	توست	q
+menu_jam	مربى	q
+menu_yoghurt	زبادي	q
+menu_honey	عسل	q
+menu_meal_lunch	الغدا	q
+menu_rice	رز	q
+menu_molokhia	ملوخية	q
+menu_peas	بسلة	q
+menu_pasta	مكرونة	q
+menu_koshary	كشري	q
+menu_potato	بطاطس	q
+menu_chicken	فراخ	q
+menu_soup	شوربة	q
+menu_meal_dinner	العشا	q
+menu_cheese_sandwich	ساندوتش جبنة	q
+menu_milk	لبن	q
+menu_fruit	فاكهة	q
+menu_biscuit	بسكوت	q
+menu_cornflakes	كورن فليكس	q
+menu_banana	موزة	q
+menu_meal_sweets	حلو	q
+menu_cake	كيك	q
+menu_chocolate	شوكولاتة	q
+menu_icecream	آيس كريم	q
+menu_mehalabeya	مهلبية	q
+menu_rice_pudding	رز بلبن	q
+daily_wudu_title	الوضوء	story
+daily_wudu_1	بنقول بسم الله	story
+daily_wudu_2	بنغسل إيدينا	story
+daily_wudu_3	بنتمضمض ونشم مية	story
+daily_wudu_4	بنغسل وشنا	story
+daily_wudu_5	بنغسل إيدينا للكوع	story
+daily_wudu_6	بنمسح راسنا وودانّا	story
+daily_wudu_7	بنغسل رجلينا للكعب	story
+daily_salah_title	الصلاة	story
+daily_salah_1	بنستقبل القبلة	story
+daily_salah_2	بنقول الله أكبر	story
+daily_salah_3	بنقرا الفاتحة	story
+daily_salah_4	بنركع ونقول سبحان ربي العظيم	story
+daily_salah_5	بنسجد ونقول سبحان ربي الأعلى	story
+daily_salah_6	وبعدين بنسلّم	story
+daily_bath_in_title	دخول الحمام	story
+daily_bath_in_1	بنقول الدعاء قبل ما ندخل	story
+daily_bath_in_2	بندخل برجلنا الشمال	story
+daily_bath_in_3	بنقعد ونخلص	story
+daily_bath_out_title	الخروج من الحمام	story
+daily_bath_out_1	بنخرج برجلنا اليمين	story
+daily_bath_out_2	بنقول غفرانك	story
+daily_bath_out_3	بنغسل إيدينا	story
+daily_clothes_off_title	بنقلع هدومنا	story
+daily_clothes_off_1	بنقلع الجزمة الأول	story
+daily_clothes_off_2	بنقلع الشراب	story
+daily_clothes_off_3	بنقلع التيشيرت	story
+daily_clothes_off_4	بنقلع البنطلون	story
+daily_clothes_away_title	بنرتب هدومنا	story
+daily_clothes_away_1	الهدوم النضيفة في الدولاب	story
+daily_clothes_away_2	والهدوم الوسخة في سلة الغسيل	story
+daily_clothes_away_3	وبنقفل الدولاب	story
+daily_tidy_mum_title	بنلم مع ماما	story
+daily_tidy_mum_1	بنلم اللعب مع ماما	story
+daily_tidy_mum_2	كل لعبة في مكانها	story
+daily_tidy_mum_3	بنشكر ماما	story
+daily_tidy_dad_title	بنلم مع بابا	story
+daily_tidy_dad_1	بنلم اللعب مع بابا	story
+daily_tidy_dad_2	بنحطها في الصندوق	story
+daily_tidy_dad_3	بنشكر بابا	story
+daily_study_dad_title	بنذاكر مع بابا	story
+daily_study_dad_1	بنجيب الكتاب	story
+daily_study_dad_2	بنقعد مع بابا	story
+daily_study_dad_3	بنقرا ونلون	story
+daily_study_dad_4	بنقفل الكتاب ونحطه مكانه	story
+daily_toys_away_title	بنلم اللعب	story
+daily_toys_away_1	خلصنا لعب	story
+daily_toys_away_2	بنلم اللعب كلها	story
+daily_toys_away_3	بنحطها في الصندوق	story
+daily_toys_away_4	والصندوق في مكانه	story
+dua_before_food	بسم الله	q
+dua_after_food	الحمد لله	q
+dua_bath_in	اللهم إني أعوذ بك من الخبث والخبائث	q
+dua_bath_out	غفرانك	q
+dua_sleep	باسمك اللهم أموت وأحيا	q
+dua_wake	الحمد لله الذي أحيانا بعد ما أماتنا وإليه النشور	q
+dua_home_in	بسم الله ولجنا وبسم الله خرجنا وعلى الله ربنا توكلنا	q
+dua_home_out	بسم الله توكلت على الله ولا حول ولا قوة إلا بالله	q

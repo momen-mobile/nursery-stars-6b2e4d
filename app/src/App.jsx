@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { newQuestion } from "./game.js";
 import { CONFIG, LEVEL_NAMES, LEVEL_HINTS, PRAISE, CORRECTION, MATCH_DONE, SHAPE_SVG } from "./content.js";
 import { say, playSequence, stopAll, unlockAudio, probeClips, sfx } from "./audio.js";
+import { TabBar, MenuTab, DailyTab, QuranTab } from "./tabs.jsx";
 
 const STORE = "tamim-stars-v2";
 const loadStars = () => {
@@ -43,7 +44,7 @@ function OptionFace({ o }) {
 }
 
 const pop = {
-  hidden: { opacity: 0, scale: 0.82, y: 14 },
+  hidden: { opacity: 1, scale: 0.98, y: 10 },
   show: (i) => ({
     opacity: 1, scale: 1, y: 0,
     transition: { delay: 0.04 * i, type: "spring", stiffness: 420, damping: 26 },
@@ -267,7 +268,21 @@ export default function App() {
   const [stars, setStars] = useState(loadStars);
   const [picked, setPicked] = useState(null);
   const [toast, setToast] = useState("");
+  const [tab, setTab] = useState(null);
   const timer = useRef(null);
+
+  // اختصارات للاختبار والمراجعة: ?tab=menu / ?level=2
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const t = params.get("tab");
+    const lv = parseInt(params.get("level") || "0", 10);
+    if (t) {
+      setTab(t);
+      setScreen("tab");
+    } else if (lv >= 1 && lv <= 6) {
+      startLevel(lv);
+    }
+  }, []);
 
   useEffect(() => {
     probeClips();
@@ -370,7 +385,7 @@ export default function App() {
       </div>
       <AnimatePresence mode="wait">
         {screen === "home" && (
-          <motion.section key="home" className="screen home" {...screenMotion}>
+          <motion.section key="home" className="screen home screen-in" >
             <h1 className="title">يلا نتعلم</h1>
             <motion.button
               className="photo"
@@ -397,11 +412,20 @@ export default function App() {
               {CONFIG.greeting}
             </motion.button>
             <Stars n={totalStars} />
+            <TabBar
+              onPick={(id) => {
+                if (id === "levels") setScreen("levels");
+                else {
+                  setTab(id);
+                  setScreen("tab");
+                }
+              }}
+            />
           </motion.section>
         )}
 
         {screen === "levels" && (
-          <motion.section key="levels" className="screen" {...screenMotion}>
+          <motion.section key="levels" className="screen screen-in" >
             <TopBar onHome={() => setScreen("home")} />
             <h2 className="h2">اختار المستوى</h2>
             <div className="levels">
@@ -432,7 +456,7 @@ export default function App() {
         )}
 
         {screen === "game" && q && (
-          <motion.section key="game" className="screen game" {...screenMotion}>
+          <motion.section key="game" className="screen game screen-in" >
             <TopBar
               onHome={() => {
                 stopAll();
@@ -504,8 +528,22 @@ export default function App() {
           </motion.section>
         )}
 
+        {screen === "tab" && (
+          <motion.section key="tab" className="screen tabpage-wrap screen-in" >
+            <div className="topbar">
+              <motion.button className="icon" whileTap={{ scale: 0.9 }} onClick={() => setScreen("home")} aria-label="رجوع">
+                ⌂
+              </motion.button>
+              <span className="icon ghost" />
+            </div>
+            {tab === "menu" && <MenuTab />}
+            {tab === "daily" && <DailyTab />}
+            {tab === "quran" && <QuranTab />}
+          </motion.section>
+        )}
+
         {screen === "win" && (
-          <motion.section key="win" className="screen win" {...screenMotion}>
+          <motion.section key="win" className="screen win screen-in" >
             <Balloons />
             <motion.div
               className="win-card"
