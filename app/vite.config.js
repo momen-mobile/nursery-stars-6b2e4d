@@ -5,7 +5,8 @@ export default defineConfig({
   base: "./",
   plugins: [react()],
   build: {
-    outDir: "../docs",
+    outDir: "..",
+    emptyOutDir: false,
     assetsInlineLimit: 2048,
     target: "es2019",
   },
