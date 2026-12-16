@@ -413,7 +413,10 @@
       pr.then(function () {
         clipLog({ event: "play-ok", key: key });
       }).catch(function (err) {
-        clipLog({ event: "play-failed", key: key, err: (err && err.name) || String(err) });
+        var name = (err && err.name) || String(err);
+        clipLog({ event: "play-failed", key: key, err: name });
+        // AbortError = مقطع أحدث قطع ده، مش عطل: منرجعش لكلام الجهاز
+        if (name === "AbortError" || clips.current !== a) return;
         speak(entry.t || fallbackText);
       });
     }
@@ -1119,14 +1122,36 @@
     showToast(line);
     say("praise_" + (PRAISE.indexOf(line) + 1), line);
     renderProgress();
-    setTimeout(function () {
+    var advance = function () {
       state.locked = false;
       if (state.correct >= state.goal) {
         winLevel();
       } else {
         nextRound();
       }
-    }, 1250);
+    };
+    // لو مقطع المدح شغال، نستنى يخلص (بحد أقصى 2.6 ثانية) قبل السؤال اللي بعده
+    if (clips.current && !clips.current.paused && !clips.current.ended) {
+      whenClipEnds(2600, advance);
+    } else {
+      setTimeout(advance, 1250);
+    }
+  }
+
+  function whenClipEnds(maxMs, fn) {
+    var a = clips.current;
+    var fired = false;
+    var done = function () {
+      if (fired) return;
+      fired = true;
+      fn();
+    };
+    if (!a || a.paused || a.ended) {
+      setTimeout(done, 0);
+      return;
+    }
+    a.addEventListener("ended", done, { once: true });
+    setTimeout(done, maxMs);
   }
 
   function onWrong(el) {
@@ -1418,6 +1443,6 @@
         types: types,
       };
     },
-    version: "1.2.0",
+    version: "1.2.1",
   };
 })();
