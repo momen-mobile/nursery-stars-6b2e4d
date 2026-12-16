@@ -1,0 +1,74 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body>
+<iframe id="f" style="width:390px;height:844px;border:0"></iframe>
+<script>
+const f = document.getElementById('f'), sleep = ms => new Promise(r => setTimeout(r, ms));
+async function nav(qs) {
+  f.src = '../index.html' + (qs || '');
+  await new Promise(r => { let done = false; const go = () => { if (!done) { done = true; r(); } }; f.onload = go; setTimeout(go, 4000); });
+  for (let i = 0; i < 120 && !(f.contentDocument && f.contentDocument.querySelector('#root > *')); i++) await sleep(100);
+  await sleep(700);
+}
+const d = () => f.contentDocument;
+const log = () => f.contentWindow.__app.clipsInfo().log;
+const reqSince = n => log().slice(n).filter(e => e.event === 'request').map(e => e.key);
+const playedSince = n => log().slice(n).filter(e => e.event === 'playing').map(e => e.key);
+(async () => {
+  const out = { menu: [], story: null, dua: null, quran: null };
+  try {
+    // ---- menu
+    await nav('?tab=menu');
+    let meals = [...d().querySelectorAll('.meal')];
+    out.menuGroups = meals.map(m => m.querySelector('.meal-head').textContent.trim());
+    out.menuCounts = meals.map(m => m.querySelectorAll('.food').length);
+    for (const m of meals) {
+      const head = m.querySelector('.meal-head');
+      const items = m.querySelectorAll('.food');
+      const n0 = log().length;
+      if (items.length) { items[0].click(); await sleep(1400); }
+      out.menu.push({ group: head.textContent.trim(), item: items[0] ? items[0].textContent.trim() : null, req: reqSince(n0), played: playedSince(n0) });
+    }
+    // ---- daily story, page through to the end
+    await nav('?tab=daily');
+    let cards = d().querySelectorAll('.story-card');
+    out.storyCount = cards.length;
+    out.duaCount = d().querySelectorAll('.dua-card').length;
+    const n1 = log().length;
+    cards[0].click(); await sleep(1200);
+    const pages = [];
+    for (let p = 0; p < 14; p++) {
+      pages.push({ pic: !!d().querySelector('.reader-pic'), text: (d().querySelector('.reader-text') || {}).textContent,
+                   count: (d().querySelector('.reader-count') || {}).textContent,
+                   req: reqSince(n1).slice(-1) });
+      const nexts = [...d().querySelectorAll('.reader-actions .cta')];
+      const nx = nexts[nexts.length - 1];
+      if (!nx || /خلص|تم|رجوع/.test(nx.textContent)) break;
+      const n2 = log().length; nx.click(); await sleep(1500);
+      pages[pages.length - 1].nextReq = reqSince(n2);
+    }
+    out.story = { title: (d().querySelector('.h2') || {}).textContent, pages };
+    // back, then a dua
+    const back = d().querySelector('.reader-top .icon'); if (back) back.click(); await sleep(600);
+    const duas = d().querySelectorAll('.dua-card');
+    if (duas.length) { const n3 = log().length; duas[0].click(); await sleep(1600);
+      out.dua = { text: (duas[0].textContent || '').slice(0, 60), req: reqSince(n3), played: playedSince(n3) }; }
+    // ---- quran
+    await nav('?tab=quran');
+    const surahs = [...d().querySelectorAll('.surah-card')].map(c => c.textContent.replace(/\s+/g, ' ').trim());
+    out.surahs = surahs;
+    d().querySelectorAll('.surah-card')[0].click(); await sleep(600);
+    const ayahs = d().querySelectorAll('.ayah').length;
+    d().querySelector('.quran-controls .cta').click();
+    await sleep(2600);
+    const btn1 = (d().querySelector('.quran-controls .cta') || {}).textContent;
+    const w1 = d().querySelector('.progress span').style.width;
+    await sleep(2500);
+    const btn2 = (d().querySelector('.quran-controls .cta') || {}).textContent;
+    const w2 = d().querySelector('.progress span').style.width;
+    out.quran = { surah: (d().querySelector('.h2') || {}).textContent, ayahs,
+      btnAfterPlay: btn1, progress1: w1, btnLater: btn2, progress2: w2,
+      missingHint: !!d().querySelector('.hint') };
+    out.audio = f.contentWindow.__app.audioState();
+  } catch (e) { out.fatal = String((e && e.stack) || e); }
+  await fetch('/result', { method: 'POST', body: JSON.stringify(out) });
+})();
+</script></body></html>

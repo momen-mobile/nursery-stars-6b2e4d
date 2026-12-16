@@ -1,0 +1,32 @@
+<!doctype html><html dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>shot2</title>
+<style>html,body{margin:0;background:#fff8ef;overflow:hidden}iframe{width:100vw;height:100vh;border:0;display:block}</style></head>
+<body><iframe id="f"></iframe>
+<script>
+const q = new URLSearchParams(location.search);
+const scr = q.get('s') || 'home';
+const lvl = parseInt(q.get('lvl') || '2', 10);
+const type = q.get('t') || 'color';
+const pg = parseInt(q.get('pg') || '0', 10);
+const f = document.getElementById('f');
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+let src = '../index.html';
+if (scr === 'game' || scr === 'match') src = '../index.html?level=' + lvl + '&type=' + type;
+else if (scr === 'menu') src = '../index.html?tab=menu';
+else if (scr === 'daily' || scr === 'story' || scr === 'duas') src = '../index.html?tab=daily';
+else if (scr === 'quran' || scr === 'quranplay') src = '../index.html?tab=quran';
+f.src = src;
+(async () => {
+  for (let i = 0; i < 120 && !(f.contentDocument && f.contentDocument.querySelector('#root > *')); i++) await sleep(100);
+  await sleep(600);
+  const d = f.contentDocument;
+  if (scr === 'levels') { const b = d.querySelector('.home .cta'); if (b) b.click(); }
+  if (scr === 'story') {
+    const c = d.querySelector('.story-card'); if (c) c.click();
+    for (let i = 0; i < pg; i++) { await sleep(400); const nx = [...d.querySelectorAll('.reader-actions .cta')].pop(); if (nx) nx.click(); }
+  }
+  if (scr === 'duas') { const h = [...d.querySelectorAll('.h3')].find(x => x.textContent.indexOf('أدعية') >= 0); if (h) h.scrollIntoView({ block: 'start' }); }
+  if (scr === 'quranplay') { const c = d.querySelector('.surah-card'); if (c) c.click(); await sleep(500); const b = d.querySelector('.quran-controls .cta'); if (b) b.click(); }
+  await sleep(1200);
+  document.title = 'ok';
+})();
+</script></body></html>
