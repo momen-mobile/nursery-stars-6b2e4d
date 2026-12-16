@@ -4,6 +4,7 @@ import { newQuestion } from "./game.js";
 import { CONFIG, LEVEL_NAMES, LEVEL_HINTS, PRAISE, CORRECTION, MATCH_DONE, SHAPE_SVG } from "./content.js";
 import { say, playSequence, stopAll, unlockAudio, probeClips, sfx } from "./audio.js";
 import { TabBar, MenuTab, DailyTab, QuranTab } from "./tabs.jsx";
+import Ill from "./Ill.jsx";
 
 const STORE = "tamim-stars-v2";
 const loadStars = () => {
@@ -15,7 +16,7 @@ const loadStars = () => {
 };
 
 function OptionFace({ o }) {
-  if (o.kind === "emoji") return <span className="emoji">{o.emoji}</span>;
+  if (o.kind === "emoji") return <Ill e={o.emoji} className="emoji" />;
   if (o.kind === "glyph") return <span className={"glyph" + (o.latin ? " latin" : "")}>{o.text}</span>;
   if (o.kind === "swatch") return <span className="swatch" style={{ background: o.hex }} />;
   if (o.kind === "shape")
@@ -39,7 +40,13 @@ function OptionFace({ o }) {
     );
   if (o.kind === "sayok") return <span className="sayok">✅ {o.label}</span>;
   if (o.kind === "group")
-    return <span className="group">{Array.from({ length: o.n }, () => o.emoji).join("")}</span>;
+    return (
+      <span className="group">
+        {Array.from({ length: o.n }, (_, i) => (
+          <Ill key={i} e={o.emoji} />
+        ))}
+      </span>
+    );
   return null;
 }
 
@@ -475,7 +482,7 @@ export default function App() {
               <div className="board">
                 {Array.from({ length: q.board.n }, (_, i) => (
                   <span key={i} className={q.board.big ? "board-item big" : "board-item"}>
-                    {q.board.emoji}
+                    <Ill e={q.board.emoji} />
                   </span>
                 ))}
               </div>
@@ -551,7 +558,7 @@ export default function App() {
               animate={{ scale: 1, opacity: 1 }}
               transition={{ type: "spring", stiffness: 320, damping: 22 }}
             >
-              <div className="win-star">⭐</div>
+              <div className="win-star"><Ill e="⭐" /></div>
               <h2 className="h2">شاطر يا {CONFIG.childName}!</h2>
               <p className="win-sub">
                 خلصت {LEVEL_NAMES[level]} وخدت نجمة. عندك {totalStars} نجمة

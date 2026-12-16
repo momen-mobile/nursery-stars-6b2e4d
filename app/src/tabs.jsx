@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { MENU_MEALS, DAILY_STORIES, DUAS, QURAN_SURAHS, QURAN_DIR } from "./content.js";
 import { say, playSequence, sfx, unlockAudio } from "./audio.js";
 import QURAN_TEXT from "./quranText.json";
+import Ill from "./Ill.jsx";
 
 const pop = {
   hidden: { opacity: 1, y: 10, scale: 0.98 },
@@ -32,7 +33,7 @@ export function TabBar({ onPick }) {
             onPick(t.id);
           }}
         >
-          <span className="tabicon">{t.icon}</span>
+          <span className="tabicon"><Ill e={t.icon} /></span>
           <span className="tablabel">{t.label}</span>
         </motion.button>
       ))}
@@ -60,7 +61,7 @@ export function MenuTab() {
               say("menu_meal_" + meal.id, meal.name);
             }}
           >
-            <span>{meal.emoji}</span>
+            <span className="meal-emoji"><Ill e={meal.emoji} /></span>
             <span>{meal.name}</span>
           </button>
           <div className="meal-items">
@@ -74,7 +75,7 @@ export function MenuTab() {
                   say("menu_" + it.id, it.name);
                 }}
               >
-                <span className="food-emoji">{it.emoji}</span>
+                <span className="food-emoji"><Ill e={it.emoji} /></span>
                 <span className="food-name">{it.name}</span>
               </motion.button>
             ))}
@@ -111,7 +112,7 @@ function StoryReader({ story, onBack }) {
         animate={{ opacity: 1, x: 0 }}
         exit={{ opacity: 0, x: -30 }}
       >
-        <div className="reader-pic">{line.e}</div>
+        <div className="reader-pic"><Ill e={line.e} /></div>
         <p className="reader-text">{line.t}</p>
       </motion.div>
       <div className="reader-actions">
@@ -170,7 +171,7 @@ export function DailyTab() {
               setOpen(st);
             }}
           >
-            <span className="story-card-pic">{st.lines[0].e}</span>
+            <span className="story-card-pic"><Ill e={st.lines[0].e} /></span>
             <span className="story-card-title">{st.title}</span>
           </motion.button>
         ))}
@@ -187,7 +188,7 @@ export function DailyTab() {
               say("dua_" + d.id, d.text);
             }}
           >
-            <span className="story-card-pic">{d.e}</span>
+            <span className="story-card-pic"><Ill e={d.e} /></span>
             <span className="dua-title">{d.title}</span>
             <span className="dua-text">{d.text}</span>
           </motion.button>

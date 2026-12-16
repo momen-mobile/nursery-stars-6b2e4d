@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Baloo Bhaijaan 2";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./fonts/baloo-arabic-400.woff2") format("woff2");
+}
+
 /* ================= نظام التصميم ================= */
 :root {
   --bg-1: #fff8ef;
@@ -566,4 +574,32 @@ body {
 }
 @media (prefers-reduced-motion: reduce) {
   .screen-in { animation: none; }
+}
+
+/* رسومات OpenMoji */
+.ill {
+  width: 1em;
+  height: 1em;
+  object-fit: contain;
+  display: inline-block;
+  vertical-align: middle;
+}
+.emoji .ill, .food-emoji .ill, .story-card-pic .ill, .reader-pic .ill, .board-item .ill,
+.win-star .ill, .tabicon .ill, .meal-emoji .ill {
+  width: 1em;
+  height: 1em;
+}
+.group .ill { width: 1em; height: 1em; margin: 0 1px; }
+.board-item.big .ill { width: 1em; height: 1em; }
+
+/* الشاشة في النص من غير ما التوب بار ينزل */
+.game {
+  justify-content: flex-start;
+}
+.game .prompt {
+  margin-top: auto;
+}
+.game .options,
+.game .match-area {
+  margin-bottom: auto;
 }
