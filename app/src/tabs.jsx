@@ -18,7 +18,7 @@ export function TabBar({ onPick }) {
     { id: "levels", label: "تمارين", icon: "🎯" },
     { id: "menu", label: "منيو", icon: "🍽️" },
     { id: "daily", label: "يومية", icon: "📖" },
-    { id: "quran", label: "قرآن", icon: "🕋" },
+    { id: "quran", label: "قرآن", icon: "📕" },
   ];
   return (
     <div className="tabbar">
@@ -126,8 +126,10 @@ function StoryReader({ story, onBack }) {
         >
           اللي قبل
         </button>
-        <span className="reader-count">
-          {page + 1} / {story.lines.length}
+        <span className="reader-dots" aria-label={`صفحة ${page + 1} من ${story.lines.length}`}>
+          {story.lines.map((_, i) => (
+            <span key={i} className={"rdot" + (i === page ? " on" : "")} />
+          ))}
         </span>
         {page < story.lines.length - 1 ? (
           <button
@@ -217,6 +219,7 @@ export function QuranTab() {
       if (a.duration) setProgress(a.currentTime / a.duration);
     };
     const onErr = () => {
+      if (!a.error) return; // مانغيرش الرسالة غير لو الملف نفسه فشل
       setMissing((m) => ({ ...m, [a.dataset.n]: true }));
       setPlaying(false);
     };
@@ -247,12 +250,22 @@ export function QuranTab() {
       a.setAttribute("src", src);
       a.load();
     }
-    a.play()
-      .then(() => setPlaying(true))
-      .catch(() => {
-        setMissing((m) => ({ ...m, [open.n]: true }));
-        setPlaying(false);
-      });
+    const attempt = (retry) =>
+      a.play()
+        .then(() => {
+          setPlaying(true);
+          setMissing((m) => ({ ...m, [open.n]: false }));
+        })
+        .catch((err) => {
+          if (err && err.name === "AbortError") return; // اتقاطعت، مش مشكلة في الملف
+          if (retry) {
+            setTimeout(() => attempt(false), 450);
+            return;
+          }
+          setMissing((m) => ({ ...m, [open.n]: true }));
+          setPlaying(false);
+        });
+    attempt(true);
   };
 
   const pause = () => {
