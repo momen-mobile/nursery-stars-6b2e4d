@@ -1109,8 +1109,12 @@
     sfxCorrect();
     speak("الصوت شغال يا " + CONFIG.childName, { retry: false });
     if (audio.attempted && !speech.voice) {
+      var ua = navigator.userAgent || "";
+      var android = /Android/i.test(ua);
       showToast(
-        "آيفون: الإعدادات ← إمكانية الوصول ← المحتوى المنطوق ← الأصوات ← عربي. أندرويد: الإعدادات ← اللغة ← تحويل النص لكلام ← تثبيت صوت عربي"
+        android
+          ? "أندرويد: الإعدادات ← اللغة والإدخال ← تحويل النص لكلام ← Speech Services by Google ← تثبيت بيانات الصوت ← عربي"
+          : "آيفون: الإعدادات ← إمكانية الوصول ← المحتوى المنطوق ← الأصوات ← عربي"
       );
     }
   });
