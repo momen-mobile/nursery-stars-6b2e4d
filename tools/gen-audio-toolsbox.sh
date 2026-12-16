@@ -2,7 +2,7 @@
 # RUN THIS IN THE TOOLS BOX (only the main agent can call `tools speak`).
 # One clip per spoken line of the Tamim app. Self-contained: the plan is inlined.
 #
-#   bash gen-audio-toolsbox.sh            # all 259 clips
+#   bash gen-audio-toolsbox.sh            # all 287 clips
 #   bash gen-audio-toolsbox.sh 1 40       # a range, if a call runs long
 #
 # For each clip it prints:  key<TAB>path-of-the-wav
@@ -309,5 +309,33 @@ story_food_q	تميم عمل إيه بعد الأكل؟	q
 levelend_4	شاطر يا تميم! خلصت المستوى الرابع	win
 levelend_5	شاطر يا تميم! خلصت المستوى الخامس	win
 levelend_6	شاطر يا تميم! خلصت المستوى السادس	win
+match_same	وصّل كل حاجة باللي زيها	q
+match_shadow	وصّل كل حاجة بظلها	q
+match_related	وصّل كل حاجة باللي بتروح معاها	q
+match_letter	وصّل كل حرف بالكلمة اللي بتبدأ بيه	q
+match_count	وصّل كل رقم بالعدد بتاعه	q
+match_done	شاطر يا تميم! خلصت التوصيل كله	praise
+name_w01	تفاحة	q
+name_w02	بطة	q
+name_w03	شمس	q
+name_w04	قمر	q
+name_w05	موزة	q
+name_w06	كتاب	q
+name_w07	جمل	q
+name_w08	سمكة	q
+name_w09	حصان	q
+name_w10	ديك	q
+name_w11	عصفورة	q
+name_w12	نحلة	q
+name_n1	واحد	q
+name_n2	اتنين	q
+name_n3	تلاتة	q
+name_n4	أربعة	q
+name_n5	خمسة	q
+name_n6	ستة	q
+name_n7	سبعة	q
+name_n8	تمانية	q
+name_n9	تسعة	q
+name_n10	عشرة	q
 PLAN
 echo "done: $ok ok, $fail failed" >&2

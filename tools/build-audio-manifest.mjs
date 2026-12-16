@@ -13,6 +13,7 @@ const {
   OPPOSITE_PAIRS, COUNT_ITEMS, ARABIC_LETTERS, ENGLISH_LETTERS,
   FIRST_LETTER_WORDS, NUM_WORDS, EN_COLORS, EN_NUMBERS, EN_OBJECTS, FACES,
   USE_OBJECTS, PERSONAL, SAY_IT, PREPOSITIONS, STORIES, SAME_POOL, CATEGORIES,
+  MATCH_ASKS, MATCH_DONE,
 } = ctx;
 
 const pad = (n) => String(n).padStart(2, "0");
@@ -65,6 +66,16 @@ STORIES.forEach((st) => {
 [4, 5, 6].forEach((n) =>
   add(`levelend_${n}`, "شاطر يا " + CONFIG.childName + "! خلصت " + LEVEL_NAMES[n], "win")
 );
+
+// ===== التوصيل =====
+add("match_same", MATCH_ASKS.same, "q");
+add("match_shadow", MATCH_ASKS.shadow, "q");
+add("match_related", MATCH_ASKS.related, "q");
+add("match_letter", MATCH_ASKS.letter, "q");
+add("match_count", MATCH_ASKS.count, "q");
+add("match_done", MATCH_DONE, "praise");
+FIRST_LETTER_WORDS.forEach((w, i) => add(`name_w${pad(i + 1)}`, w.w, "q"));
+for (let n = 1; n <= 10; n++) add(`name_n${n}`, NUM_WORDS[n], "q");
 
 // duplicate spoken text would mean two clips saying the same thing: keep the first key only
 const seenText = new Map();

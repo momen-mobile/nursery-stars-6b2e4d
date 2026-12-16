@@ -1261,6 +1261,101 @@
     };
   }
 
+  function matchRound(type, askKey, askText, pairs) {
+    return {
+      type: type,
+      match: true,
+      key: askKey,
+      prompt: askText,
+      pairs: pairs,
+      answerId: "",
+      options: [],
+    };
+  }
+
+  function genMatchSame(level) {
+    var n = level >= 6 ? 4 : 3;
+    var pairs = shuffle(SAME_POOL)
+      .slice(0, n)
+      .map(function (it, i) {
+        return {
+          id: "m" + i,
+          left: { kind: "emoji", emoji: it.emoji, label: it.name },
+          right: { kind: "emoji", emoji: it.emoji, label: it.name },
+        };
+      });
+    return matchRound("matchSame", "match_same", MATCH_ASKS.same, pairs);
+  }
+
+  function genMatchShadow(level) {
+    var n = level >= 6 ? 4 : 3;
+    var pool = ANIMALS.map(function (a) {
+      return { emoji: a.emoji, name: a.name };
+    }).concat(SAME_POOL);
+    var pairs = shuffle(pool)
+      .slice(0, n)
+      .map(function (it, i) {
+        return {
+          id: "m" + i,
+          left: { kind: "emoji", emoji: it.emoji, label: it.name },
+          right: { kind: "emoji", emoji: it.emoji, label: it.name, shadow: true },
+        };
+      });
+    return matchRound("matchShadow", "match_shadow", MATCH_ASKS.shadow, pairs);
+  }
+
+  function genMatchRelated(level) {
+    var n = level >= 6 ? 4 : 3;
+    var pairs = shuffle(RELATED)
+      .slice(0, n)
+      .map(function (p, i) {
+        return {
+          id: "m" + i,
+          left: { kind: "emoji", emoji: p.a.emoji, label: p.a.name },
+          right: { kind: "emoji", emoji: p.b.emoji, label: p.b.name },
+        };
+      });
+    return matchRound("matchRelated", "match_related", MATCH_ASKS.related, pairs);
+  }
+
+  function genMatchLetter(level) {
+    var n = level >= 6 ? 4 : 3;
+    var pairs = shuffle(FIRST_LETTER_WORDS)
+      .slice(0, n)
+      .map(function (w, i) {
+        return {
+          id: "m" + i,
+          left: { kind: "glyph", text: w.l, label: w.w },
+          right: { kind: "emoji", emoji: w.e, label: w.w },
+          speakKey: "name_w" + pad2(FIRST_LETTER_WORDS.indexOf(w) + 1),
+          speakText: w.w,
+        };
+      });
+    return matchRound("matchLetter", "match_letter", MATCH_ASKS.letter, pairs);
+  }
+
+  function genMatchCount(level) {
+    var n = level >= 6 ? 4 : 3;
+    var max = level >= 6 ? 6 : 5;
+    var nums = [];
+    var guard = 0;
+    while (nums.length < n && guard++ < 60) {
+      var v = 1 + rnd(max);
+      if (nums.indexOf(v) === -1) nums.push(v);
+    }
+    var pairs = nums.map(function (v, i) {
+      var item = pick(COUNT_ITEMS);
+      return {
+        id: "m" + i,
+        left: { kind: "glyph", text: String(v), label: String(v) },
+        right: { kind: "group", emoji: item.emoji, n: v, label: String(v) },
+        speakKey: "name_n" + v,
+        speakText: NUM_WORDS[v],
+      };
+    });
+    return matchRound("matchCount", "match_count", MATCH_ASKS.count, pairs);
+  }
+
   var GENERATORS = {
     color: genColor,
     shape: genShape,
@@ -1289,6 +1384,11 @@
     story: genStory,
     sayIt: genSayIt,
     personal: genPersonal,
+    matchSame: genMatchSame,
+    matchShadow: genMatchShadow,
+    matchRelated: genMatchRelated,
+    matchLetter: genMatchLetter,
+    matchCount: genMatchCount,
   };
 
   function makeQuestion(level, lastType) {
@@ -1400,10 +1500,211 @@
     }
   }
 
+  function matchChip(p, side) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "match-item";
+    b.setAttribute("data-side", side);
+    b.setAttribute("data-pair", p.id);
+    var o = side === "left" ? p.left : p.right;
+    b.innerHTML = optionHtml(o);
+    if (o.shadow) b.classList.add("is-shadow");
+    b.setAttribute("aria-label", o.label || "");
+    b.addEventListener("pointerdown", function () {
+      state.match.drag = { side: side, id: p.id };
+    });
+    b.addEventListener("click", function () {
+      matchTap(side, p.id);
+    });
+    return b;
+  }
+
+  function pairById(id) {
+    var m = state.match;
+    for (var i = 0; i < m.pairs.length; i++) if (m.pairs[i].id === id) return m.pairs[i];
+    return null;
+  }
+
+  function chipEl(side, id) {
+    return state.match.area.querySelector(
+      '.match-item[data-side="' + side + '"][data-pair="' + id + '"]'
+    );
+  }
+
+  function clearSelection() {
+    var m = state.match;
+    if (!m) return;
+    var sel = m.area.querySelectorAll(".match-item.sel");
+    for (var i = 0; i < sel.length; i++) sel[i].classList.remove("sel");
+    m.selected = null;
+  }
+
+  function selectItem(side, id) {
+    var m = state.match;
+    clearSelection();
+    var el = chipEl(side, id);
+    if (el) el.classList.add("sel");
+    m.selected = { side: side, id: id };
+    sfxTap();
+    var p = pairById(id);
+    if (p && p.speakKey) say(p.speakKey, p.speakText);
+  }
+
+  function drawLine(id) {
+    var m = state.match;
+    var l = chipEl("left", id);
+    var r = chipEl("right", id);
+    if (!l || !r) return;
+    var ar = m.area.getBoundingClientRect();
+    var lr = l.getBoundingClientRect();
+    var rr = r.getBoundingClientRect();
+    var line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    var lFirst = lr.left <= rr.left;
+    line.setAttribute("x1", (lFirst ? lr.right : lr.left) - ar.left);
+    line.setAttribute("y1", lr.top + lr.height / 2 - ar.top);
+    line.setAttribute("x2", (lFirst ? rr.left : rr.right) - ar.left);
+    line.setAttribute("y2", rr.top + rr.height / 2 - ar.top);
+    m.svg.appendChild(line);
+  }
+
+  function redrawLines() {
+    var m = state.match;
+    if (!m || !m.area) return;
+    m.svg.innerHTML = "";
+    Object.keys(m.done).forEach(function (id) {
+      drawLine(id);
+    });
+  }
+
+  function attemptMatch(sideA, idA, sideB, idB) {
+    var m = state.match;
+    if (!m || state.locked) return;
+    if (m.done[idA] || m.done[idB]) {
+      clearSelection();
+      return;
+    }
+    if (idA === idB) {
+      m.done[idA] = true;
+      var l = chipEl("left", idA);
+      var r = chipEl("right", idA);
+      if (l) l.classList.add("done");
+      if (r) r.classList.add("done");
+      clearSelection();
+      sfxCorrect();
+      drawLine(idA);
+      var p = pairById(idA);
+      if (p && p.speakKey) say(p.speakKey, p.speakText);
+      if (Object.keys(m.done).length === m.pairs.length) finishMatch();
+      return;
+    }
+    state.wrong++;
+    var ci = Math.min(state.wrong - 1, CORRECTION.length - 1);
+    say("corr_" + (ci + 1), CORRECTION[ci]);
+    sfxWrong();
+    var la = chipEl(sideA, idA);
+    var lb = chipEl(sideB, idB);
+    [la, lb].forEach(function (el) {
+      if (!el) return;
+      el.classList.add("wrong");
+      setTimeout(function () {
+        el.classList.remove("wrong");
+      }, 420);
+    });
+    clearSelection();
+  }
+
+  function matchTap(side, id) {
+    var m = state.match;
+    if (!m || state.locked) return;
+    if (m.suppressClick) {
+      m.suppressClick = false;
+      return;
+    }
+    if (m.done[id]) return;
+    if (!m.selected) {
+      selectItem(side, id);
+      return;
+    }
+    if (m.selected.side === side) {
+      if (m.selected.id === id) clearSelection();
+      else selectItem(side, id);
+      return;
+    }
+    attemptMatch(m.selected.side, m.selected.id, side, id);
+  }
+
+  function finishMatch() {
+    state.locked = true;
+    state.correct++;
+    renderProgress();
+    if (state.match && state.match.area) burstAt(state.match.area);
+    sfxWin();
+    say("match_done", MATCH_DONE);
+    var advance = function () {
+      state.locked = false;
+      if (state.correct >= state.goal) {
+        winLevel();
+      } else {
+        nextRound();
+      }
+    };
+    if (clips.current && !clips.current.paused && !clips.current.ended) {
+      whenClipEnds(3200, advance);
+    } else {
+      setTimeout(advance, 1400);
+    }
+  }
+
+  function renderMatch(q) {
+    optionsEl.className = "options cols-1";
+    optionsEl.innerHTML = "";
+    var area = document.createElement("div");
+    area.className = "match-area";
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("class", "match-svg");
+    area.appendChild(svg);
+    var leftCol = document.createElement("div");
+    leftCol.className = "match-col";
+    var rightCol = document.createElement("div");
+    rightCol.className = "match-col";
+    q.pairs.forEach(function (p) {
+      leftCol.appendChild(matchChip(p, "left"));
+    });
+    shuffle(q.pairs).forEach(function (p) {
+      rightCol.appendChild(matchChip(p, "right"));
+    });
+    area.appendChild(leftCol);
+    area.appendChild(rightCol);
+    optionsEl.appendChild(area);
+    state.match = { pairs: q.pairs, selected: null, done: {}, area: area, svg: svg, drag: null };
+  }
+
+  document.addEventListener("pointerup", function (e) {
+    var m = state.match;
+    if (!m || !m.drag) return;
+    var drag = m.drag;
+    m.drag = null;
+    var el = e.target && e.target.closest ? e.target.closest(".match-item") : null;
+    if (!el) return;
+    var side = el.getAttribute("data-side");
+    var id = el.getAttribute("data-pair");
+    if (side === drag.side) return;
+    m.suppressClick = true;
+    setTimeout(function () {
+      if (state.match === m) m.suppressClick = false;
+    }, 250);
+    attemptMatch(drag.side, drag.id, side, id);
+  });
+
   function renderRound() {
     var q = state.round;
     promptEl.textContent = q.prompt;
     renderBoard(q.board);
+    if (q.match) {
+      renderMatch(q);
+      renderProgress();
+      return;
+    }
     var n = q.options.length;
     optionsEl.className = "options cols-" + colsFor(n);
     optionsEl.innerHTML = "";
@@ -1427,6 +1728,7 @@
   function nextRound() {
     state.wrong = 0;
     state.locked = false;
+    state.match = null;
     var q = makeQuestion(state.level, state.lastType);
     state.lastType = q.type;
     q.options = shuffle(q.options);
@@ -1667,7 +1969,10 @@
     photo.classList.add("missing");
   });
 
-  window.addEventListener("resize", sizeCanvas);
+  window.addEventListener("resize", function () {
+    sizeCanvas();
+    redrawLines();
+  });
   window.addEventListener("orientationchange", function () {
     setTimeout(sizeCanvas, 250);
   });
@@ -1757,6 +2062,7 @@
       };
     },
     forceType: function (level, type) {
+      state.match = null;
       var q = GENERATORS[type](level);
       state.round = q;
       state.lastType = type;
@@ -1775,6 +2081,18 @@
     },
     allTypes: function () {
       return Object.keys(GENERATORS);
+    },
+    matchInfo: function () {
+      var m = state.match;
+      if (!m) return null;
+      return {
+        pairs: m.pairs.map(function (p) {
+          return { id: p.id, left: p.left, right: p.right, speakKey: p.speakKey || null };
+        }),
+        done: Object.keys(m.done),
+        selected: m.selected,
+        lines: m.svg ? m.svg.childNodes.length : 0,
+      };
     },
     audioCoverage: function (rounds) {
       rounds = rounds || 400;
@@ -1805,6 +2123,6 @@
         types: types,
       };
     },
-    version: "1.3.0",
+    version: "1.4.0",
   };
 })();

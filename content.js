@@ -266,18 +266,18 @@ var ARABIC_LETTERS = [
 
 // كلمات وأول حرف فيها
 var FIRST_LETTER_WORDS = [
-  { w: "تفاحة", l: "ت" },
-  { w: "بطة", l: "ب" },
-  { w: "شمس", l: "ش" },
-  { w: "قمر", l: "ق" },
-  { w: "موزة", l: "م" },
-  { w: "كتاب", l: "ك" },
-  { w: "جمل", l: "ج" },
-  { w: "سمكة", l: "س" },
-  { w: "حصان", l: "ح" },
-  { w: "ديك", l: "د" },
-  { w: "عصفورة", l: "ع" },
-  { w: "نحلة", l: "ن" },
+  { w: "تفاحة", l: "ت" , e: "🍎" },
+  { w: "بطة", l: "ب" , e: "🦆" },
+  { w: "شمس", l: "ش" , e: "🌞" },
+  { w: "قمر", l: "ق" , e: "🌙" },
+  { w: "موزة", l: "م" , e: "🍌" },
+  { w: "كتاب", l: "ك" , e: "📚" },
+  { w: "جمل", l: "ج" , e: "🐪" },
+  { w: "سمكة", l: "س" , e: "🐟" },
+  { w: "حصان", l: "ح" , e: "🐴" },
+  { w: "ديك", l: "د" , e: "🐓" },
+  { w: "عصفورة", l: "ع" , e: "🐦" },
+  { w: "نحلة", l: "ن" , e: "🐝" },
 ];
 
 var ENGLISH_LETTERS = [
@@ -456,6 +456,20 @@ var STORIES = [
   },
 ];
 
+
+// ============================================================
+// التوصيل — لعب مش أسئلة
+// ============================================================
+var MATCH_ASKS = {
+  same: "وصّل كل حاجة باللي زيها",
+  shadow: "وصّل كل حاجة بظلها",
+  related: "وصّل كل حاجة باللي بتروح معاها",
+  letter: "وصّل كل حرف بالكلمة اللي بتبدأ بيه",
+  count: "وصّل كل رقم بالعدد بتاعه",
+};
+
+var MATCH_DONE = "شاطر يا " + CONFIG.childName + "! خلصت التوصيل كله";
+
 // توزيع أنواع الأسئلة على المستويات (التكرار = وزن أكبر)
 var TYPE_PLAN = {
   1: [
@@ -489,6 +503,7 @@ var TYPE_PLAN = {
     "englishLetter",
     "firstLetter", "firstLetter",
     "moreLess", "moreLess",
+    "matchSame", "matchShadow",
     "same",
     "shape",
   ],
@@ -500,6 +515,8 @@ var TYPE_PLAN = {
     "use", "use",
     "arabicLetter",
     "same",
+    "matchSame",
+    "matchRelated",
   ],
   5: [
     "face", "face",
@@ -515,6 +532,8 @@ var TYPE_PLAN = {
     "yesNo",
     "story",
     "sayIt",
+    "matchRelated",
+    "matchLetter",
   ],
   6: [
     "preposition", "preposition",
@@ -533,5 +552,8 @@ var TYPE_PLAN = {
     "face",
     "personal",
     "moreLess",
+    "matchCount",
+    "matchLetter",
+    "matchShadow",
   ],
 };

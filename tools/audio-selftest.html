@@ -40,6 +40,43 @@ async function run() {
       requested: since(g, m, 'request'), played: since(g, m, 'playing'), ended: since(g, m, 'ended'),
       failed: g.clipsInfo().log.filter(e => e.t >= m.t && e.event === 'play-failed').length });
   }
+  // ---- matching modes: a deliberate wrong pair, then tap-tap and drag to finish
+  R.match = [];
+  for (const t of ['matchSame', 'matchShadow', 'matchRelated', 'matchLetter', 'matchCount']) {
+    const lvl = t === 'matchCount' ? 6 : 4;
+    const m = mark(g);
+    const q = g.forceType(lvl, t);
+    await sleep(700);
+    const info0 = g.matchInfo();
+    if (!info0) { R.match.push({ type: t, error: 'no match board' }); continue; }
+    const correctBefore = g.state.correct;
+    const wl = d.querySelector('.match-item[data-side="left"][data-pair="' + info0.pairs[0].id + '"]');
+    const wr = d.querySelector('.match-item[data-side="right"][data-pair="' + info0.pairs[1].id + '"]');
+    wl.click(); wr.click();
+    await sleep(500);
+    const afterWrong = { correct: g.state.correct, done: g.matchInfo().done.length,
+      corrPlayed: since(g, m, 'request').filter(k => k.indexOf('corr_') === 0) };
+    for (let i = 0; i < info0.pairs.length; i++) {
+      const id = info0.pairs[i].id;
+      const l = d.querySelector('.match-item[data-side="left"][data-pair="' + id + '"]');
+      const r = d.querySelector('.match-item[data-side="right"][data-pair="' + id + '"]');
+      if (i % 2 === 0) { l.click(); r.click(); }
+      else {
+        l.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+        r.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
+        await sleep(400);
+      }
+      await sleep(300);
+    }
+    const snap = g.matchInfo() || { done: [], lines: 0 };
+    await sleep(1800);
+    R.match.push({ type: t, key: q.key, pairs: info0.pairs.length, speakKeys: info0.pairs.map(p => p.speakKey),
+      afterWrong: afterWrong, doneCount: snap.done.length, lines: snap.lines,
+      correctBefore: correctBefore, correctAfter: g.state.correct,
+      requested: since(g, m, 'request'), played: since(g, m, 'playing'), ended: since(g, m, 'ended'),
+      failed: g.clipsInfo().log.filter(e => e.t >= m.t && e.event === 'play-failed').length });
+  }
+
   // ---- praise
   g.startLevel(1);
   g.nextRound();
