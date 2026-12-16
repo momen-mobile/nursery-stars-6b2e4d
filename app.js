@@ -1,0 +1,1047 @@
+/* ============================================================
+   app.js — محرك اللعبة.
+   أسئلة جديدة كل مرة، صوت عربي، تشجيع بالاسم، نجوم بتتحفظ.
+   ============================================================ */
+
+(function () {
+  "use strict";
+
+  /* ------------------------------ أدوات صغيرة ------------------------------ */
+
+  function rnd(n) {
+    return Math.floor(Math.random() * n);
+  }
+  function pick(a) {
+    return a[rnd(a.length)];
+  }
+  function shuffle(a) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = rnd(i + 1);
+      var t = a[i];
+      a[i] = a[j];
+      a[j] = t;
+    }
+    return a;
+  }
+  function sampleExcept(arr, n, exclude) {
+    var pool = arr.filter(function (x) {
+      return exclude.indexOf(x) === -1;
+    });
+    return shuffle(pool).slice(0, n);
+  }
+  function indexOfId(list, id) {
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return i;
+    return 0;
+  }
+
+  /* ------------------------------ التخزين ------------------------------ */
+
+  var STORE_KEY = "nurseryStars.v1";
+
+  function loadStars() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      var o = raw ? JSON.parse(raw) : {};
+      return { 1: o[1] | 0, 2: o[2] | 0, 3: o[3] | 0 };
+    } catch (e) {
+      return { 1: 0, 2: 0, 3: 0 };
+    }
+  }
+  function saveStars() {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify(state.stars));
+    } catch (e) {}
+  }
+
+  /* ------------------------------ الأصوات ------------------------------ */
+
+  var audioCtx = null;
+  function ac() {
+    try {
+      if (!audioCtx) {
+        var C = window.AudioContext || window.webkitAudioContext;
+        if (!C) return null;
+        audioCtx = new C();
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    } catch (e) {
+      return null;
+    }
+  }
+  function tone(freq, startAt, dur, type, gain) {
+    var ctx = ac();
+    if (!ctx) return;
+    try {
+      var t0 = ctx.currentTime + startAt;
+      var osc = ctx.createOscillator();
+      var g = ctx.createGain();
+      osc.type = type || "sine";
+      osc.frequency.setValueAtTime(freq, t0);
+      g.gain.setValueAtTime(0, t0);
+      g.gain.linearRampToValueAtTime(gain == null ? 0.16 : gain, t0 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(g).connect(ctx.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.02);
+    } catch (e) {}
+  }
+  function sfxTap() {
+    tone(520, 0, 0.06, "sine", 0.07);
+  }
+  function sfxCorrect() {
+    tone(660, 0, 0.12, "sine", 0.16);
+    tone(880, 0.1, 0.16, "sine", 0.16);
+    tone(1180, 0.22, 0.18, "sine", 0.1);
+  }
+  function sfxWrong() {
+    tone(240, 0, 0.18, "triangle", 0.13);
+    tone(170, 0.16, 0.24, "triangle", 0.11);
+  }
+  function sfxWin() {
+    var notes = [523, 659, 784, 1046, 1318];
+    for (var i = 0; i < notes.length; i++) tone(notes[i], i * 0.13, 0.3, "sine", 0.14);
+  }
+
+  /* ------------------------------ الكلام ------------------------------ */
+
+  var speech = {
+    supported: !!(window.speechSynthesis && window.SpeechSynthesisUtterance),
+    voice: null,
+    checked: false,
+    log: [],
+  };
+
+  function pushLog(entry) {
+    entry.t = Date.now();
+    speech.log.push(entry);
+    if (speech.log.length > 200) speech.log.shift();
+    try {
+      console.log("[speech]", JSON.stringify(entry));
+    } catch (e) {}
+    if (debugEl) renderDebug();
+  }
+
+  function refreshVoices() {
+    if (!speech.supported) return;
+    var list = [];
+    try {
+      list = window.speechSynthesis.getVoices() || [];
+    } catch (e) {
+      list = [];
+    }
+    if (!list.length) return;
+    var eg = null;
+    var anyAr = null;
+    for (var i = 0; i < list.length; i++) {
+      var lang = (list[i].lang || "").toLowerCase();
+      if (lang.indexOf("ar") === 0) {
+        if (!anyAr) anyAr = list[i];
+        if (lang.indexOf("ar-eg") === 0 || lang.indexOf("ar_eg") === 0) eg = list[i];
+      }
+    }
+    speech.voice = eg || anyAr;
+    speech.checked = true;
+  }
+
+  function speak(text) {
+    if (!text) return;
+    refreshVoices();
+    if (!speech.supported) {
+      pushLog({ event: "skip", reason: "no-speech-api", text: text });
+      return;
+    }
+    if (!speech.voice) {
+      pushLog({ event: "skip", reason: "no-arabic-voice", text: text });
+      return;
+    }
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.voice = speech.voice;
+      u.lang = speech.voice.lang || "ar-EG";
+      u.rate = 0.92;
+      u.pitch = 1.05;
+      u.volume = 1;
+      u.onstart = function () {
+        pushLog({ event: "start", text: text, voice: speech.voice.name });
+      };
+      u.onend = function () {
+        pushLog({ event: "end", text: text });
+      };
+      u.onerror = function (e) {
+        pushLog({ event: "error", text: text, error: (e && e.error) || "unknown" });
+      };
+      window.speechSynthesis.speak(u);
+      pushLog({ event: "queued", text: text, voice: speech.voice.name });
+    } catch (e) {
+      pushLog({ event: "error", text: text, error: String(e) });
+    }
+  }
+
+  function stopSpeech() {
+    try {
+      if (speech.supported) window.speechSynthesis.cancel();
+    } catch (e) {}
+  }
+
+  if (speech.supported) {
+    refreshVoices();
+    try {
+      window.speechSynthesis.onvoiceschanged = refreshVoices;
+    } catch (e) {}
+    setTimeout(refreshVoices, 300);
+    setTimeout(refreshVoices, 1200);
+  }
+
+  /* ------------------------------ الحالة ------------------------------ */
+
+  var state = {
+    level: 1,
+    correct: 0,
+    goal: 8,
+    wrong: 0,
+    locked: false,
+    lastType: "",
+    round: null,
+    stars: loadStars(),
+  };
+
+  /* ------------------------------ عناصر الصفحة ------------------------------ */
+
+  var $ = function (id) {
+    return document.getElementById(id);
+  };
+  var screens = {
+    home: $("screen-home"),
+    levels: $("screen-levels"),
+    game: $("screen-game"),
+    win: $("screen-win"),
+  };
+  var promptEl = $("prompt");
+  var boardEl = $("board");
+  var optionsEl = $("options");
+  var progressEl = $("progress");
+  var toastEl = $("toast");
+  var levelsList = $("levels-list");
+  var winTitle = $("win-title");
+  var winSub = $("win-sub");
+  var btnNext = $("btn-next");
+  var btnStart = $("btn-start");
+  var starsTotal = $("stars-total");
+  var debugEl = null;
+
+  function show(name) {
+    for (var k in screens) {
+      if (screens.hasOwnProperty(k)) screens[k].classList.toggle("active", k === name);
+    }
+  }
+
+  /* ------------------------------ مؤثرات ------------------------------ */
+
+  var fxCanvas = $("fx");
+  var fctx = fxCanvas.getContext("2d");
+  var FXW = 0;
+  var FXH = 0;
+  var parts = [];
+  var rafId = null;
+
+  var BALLOON_COLORS = ["#ff6b6b", "#ffd166", "#6bd6a0", "#6bb7ff", "#c88bff", "#ff9f43"];
+  var CONFETTI_COLORS = ["#ff6b6b", "#ffd166", "#6bd6a0", "#6bb7ff", "#c88bff", "#ff9f43", "#ffffff"];
+
+  function sizeCanvas() {
+    var r = fxCanvas.getBoundingClientRect();
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    FXW = r.width;
+    FXH = r.height;
+    fxCanvas.width = Math.max(1, Math.round(FXW * dpr));
+    fxCanvas.height = Math.max(1, Math.round(FXH * dpr));
+    fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function loop() {
+    fctx.clearRect(0, 0, FXW, FXH);
+    for (var i = parts.length - 1; i >= 0; i--) {
+      var p = parts[i];
+      p.life -= 1;
+      if (p.type === "balloon") {
+        p.y += p.vy;
+        p.phase += 0.03;
+        p.x += Math.sin(p.phase) * 0.8;
+        drawBalloon(p);
+      } else {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.g;
+        p.rot += p.vr;
+        drawConfetti(p);
+      }
+      if (p.life <= 0 || p.y > FXH + 80 || p.y < -120) parts.splice(i, 1);
+    }
+    if (parts.length) {
+      rafId = requestAnimationFrame(loop);
+    } else {
+      rafId = null;
+      fctx.clearRect(0, 0, FXW, FXH);
+    }
+  }
+
+  function ensureLoop() {
+    if (!rafId) rafId = requestAnimationFrame(loop);
+  }
+
+  function drawBalloon(p) {
+    fctx.save();
+    fctx.globalAlpha = Math.min(1, p.life / 40);
+    fctx.strokeStyle = "rgba(90,60,30,.35)";
+    fctx.lineWidth = 1.5;
+    fctx.beginPath();
+    fctx.moveTo(p.x, p.y + p.r * 1.15);
+    fctx.quadraticCurveTo(p.x + 8, p.y + p.r * 2, p.x, p.y + p.r * 2.8);
+    fctx.stroke();
+    fctx.fillStyle = p.color;
+    fctx.beginPath();
+    fctx.ellipse(p.x, p.y, p.r * 0.85, p.r, 0, 0, Math.PI * 2);
+    fctx.fill();
+    fctx.fillStyle = "rgba(255,255,255,.55)";
+    fctx.beginPath();
+    fctx.ellipse(p.x - p.r * 0.28, p.y - p.r * 0.35, p.r * 0.18, p.r * 0.26, -0.5, 0, Math.PI * 2);
+    fctx.fill();
+    fctx.restore();
+  }
+
+  function drawConfetti(p) {
+    fctx.save();
+    fctx.globalAlpha = Math.min(1, p.life / 30);
+    fctx.translate(p.x, p.y);
+    fctx.rotate(p.rot);
+    fctx.fillStyle = p.color;
+    fctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+    fctx.restore();
+  }
+
+  function burst(x, y, n) {
+    n = n || 18;
+    for (var i = 0; i < n; i++) {
+      var ang = Math.random() * Math.PI * 2;
+      var sp = 2 + Math.random() * 5;
+      parts.push({
+        type: "confetti",
+        x: x,
+        y: y,
+        vx: Math.cos(ang) * sp,
+        vy: Math.sin(ang) * sp - 2,
+        g: 0.18,
+        rot: Math.random() * 6,
+        vr: (Math.random() - 0.5) * 0.4,
+        w: 5 + Math.random() * 7,
+        h: 4 + Math.random() * 8,
+        color: pick(CONFETTI_COLORS),
+        life: 90 + Math.random() * 40,
+      });
+    }
+    ensureLoop();
+  }
+
+  function burstAt(el) {
+    var r = el.getBoundingClientRect();
+    var c = fxCanvas.getBoundingClientRect();
+    burst(r.left - c.left + r.width / 2, r.top - c.top + r.height / 2, 22);
+  }
+
+  function celebrate() {
+    for (var i = 0; i < 70; i++) {
+      parts.push({
+        type: "confetti",
+        x: Math.random() * FXW,
+        y: -20 - Math.random() * 200,
+        vx: (Math.random() - 0.5) * 2.5,
+        vy: 1.5 + Math.random() * 2.5,
+        g: 0.03,
+        rot: Math.random() * 6,
+        vr: (Math.random() - 0.5) * 0.3,
+        w: 6 + Math.random() * 8,
+        h: 6 + Math.random() * 10,
+        color: pick(CONFETTI_COLORS),
+        life: 320,
+      });
+    }
+    var spawned = 0;
+    var timer = setInterval(function () {
+      for (var k = 0; k < 2; k++) {
+        parts.push({
+          type: "balloon",
+          x: Math.random() * FXW,
+          y: FXH + 40,
+          vy: -(1.1 + Math.random() * 1.1),
+          r: 16 + Math.random() * 16,
+          color: pick(BALLOON_COLORS),
+          phase: Math.random() * 6,
+          life: 900,
+        });
+      }
+      spawned++;
+      if (spawned > 10) clearInterval(timer);
+      ensureLoop();
+    }, 380);
+    ensureLoop();
+  }
+
+  /* ------------------------------ التوست ------------------------------ */
+
+  var toastTimer = null;
+  function showToast(text) {
+    toastEl.textContent = text;
+    toastEl.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toastEl.classList.remove("show");
+    }, 1900);
+  }
+
+  /* ------------------------------ مولّد الأسئلة ------------------------------ */
+
+  function numOptions(n, count, max) {
+    var set = [n];
+    var deltas = shuffle([1, -1, 2, -2, 3, -3]);
+    for (var i = 0; i < deltas.length && set.length < count; i++) {
+      var v = n + deltas[i];
+      if (v >= 1 && v <= max && set.indexOf(v) === -1) set.push(v);
+    }
+    var v2 = 1;
+    while (set.length < count && v2 <= max) {
+      if (set.indexOf(v2) === -1) set.push(v2);
+      v2++;
+    }
+    return set;
+  }
+
+  function genColor(level) {
+    var n = CONFIG.levels[level].options;
+    var t = pick(COLORS);
+    var others = sampleExcept(COLORS, n - 1, [t]);
+    var opts = [t].concat(others).map(function (c) {
+      return { id: "c-" + c.id, kind: "swatch", hex: c.hex, label: c.name };
+    });
+    return {
+      type: "color",
+      prompt: "دوس على اللون " + t.name,
+      speak: "دوس على اللون " + t.name,
+      answerId: "c-" + t.id,
+      options: opts,
+    };
+  }
+
+  function genShape(level) {
+    var n = CONFIG.levels[level].options;
+    var t = pick(SHAPES);
+    var others = sampleExcept(SHAPES, n - 1, [t]);
+    var opts = [t].concat(others).map(function (s) {
+      return { id: "sh-" + s.id, kind: "shape", shape: s.id, label: s.name };
+    });
+    return {
+      type: "shape",
+      prompt: "دوس على ال" + t.name,
+      speak: "دوس على ال" + t.name,
+      answerId: "sh-" + t.id,
+      options: opts,
+    };
+  }
+
+  function genAnimalSound(level) {
+    var n = CONFIG.levels[level].options;
+    var a = pick(ANIMALS);
+    var others = sampleExcept(ANIMALS, n - 1, [a]);
+    var opts = [a].concat(others).map(function (x) {
+      return { id: "an-" + x.id, kind: "emoji", emoji: x.emoji, label: x.name };
+    });
+    return {
+      type: "animalSound",
+      prompt: 'مين اللي بيقول "' + a.sound + '"؟',
+      speak: "مين اللي بيقول " + a.sound,
+      answerId: "an-" + a.id,
+      options: opts,
+    };
+  }
+
+  function genAnimalName(level) {
+    var n = CONFIG.levels[level].options;
+    var a = pick(ANIMALS);
+    var others = sampleExcept(ANIMALS, n - 1, [a]);
+    var opts = [a].concat(others).map(function (x) {
+      return { id: "an-" + x.id, kind: "emoji", emoji: x.emoji, label: x.name };
+    });
+    return {
+      type: "animalName",
+      prompt: "فين " + a.name + "؟",
+      speak: "فين " + a.name,
+      answerId: "an-" + a.id,
+      options: opts,
+    };
+  }
+
+  function genSame(level) {
+    var n = CONFIG.levels[level].options;
+    var t = pick(SAME_POOL);
+    var others = sampleExcept(SAME_POOL, n - 1, [t]);
+    var opts = [t].concat(others).map(function (x, i) {
+      return { id: "sm-" + i, kind: "emoji", emoji: x.emoji, label: x.name };
+    });
+    return {
+      type: "same",
+      prompt: "دوس على الحاجة اللي زي دي",
+      speak: "دوس على الحاجة اللي زي دي",
+      answerId: "sm-0",
+      options: opts,
+      board: { kind: "items", emoji: t.emoji, n: 1, big: true },
+    };
+  }
+
+  function genOddOne(level) {
+    var n = CONFIG.levels[level].options;
+    var cat = pick(CATEGORIES);
+    var otherCats = CATEGORIES.filter(function (c) {
+      return c !== cat;
+    });
+    var otherCat = pick(otherCats);
+    var inside = sampleExcept(cat.items, n - 1, []);
+    var outsider = pick(otherCat.items);
+    var opts = inside.map(function (x, i) {
+      return { id: "od-" + i, kind: "emoji", emoji: x.emoji, label: x.name };
+    });
+    opts.push({ id: "od-out", kind: "emoji", emoji: outsider.emoji, label: outsider.name });
+    return {
+      type: "oddOne",
+      prompt: "مين اللي مش زي التانيين؟",
+      speak: "مين اللي مش زي التانيين",
+      answerId: "od-out",
+      options: opts,
+    };
+  }
+
+  function genRelated(level) {
+    var n = CONFIG.levels[level].options;
+    var p = pick(RELATED);
+    var others = RELATED.filter(function (x) {
+      return x !== p;
+    });
+    var distract = shuffle(others)
+      .slice(0, n - 1)
+      .map(function (x) {
+        return x.b;
+      });
+    var opts = [p.b].concat(distract).map(function (x, i) {
+      return { id: "rl-" + i, kind: "emoji", emoji: x.emoji, label: x.name };
+    });
+    return {
+      type: "related",
+      prompt: "إيه اللي بيروح مع " + p.a.name + "؟",
+      speak: "إيه اللي بيروح مع " + p.a.name,
+      answerId: "rl-0",
+      options: opts,
+      board: { kind: "items", emoji: p.a.emoji, n: 1, big: true },
+    };
+  }
+
+  function genOpposite(level) {
+    if (Math.random() < 0.22) {
+      var askHot = Math.random() < 0.5;
+      var hot = { id: "op-hot", kind: "emoji", emoji: HOT_COLD.a.emoji, label: HOT_COLD.a.label };
+      var cold = { id: "op-cold", kind: "emoji", emoji: HOT_COLD.b.emoji, label: HOT_COLD.b.label };
+      return {
+        type: "opposite",
+        prompt: "مين " + (askHot ? "السخن" : "البارد") + "؟",
+        speak: "مين " + (askHot ? "السخن" : "البارد"),
+        answerId: askHot ? "op-hot" : "op-cold",
+        options: [hot, cold],
+      };
+    }
+    var p = pick(OPPOSITE_PAIRS);
+    var a = { id: "op-a", kind: "size", w: p.a.w, h: p.a.h, color: p.a.color, label: p.a.label };
+    var b = { id: "op-b", kind: "size", w: p.b.w, h: p.b.h, color: p.b.color, label: p.b.label };
+    return {
+      type: "opposite",
+      prompt: "مين " + p.ask + "؟",
+      speak: "مين " + p.ask,
+      answerId: p.a.label === p.ask ? "op-a" : "op-b",
+      options: [a, b],
+    };
+  }
+
+  function genCount(level) {
+    var max = level === 1 ? 3 : level === 2 ? 5 : 10;
+    var n = 1 + rnd(max);
+    var item = pick(COUNT_ITEMS);
+    var nums = numOptions(n, CONFIG.levels[level].options, max);
+    var opts = nums.map(function (v) {
+      return { id: "n-" + v, kind: "glyph", text: String(v), label: String(v) };
+    });
+    return {
+      type: "count",
+      prompt: "كام " + item.one + "؟",
+      speak: "كام " + item.one,
+      answerId: "n-" + n,
+      options: opts,
+      board: { kind: "items", emoji: item.emoji, n: n },
+    };
+  }
+
+  function genNumberName(level) {
+    var max = level === 1 ? 3 : level === 2 ? 5 : 10;
+    var n = 1 + rnd(max);
+    var nums = numOptions(n, CONFIG.levels[level].options, max);
+    var opts = nums.map(function (v) {
+      return { id: "nn-" + v, kind: "glyph", text: String(v), label: String(v) };
+    });
+    return {
+      type: "numberName",
+      prompt: "دوس على رقم " + NUM_WORDS[n],
+      speak: "دوس على رقم " + NUM_WORDS[n],
+      answerId: "nn-" + n,
+      options: opts,
+    };
+  }
+
+  function genArabicLetter(level) {
+    var poolSize = level === 1 ? 5 : level === 2 ? 11 : ARABIC_LETTERS.length;
+    var pool = ARABIC_LETTERS.slice(0, poolSize);
+    var t = pick(pool);
+    var others = sampleExcept(pool, CONFIG.levels[level].options - 1, [t]);
+    var opts = [t].concat(others).map(function (x, i) {
+      return { id: "ar-" + i, kind: "glyph", text: x.l, label: x.n };
+    });
+    return {
+      type: "arabicLetter",
+      prompt: "فين حرف " + t.n + "؟",
+      speak: "فين حرف " + t.n,
+      answerId: "ar-0",
+      options: opts,
+    };
+  }
+
+  function genEnglishLetter(level) {
+    var poolSize = level === 2 ? 5 : 10;
+    var pool = ENGLISH_LETTERS.slice(0, poolSize);
+    var t = pick(pool);
+    var others = sampleExcept(pool, CONFIG.levels[level].options - 1, [t]);
+    var opts = [t].concat(others).map(function (x, i) {
+      return { id: "en-" + i, kind: "glyph", text: x.l, latin: true, label: x.n };
+    });
+    return {
+      type: "englishLetter",
+      prompt: "دوس على حرف " + t.l,
+      speak: "فين حرف " + t.n,
+      answerId: "en-0",
+      options: opts,
+    };
+  }
+
+  function genFirstLetter(level) {
+    var w = pick(FIRST_LETTER_WORDS);
+    var pool = ARABIC_LETTERS;
+    var others = sampleExcept(
+      pool.filter(function (x) {
+        return x.l !== w.l;
+      }),
+      CONFIG.levels[level].options - 1,
+      []
+    );
+    var target = pool.filter(function (x) {
+      return x.l === w.l;
+    })[0];
+    var opts = [target].concat(others).map(function (x, i) {
+      return { id: "fl-" + i, kind: "glyph", text: x.l, label: x.n };
+    });
+    return {
+      type: "firstLetter",
+      prompt: "إيه أول حرف في كلمة " + w.w + "؟",
+      speak: "إيه أول حرف في كلمة " + w.w,
+      answerId: "fl-0",
+      options: opts,
+    };
+  }
+
+  function genMoreLess(level) {
+    var a = 2 + rnd(5);
+    var b = 2 + rnd(5);
+    var guard = 0;
+    while (b === a && guard++ < 20) b = 2 + rnd(5);
+    var item = pick(COUNT_ITEMS);
+    var askMore = Math.random() < 0.6;
+    var bigger = a > b ? "A" : "B";
+    var answerId = askMore ? bigger : bigger === "A" ? "B" : "A";
+    return {
+      type: "moreLess",
+      prompt: askMore ? "مين فيهم أكتر؟" : "مين فيهم أقل؟",
+      speak: askMore ? "مين فيهم أكتر" : "مين فيهم أقل",
+      answerId: answerId,
+      options: [
+        { id: "A", kind: "group", emoji: item.emoji, n: a, label: String(a) },
+        { id: "B", kind: "group", emoji: item.emoji, n: b, label: String(b) },
+      ],
+    };
+  }
+
+  var GENERATORS = {
+    color: genColor,
+    shape: genShape,
+    animalSound: genAnimalSound,
+    animalName: genAnimalName,
+    same: genSame,
+    oddOne: genOddOne,
+    related: genRelated,
+    opposite: genOpposite,
+    count: genCount,
+    numberName: genNumberName,
+    arabicLetter: genArabicLetter,
+    englishLetter: genEnglishLetter,
+    firstLetter: genFirstLetter,
+    moreLess: genMoreLess,
+  };
+
+  function makeQuestion(level, lastType) {
+    var plan = TYPE_PLAN[level];
+    var type = lastType;
+    var tries = 0;
+    do {
+      type = pick(plan);
+      tries++;
+    } while (type === lastType && tries < 12);
+    return GENERATORS[type](level);
+  }
+
+  /* ------------------------------ الرسم ------------------------------ */
+
+  function optionHtml(o) {
+    if (o.kind === "emoji") return '<span class="emoji">' + o.emoji + "</span>";
+    if (o.kind === "glyph")
+      return (
+        '<span class="glyph' + (o.latin ? " latin" : "") + '">' + o.text + "</span>"
+      );
+    if (o.kind === "swatch")
+      return '<span class="swatch" style="background:' + o.hex + '"></span>';
+    if (o.kind === "shape")
+      return (
+        '<svg class="shape-svg" viewBox="0 0 100 100" fill="#ff9f43" aria-hidden="true">' +
+        SHAPE_SVG[o.shape] +
+        "</svg>"
+      );
+    if (o.kind === "size")
+      return (
+        '<span class="size-stage"><span class="size-box" style="width:' +
+        o.w +
+        ";height:" +
+        o.h +
+        ";background:" +
+        o.color +
+        '"></span></span>'
+      );
+    if (o.kind === "group") {
+      var s = "";
+      for (var i = 0; i < o.n; i++) s += o.emoji;
+      return '<span class="group">' + s + "</span>";
+    }
+    return "";
+  }
+
+  function colsFor(n) {
+    if (n <= 1) return 1;
+    if (n === 2) return 2;
+    if (n === 3) return 3;
+    return 4;
+  }
+
+  function renderProgress() {
+    var html = "";
+    for (var i = 0; i < state.goal; i++) {
+      html += '<span class="dot' + (i < state.correct ? " done" : "") + '"></span>';
+    }
+    progressEl.innerHTML = html;
+  }
+
+  function renderBoard(b) {
+    boardEl.innerHTML = "";
+    if (!b) return;
+    if (b.kind === "items") {
+      for (var i = 0; i < b.n; i++) {
+        var s = document.createElement("span");
+        s.className = "board-item";
+        s.textContent = b.emoji;
+        if (b.big) s.style.fontSize = "clamp(44px, 13vmin, 110px)";
+        boardEl.appendChild(s);
+      }
+    }
+  }
+
+  function renderRound() {
+    var q = state.round;
+    promptEl.textContent = q.prompt;
+    renderBoard(q.board);
+    var n = q.options.length;
+    optionsEl.className = "options cols-" + colsFor(n);
+    optionsEl.innerHTML = "";
+    q.options.forEach(function (o, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "opt";
+      if (o.kind === "size") b.className += " opt-size";
+      b.innerHTML = optionHtml(o);
+      b.setAttribute("aria-label", o.label || "");
+      b.addEventListener("click", function () {
+        onPick(i, b);
+      });
+      optionsEl.appendChild(b);
+    });
+    renderProgress();
+  }
+
+  /* ------------------------------ اللعب ------------------------------ */
+
+  function nextRound() {
+    state.wrong = 0;
+    state.locked = false;
+    var q = makeQuestion(state.level, state.lastType);
+    state.lastType = q.type;
+    q.options = shuffle(q.options);
+    q.answerIndex = indexOfId(q.options, q.answerId);
+    state.round = q;
+    renderRound();
+    speak(q.speak || q.prompt);
+  }
+
+  function onPick(i, el) {
+    if (state.locked || !state.round) return;
+    if (i === state.round.answerIndex) {
+      onCorrect(el);
+    } else {
+      onWrong(el);
+    }
+  }
+
+  function onCorrect(el) {
+    state.locked = true;
+    el.classList.add("right");
+    sfxCorrect();
+    burstAt(el);
+    state.correct++;
+    var line = pick(PRAISE);
+    showToast(line);
+    speak(line);
+    renderProgress();
+    setTimeout(function () {
+      state.locked = false;
+      if (state.correct >= state.goal) {
+        winLevel();
+      } else {
+        nextRound();
+      }
+    }, 1250);
+  }
+
+  function onWrong(el) {
+    el.classList.add("wrong");
+    sfxWrong();
+    var line = CORRECTION[Math.min(state.wrong, CORRECTION.length - 1)];
+    state.wrong++;
+    showToast(line);
+    speak(line);
+    setTimeout(function () {
+      el.classList.remove("wrong");
+    }, 520);
+    if (state.wrong >= 2) {
+      setTimeout(function () {
+        var right = optionsEl.querySelectorAll(".opt")[state.round.answerIndex];
+        if (right) right.classList.add("hint");
+      }, 650);
+    }
+    state.locked = true;
+    setTimeout(function () {
+      state.locked = false;
+    }, 600);
+  }
+
+  function winLevel() {
+    state.stars[state.level] = (state.stars[state.level] || 0) + 1;
+    saveStars();
+    var line = "شاطر يا " + CONFIG.childName + "! خلصت " + LEVEL_NAMES[state.level];
+    winTitle.textContent = "شاطر يا " + CONFIG.childName + "!";
+    winSub.textContent =
+      "خلصت " + LEVEL_NAMES[state.level] + " وخدت نجمة. عندك " + totalStars() + " نجمة";
+    btnNext.style.display = state.level < 3 ? "" : "none";
+    show("win");
+    speak(line);
+    sfxWin();
+    celebrate();
+  }
+
+  function totalStars() {
+    return (state.stars[1] || 0) + (state.stars[2] || 0) + (state.stars[3] || 0);
+  }
+
+  function startLevel(n) {
+    state.level = n;
+    state.correct = 0;
+    state.goal = CONFIG.levels[n].goal;
+    state.wrong = 0;
+    state.lastType = "";
+    state.round = null;
+    show("game");
+    sizeCanvas();
+    nextRound();
+  }
+
+  /* ------------------------------ الشاشات ------------------------------ */
+
+  function starText(n) {
+    if (!n) return "لسه";
+    if (n <= 5) {
+      var s = "";
+      for (var i = 0; i < n; i++) s += "⭐";
+      return s;
+    }
+    return "⭐ × " + n;
+  }
+
+  function renderLevels() {
+    levelsList.innerHTML = "";
+    [1, 2, 3].forEach(function (n) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "level-card l" + n;
+      b.innerHTML =
+        '<span class="level-badge">' +
+        n +
+        "</span>" +
+        '<span class="level-text"><span class="level-name">' +
+        LEVEL_NAMES[n] +
+        '</span><span class="level-hint">' +
+        LEVEL_HINTS[n] +
+        "</span></span>" +
+        '<span class="level-stars">' +
+        starText(state.stars[n] || 0) +
+        "</span>";
+      b.addEventListener("click", function () {
+        sfxTap();
+        startLevel(n);
+      });
+      levelsList.appendChild(b);
+    });
+  }
+
+  function renderHome() {
+    btnStart.textContent = CONFIG.greeting;
+    starsTotal.textContent = totalStars() ? "⭐ " + totalStars() + " نجمة" : "";
+  }
+
+  function goHome() {
+    stopSpeech();
+    state.round = null;
+    renderHome();
+    show("home");
+  }
+
+  /* ------------------------------ ربط الأزرار ------------------------------ */
+
+  function unlockAudio() {
+    ac();
+    refreshVoices();
+  }
+  document.addEventListener("touchstart", unlockAudio, { once: true, passive: true });
+  document.addEventListener("mousedown", unlockAudio, { once: true });
+
+  btnStart.addEventListener("click", function () {
+    unlockAudio();
+    sfxTap();
+    speak(CONFIG.greeting);
+    renderLevels();
+    show("levels");
+  });
+
+  $("photo-btn").addEventListener("click", function () {
+    unlockAudio();
+    sfxTap();
+    speak(CONFIG.greeting);
+    renderLevels();
+    show("levels");
+  });
+
+  $("btn-home-1").addEventListener("click", goHome);
+  $("btn-home-2").addEventListener("click", goHome);
+
+  $("btn-repeat").addEventListener("click", function () {
+    sfxTap();
+    if (state.round) speak(state.round.speak || state.round.prompt);
+  });
+
+  $("btn-again").addEventListener("click", function () {
+    sfxTap();
+    startLevel(state.level);
+  });
+
+  btnNext.addEventListener("click", function () {
+    sfxTap();
+    startLevel(Math.min(3, state.level + 1));
+  });
+
+  var photo = $("kid-photo");
+  photo.addEventListener("error", function () {
+    photo.classList.add("missing");
+  });
+
+  window.addEventListener("resize", sizeCanvas);
+  window.addEventListener("orientationchange", function () {
+    setTimeout(sizeCanvas, 250);
+  });
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) stopSpeech();
+  });
+
+  /* ------------------------------ وضع التشخيص ------------------------------ */
+
+  function renderDebug() {
+    if (!debugEl) return;
+    var last = speech.log.slice(-6);
+    debugEl.innerHTML =
+      "<b>debug</b><br>" +
+      last
+        .map(function (e) {
+          return (e.event || "?") + ": " + (e.text || e.reason || "");
+        })
+        .join("<br>");
+  }
+
+  function setupDebug() {
+    if (!/[?&]debug=1/.test(location.search)) return;
+    debugEl = document.createElement("div");
+    debugEl.style.cssText =
+      "position:fixed;left:0;bottom:0;z-index:99;max-width:60vw;max-height:40vh;overflow:auto;" +
+      "background:rgba(0,0,0,.75);color:#0f0;font:11px/1.5 monospace;padding:6px;direction:ltr;text-align:left;border-radius:6px";
+    document.body.appendChild(debugEl);
+    renderDebug();
+  }
+
+  /* ------------------------------ التشغيل ------------------------------ */
+
+  sizeCanvas();
+  renderHome();
+  renderLevels();
+  show("home");
+  setupDebug();
+
+  // أدوات للاختبار والمراجعة
+  window.__game = {
+    state: state,
+    log: speech.log,
+    speak: speak,
+    startLevel: startLevel,
+    nextRound: nextRound,
+    goHome: goHome,
+    totalStars: totalStars,
+    hasVoice: function () {
+      refreshVoices();
+      return speech.voice ? speech.voice.name + " / " + speech.voice.lang : null;
+    },
+    version: "1.0.0",
+  };
+})();
