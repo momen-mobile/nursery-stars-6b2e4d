@@ -766,9 +766,8 @@
     if (b.kind === "items") {
       for (var i = 0; i < b.n; i++) {
         var s = document.createElement("span");
-        s.className = "board-item";
+        s.className = b.big ? "board-item big" : "board-item";
         s.textContent = b.emoji;
-        if (b.big) s.style.fontSize = "clamp(44px, 13vmin, 110px)";
         boardEl.appendChild(s);
       }
     }
