@@ -792,3 +792,167 @@ body {
 .level-card.l4 { background: linear-gradient(180deg, #5fd6c4 0%, #1f9c8f 100%); }
 .level-card.l5 { background: linear-gradient(180deg, #ffc06b 0%, #ef8b1c 100%); }
 .level-card.l6 { background: linear-gradient(180deg, #ff96b6 0%, #d94677 100%); }
+
+/* ================= التلميع: حركة، عمق، احتواء ================= */
+
+/* 1) خلفية دافية بعمق */
+body {
+  background:
+    radial-gradient(1200px 820px at 15% 0%, #fff3dd 0%, rgba(255, 243, 221, 0) 60%),
+    radial-gradient(900px 720px at 88% 8%, #ffe4ef 0%, rgba(255, 228, 239, 0) 55%),
+    radial-gradient(1000px 900px at 50% 112%, #e6f5ff 0%, rgba(230, 245, 255, 0) 60%),
+    linear-gradient(180deg, #fff8ef 0%, #fbead8 100%);
+  background-attachment: fixed;
+}
+#app::before,
+#app::after {
+  content: "";
+  position: absolute;
+  width: 46vmin;
+  height: 46vmin;
+  border-radius: 50%;
+  filter: blur(26px);
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 0;
+}
+#app::before {
+  top: -14vmin;
+  inset-inline-start: -12vmin;
+  background: radial-gradient(circle, #ffd9a8, rgba(255, 217, 168, 0));
+  animation: floatA 18s ease-in-out infinite;
+}
+#app::after {
+  bottom: -16vmin;
+  inset-inline-end: -12vmin;
+  background: radial-gradient(circle, #cfe8ff, rgba(207, 232, 255, 0));
+  animation: floatB 22s ease-in-out infinite;
+}
+@keyframes floatA {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(4vmin, 3vmin, 0) scale(1.08); }
+}
+@keyframes floatB {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.05); }
+  50% { transform: translate3d(-5vmin, -3vmin, 0) scale(1); }
+}
+
+/* 2) انتقال ناعم بين الشاشات */
+.screen {
+  display: flex;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(1.4vmin) scale(0.985);
+  transition: opacity 0.24s ease, transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2),
+    visibility 0.24s;
+  z-index: 1;
+  overflow-y: auto;
+}
+.screen.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  z-index: 2;
+}
+#screen-win {
+  background: linear-gradient(180deg, rgba(255, 248, 239, 0.94), rgba(253, 233, 212, 0.96));
+}
+
+/* 3) الزرار بيستجيب للصباع */
+.opt,
+.match-item,
+.level-card,
+.big-start,
+.icon-btn,
+.story-btn,
+.photo-btn {
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.12s ease, box-shadow 0.14s ease, background 0.2s ease,
+    border-color 0.2s ease;
+}
+.opt:active,
+.match-item:active,
+.level-card:active,
+.big-start:active,
+.icon-btn:active,
+.story-btn:active {
+  transform: scale(0.955);
+  box-shadow: 0 0.3vmin 0.8vmin rgba(160, 100, 40, 0.18);
+}
+
+/* 4) بطاقات أكبر وأدفأ */
+.opt {
+  min-height: clamp(84px, 19vmin, 176px);
+  border-radius: clamp(16px, 3.2vmin, 34px);
+  box-shadow: 0 1.2vmin 2.6vmin rgba(160, 100, 40, 0.14);
+}
+.opt .emoji { font-size: clamp(40px, 11vmin, 92px); }
+.opt .glyph { font-size: clamp(34px, 10vmin, 84px); }
+.opt .group {
+  font-size: clamp(14px, 3.6vmin, 30px);
+  line-height: 1.15;
+  word-break: break-all;
+  text-align: center;
+}
+
+/* 5) احتواء الشبكة — مفيش خروج بره الشاشة في أي عرض */
+html,
+body {
+  overflow-x: hidden;
+}
+.options {
+  width: 100%;
+  max-width: min(100%, 1080px);
+  margin-inline: auto;
+  box-sizing: border-box;
+  grid-auto-rows: minmax(0, auto);
+  align-content: center;
+  justify-items: stretch;
+}
+.options.cols-1 { grid-template-columns: minmax(0, 1fr); }
+.options.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.options.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.options.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.opt { min-width: 0; }
+.match-area {
+  width: 100%;
+  max-width: min(100%, 820px);
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+.match-item { min-width: 0; }
+
+@media (min-width: 700px) and (orientation: landscape) {
+  .options.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .options.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* 6) النجوم بتطلع بحركة */
+.win-star,
+.level-stars {
+  animation: starPop 0.55s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+@keyframes starPop {
+  0% { transform: scale(0.2) rotate(-18deg); opacity: 0; }
+  60% { transform: scale(1.15) rotate(5deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+/* 7) ملء الفراغ على الموبايل */
+#screen-game {
+  justify-content: flex-start;
+}
+#screen-game .prompt {
+  margin-top: auto;
+}
+#screen-game .options {
+  margin-bottom: auto;
+  flex: 0 1 auto;
+}
+
+#screen-game .options.match-wrap {
+  margin-bottom: auto;
+  flex: 1 1 auto;
+}

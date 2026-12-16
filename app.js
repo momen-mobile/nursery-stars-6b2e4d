@@ -1392,6 +1392,11 @@
   };
 
   function makeQuestion(level, lastType) {
+    // أول سؤالين: أسهل نوع في المستوى
+    if (state && state.correct < 2) {
+      var easy = pick(EASY_TYPES);
+      if (GENERATORS[easy]) return GENERATORS[easy](level);
+    }
     var plan = TYPE_PLAN[level];
     var type = lastType;
     var tries = 0;
@@ -1656,7 +1661,7 @@
   }
 
   function renderMatch(q) {
-    optionsEl.className = "options cols-1";
+    optionsEl.className = "options cols-1 match-wrap";
     optionsEl.innerHTML = "";
     var area = document.createElement("div");
     area.className = "match-area";
@@ -1716,6 +1721,7 @@
       b.innerHTML = optionHtml(o);
       b.setAttribute("aria-label", o.label || "");
       b.addEventListener("click", function () {
+        sfxTap();
         onPick(i, b);
       });
       optionsEl.appendChild(b);
@@ -2093,6 +2099,61 @@
         selected: m.selected,
         lines: m.svg ? m.svg.childNodes.length : 0,
       };
+    },
+    validateQuestions: function (rounds) {
+      rounds = rounds || 300;
+      var fails = [];
+      var total = 0;
+      var byType = {};
+      for (var lvl = 1; lvl <= 6; lvl++) {
+        for (var i = 0; i < rounds; i++) {
+          var q;
+          try {
+            q = GENERATORS[pick(TYPE_PLAN[lvl])](lvl);
+          } catch (e) {
+            fails.push({ level: lvl, error: String(e) });
+            continue;
+          }
+          total++;
+          byType[q.type] = (byType[q.type] || 0) + 1;
+          if (q.match) {
+            if (!q.pairs || q.pairs.length < 2) fails.push({ level: lvl, type: q.type, why: "too few pairs" });
+            var lids = {};
+            var rights = {};
+            (q.pairs || []).forEach(function (pr) {
+              if (lids[pr.id]) fails.push({ level: lvl, type: q.type, why: "duplicate pair id" });
+              lids[pr.id] = 1;
+              var rk = JSON.stringify(pr.right);
+              if (rights[rk]) fails.push({ level: lvl, type: q.type, why: "duplicate right item" });
+              rights[rk] = 1;
+              if (!pr.left || !pr.right) fails.push({ level: lvl, type: q.type, why: "missing side" });
+            });
+            continue;
+          }
+          if (!q.options || !q.options.length) {
+            fails.push({ level: lvl, type: q.type, why: "no options" });
+            continue;
+          }
+          var idx = indexOfId(q.options, q.answerId);
+          if (q.options[idx].id !== q.answerId) {
+            fails.push({ level: lvl, type: q.type, key: q.key, why: "answer not among options", answerId: q.answerId,
+              options: q.options.map(function (o) { return o.label || o.text || o.id; }) });
+          }
+          var seenId = {};
+          var seenLabel = {};
+          q.options.forEach(function (o) {
+            if (seenId[o.id]) fails.push({ level: lvl, type: q.type, why: "duplicate option id", id: o.id });
+            seenId[o.id] = 1;
+            var lb = (o.label || "") + "|" + (o.text || "") + "|" + (o.emoji || "");
+            if (seenLabel[lb]) fails.push({ level: lvl, type: q.type, why: "duplicate option", label: o.label });
+            seenLabel[lb] = 1;
+          });
+          if (q.answerIndex !== undefined && q.options[q.answerIndex] && q.options[q.answerIndex].id !== q.answerId) {
+            fails.push({ level: lvl, type: q.type, why: "answerIndex mismatch" });
+          }
+        }
+      }
+      return { total: total, failCount: fails.length, fails: fails.slice(0, 12), types: Object.keys(byType).length };
     },
     audioCoverage: function (rounds) {
       rounds = rounds || 400;
