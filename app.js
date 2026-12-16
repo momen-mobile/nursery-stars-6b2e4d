@@ -355,7 +355,8 @@
       })
       .then(function (info) {
         clips.ready = true;
-        clips.available = (info && info.count) || 0;
+        clips.available =
+          (info && (info.count || (info.length ? info.length : 0))) || 0;
         clipLog({ event: "clips-ready", count: clips.available });
         updateSoundNote();
       })

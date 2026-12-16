@@ -44,7 +44,7 @@ import json, os, sys, glob
 out = sys.argv[1]
 files = sorted(os.path.basename(p)[:-4] for p in glob.glob(os.path.join(out, "*.mp3")))
 size = sum(os.path.getsize(p) for p in glob.glob(os.path.join(out, "*.mp3")))
-json.dump({"count": len(files), "bytes": size, "keys": files}, open(os.path.join(out, "index.json"), "w"))
+json.dump(files, open(os.path.join(out, "index.json"), "w"))
 print(f"clips: {len(files)}  total: {size/1024:.0f} KB")
 PY
 du -sh assets/audio
