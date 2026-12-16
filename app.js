@@ -376,10 +376,7 @@
     }
   }
 
-  function playClip(key, fallbackText) {
-    var man = audioManifest();
-    var entry = man && key ? man[key] : null;
-    if (!clips.ready || !entry) return false;
+  function clipElement(key, entry) {
     var a = clips.cache[key];
     if (!a) {
       a = new Audio();
@@ -397,6 +394,15 @@
       });
       clips.cache[key] = a;
     }
+    return a;
+  }
+
+  function playClip(key, fallbackText) {
+    var man = audioManifest();
+    var entry = man && key ? man[key] : null;
+    if (!clips.ready || !entry) return false;
+    stopSequence();
+    var a = clipElement(key, entry);
     if (clips.current && clips.current !== a) {
       try {
         clips.current.pause();
@@ -430,6 +436,68 @@
     var text = (entry && entry.t) || fallbackText;
     if (playClip(key, text)) return;
     speak(text);
+  }
+
+  function storyKeysFor(id) {
+    return ["story_" + id + "_1", "story_" + id + "_2", "story_" + id + "_3"];
+  }
+
+  var seqToken = 0;
+
+  function stopSequence() {
+    seqToken++;
+  }
+
+  // بيشغّل أكتر من مقطع ورا بعض (قصة مثلاً)
+  function playSequence(keys, done) {
+    var man = audioManifest() || {};
+    var token = ++seqToken;
+    var i = 0;
+    var step = function () {
+      if (token !== seqToken) return;
+      if (i >= keys.length) {
+        if (done) done();
+        return;
+      }
+      var key = keys[i++];
+      var entry = man[key];
+      if (!clips.ready || !entry) {
+        if (entry) speak(entry.t);
+        setTimeout(step, entry ? 2400 : 400);
+        return;
+      }
+      var a = clipElement(key, entry);
+      var fired = false;
+      var adv = function () {
+        if (fired) return;
+        fired = true;
+        a.removeEventListener("ended", adv);
+        step();
+      };
+      a.addEventListener("ended", adv);
+      a.addEventListener("error", adv, { once: true });
+      if (clips.current && clips.current !== a) {
+        try {
+          clips.current.pause();
+          clips.current.currentTime = 0;
+        } catch (e) {}
+      }
+      clips.current = a;
+      try {
+        a.currentTime = 0;
+      } catch (e) {}
+      clipLog({ event: "request", key: key, file: entry.f, seq: true });
+      var pr = a.play();
+      if (pr && pr.catch) {
+        pr.catch(function (err) {
+          var name = (err && err.name) || String(err);
+          clipLog({ event: "play-failed", key: key, err: name });
+          if (name !== "AbortError") speak(entry.t);
+          adv();
+        });
+      }
+    };
+    step();
   }
 
   function replayQuestion() {
@@ -977,6 +1045,222 @@
     };
   }
 
+  function genEnColor(level) {
+    var n = CONFIG.levels[level].options;
+    var t = pick(EN_COLORS);
+    var others = sampleExcept(EN_COLORS, n - 1, [t]);
+    var opts = [t].concat(others).map(function (c) {
+      return { id: "ec-" + c.id, kind: "swatch", hex: c.hex, label: c.name };
+    });
+    return {
+      type: "enColor",
+      key: "en_color_" + t.id,
+      prompt: "Touch the " + t.en + " one",
+      answerId: "ec-" + t.id,
+      options: opts,
+    };
+  }
+
+  function genEnAnimal(level) {
+    var n = CONFIG.levels[level].options;
+    var a = pick(ANIMALS);
+    var others = sampleExcept(ANIMALS, n - 1, [a]);
+    var opts = [a].concat(others).map(function (x) {
+      return { id: "ea-" + x.id, kind: "emoji", emoji: x.emoji, label: x.name };
+    });
+    return {
+      type: "enAnimal",
+      key: "en_animal_" + a.id,
+      prompt: "Where is the " + a.en + "?",
+      answerId: "ea-" + a.id,
+      options: opts,
+    };
+  }
+
+  function genEnObject(level) {
+    var n = CONFIG.levels[level].options;
+    var t = pick(EN_OBJECTS);
+    var others = sampleExcept(EN_OBJECTS, n - 1, [t]);
+    var opts = [t].concat(others).map(function (x) {
+      return { id: "eo-" + x.id, kind: "emoji", emoji: x.emoji, label: x.name };
+    });
+    return {
+      type: "enObject",
+      key: "en_object_" + t.id,
+      prompt: "Where is the " + t.en + "?",
+      answerId: "eo-" + t.id,
+      options: opts,
+    };
+  }
+
+  function genEnNumber(level) {
+    var max = level >= 6 ? 10 : 5;
+    var t = pick(EN_NUMBERS.slice(0, max));
+    var set = numOptions(t.n, CONFIG.levels[level].options, max);
+    var opts = set.map(function (v) {
+      return { id: "enn-" + v, kind: "glyph", text: String(v), label: String(v) };
+    });
+    return {
+      type: "enNumber",
+      key: "en_number_" + t.n,
+      prompt: "Touch number " + t.en,
+      answerId: "enn-" + t.n,
+      options: opts,
+    };
+  }
+
+  function genEnCount(level) {
+    var max = level >= 6 ? 10 : 5;
+    var n = 1 + rnd(max);
+    var item = pick(COUNT_ITEMS);
+    var nums = numOptions(n, CONFIG.levels[level].options, max);
+    var opts = nums.map(function (v) {
+      return { id: "nc-" + v, kind: "glyph", text: String(v), label: String(v) };
+    });
+    return {
+      type: "enCount",
+      key: "en_count_" + pad2(COUNT_ITEMS.indexOf(item) + 1),
+      prompt: "How many " + item.enPl + "?",
+      answerId: "nc-" + n,
+      options: opts,
+      board: { kind: "items", emoji: item.emoji, n: n },
+    };
+  }
+
+  function genFace(level) {
+    var n = CONFIG.levels[level].options;
+    var t = pick(FACES);
+    var others = sampleExcept(FACES, n - 1, [t]);
+    var opts = [t].concat(others).map(function (f) {
+      return { id: "fc-" + f.id, kind: "emoji", emoji: f.emoji, label: f.name };
+    });
+    return {
+      type: "face",
+      key: "q_face_" + t.id,
+      prompt: "مين " + t.name + "؟",
+      answerId: "fc-" + t.id,
+      options: opts,
+    };
+  }
+
+  function genYesNo(level) {
+    var a = pick(SAME_POOL);
+    var same = Math.random() < 0.5;
+    var shown = same
+      ? a
+      : pick(
+          SAME_POOL.filter(function (x) {
+            return x !== a;
+          })
+        );
+    var opts = [
+      { id: "yn-yes", kind: "emoji", emoji: "✅", label: "أيوه" },
+      { id: "yn-no", kind: "emoji", emoji: "❌", label: "لأ" },
+    ];
+    return {
+      type: "yesNo",
+      key: "q_yn_" + pad2(SAME_POOL.indexOf(a) + 1),
+      prompt: "ده " + a.name + "؟",
+      answerId: same ? "yn-yes" : "yn-no",
+      options: opts,
+      board: { kind: "items", emoji: shown.emoji, n: 1, big: true },
+    };
+  }
+
+  function genUse(level) {
+    var n = CONFIG.levels[level].options;
+    var t = pick(USE_OBJECTS);
+    var others = sampleExcept(USE_OBJECTS, n - 1, [t]);
+    var opts = [t].concat(others).map(function (x) {
+      return { id: "us-" + x.id, kind: "emoji", emoji: x.emoji, label: x.name };
+    });
+    return {
+      type: "use",
+      key: "q_use_" + t.id,
+      prompt: "إيه اللي " + t.use + "؟",
+      answerId: "us-" + t.id,
+      options: opts,
+    };
+  }
+
+  function genCategory(level) {
+    var cat = pick(CATEGORIES);
+    var otherCats = CATEGORIES.filter(function (c) {
+      return c !== cat;
+    });
+    var inside = pick(cat.items);
+    var distract = shuffle(otherCats)
+      .slice(0, CONFIG.levels[level].options - 1)
+      .map(function (c) {
+        return pick(c.items);
+      });
+    var opts = [inside].concat(distract).map(function (x, i) {
+      return { id: "ct-" + i, kind: "emoji", emoji: x.emoji, label: x.name };
+    });
+    return {
+      type: "category",
+      key: "q_cat_" + cat.id,
+      prompt: "دوس على حاجة من " + cat.label,
+      answerId: "ct-0",
+      options: opts,
+    };
+  }
+
+  function genPreposition(level) {
+    var t = pick(PREPOSITIONS);
+    var others = sampleExcept(PREPOSITIONS, CONFIG.levels[level].options - 1, [t]);
+    var opts = [t].concat(others).map(function (p) {
+      return { id: "pp-" + p.id, kind: "scene", pos: p.id, label: p.name };
+    });
+    return {
+      type: "preposition",
+      key: "q_prep_" + t.id,
+      prompt: "فين الكورة اللي " + t.name + "؟",
+      answerId: "pp-" + t.id,
+      options: opts,
+    };
+  }
+
+  function genStory(level) {
+    var st = pick(STORIES);
+    return {
+      type: "story",
+      key: "story_" + st.id + "_q",
+      storyKeys: [
+        "story_" + st.id + "_1",
+        "story_" + st.id + "_2",
+        "story_" + st.id + "_3",
+      ],
+      prompt: st.question,
+      answerId: st.answerId,
+      options: st.options.slice(),
+      board: { kind: "story", lines: st.lines, storyId: st.id },
+    };
+  }
+
+  function genSayIt(level) {
+    var it = pick(SAY_IT);
+    return {
+      type: "sayIt",
+      key: it.key,
+      prompt: it.prompt,
+      answerId: "say-ok",
+      options: [{ id: "say-ok", kind: "sayok", label: "قلتها" }],
+      board: { kind: "say", emoji: "🗣️" },
+    };
+  }
+
+  function genPersonal(level) {
+    var p = pick(PERSONAL);
+    return {
+      type: "personal",
+      key: p.key,
+      prompt: p.prompt,
+      answerId: p.answerId,
+      options: p.options.slice(),
+    };
+  }
+
   var GENERATORS = {
     color: genColor,
     shape: genShape,
@@ -992,6 +1276,19 @@
     englishLetter: genEnglishLetter,
     firstLetter: genFirstLetter,
     moreLess: genMoreLess,
+    enColor: genEnColor,
+    enAnimal: genEnAnimal,
+    enObject: genEnObject,
+    enNumber: genEnNumber,
+    enCount: genEnCount,
+    face: genFace,
+    yesNo: genYesNo,
+    use: genUse,
+    category: genCategory,
+    preposition: genPreposition,
+    story: genStory,
+    sayIt: genSayIt,
+    personal: genPersonal,
   };
 
   function makeQuestion(level, lastType) {
@@ -1031,6 +1328,11 @@
         o.color +
         '"></span></span>'
       );
+    if (o.kind === "scene")
+      return (
+        '<span class="scene s-' + o.pos + '"><span class="crate"></span><span class="ball"></span></span>'
+      );
+    if (o.kind === "sayok") return '<span class="sayok">✅ ' + (o.label || "قلتها") + "</span>";
     if (o.kind === "group") {
       var s = "";
       for (var i = 0; i < o.n; i++) s += o.emoji;
@@ -1057,6 +1359,37 @@
   function renderBoard(b) {
     boardEl.innerHTML = "";
     if (!b) return;
+    if (b.kind === "story") {
+      var box = document.createElement("div");
+      box.className = "story-box";
+      var lines = document.createElement("div");
+      lines.className = "story-lines";
+      for (var li = 0; li < b.lines.length; li++) {
+        var ln = document.createElement("div");
+        ln.className = "story-line";
+        ln.textContent = b.lines[li];
+        lines.appendChild(ln);
+      }
+      var rp = document.createElement("button");
+      rp.type = "button";
+      rp.className = "story-btn";
+      rp.textContent = "🔊 اسمع القصة";
+      rp.addEventListener("click", function () {
+        sfxTap();
+        playSequence(storyKeysFor(b.storyId));
+      });
+      box.appendChild(lines);
+      box.appendChild(rp);
+      boardEl.appendChild(box);
+      return;
+    }
+    if (b.kind === "say") {
+      var sb = document.createElement("div");
+      sb.className = "say-board";
+      sb.textContent = b.emoji || "🗣️";
+      boardEl.appendChild(sb);
+      return;
+    }
     if (b.kind === "items") {
       for (var i = 0; i < b.n; i++) {
         var s = document.createElement("span");
@@ -1100,7 +1433,14 @@
     q.answerIndex = indexOfId(q.options, q.answerId);
     state.round = q;
     renderRound();
-    say(q.key, q.speak || q.prompt);
+    if (q.storyKeys) {
+      stopSpeech();
+      playSequence(q.storyKeys, function () {
+        say(q.key, q.speak || q.prompt);
+      });
+    } else {
+      say(q.key, q.speak || q.prompt);
+    }
   }
 
   function onPick(i, el) {
@@ -1184,7 +1524,7 @@
     winTitle.textContent = "شاطر يا " + CONFIG.childName + "!";
     winSub.textContent =
       "خلصت " + LEVEL_NAMES[state.level] + " وخدت نجمة. عندك " + totalStars() + " نجمة";
-    btnNext.style.display = state.level < 3 ? "" : "none";
+    btnNext.style.display = state.level < 6 ? "" : "none";
     show("win");
     say("levelend_" + state.level, line);
     sfxWin();
@@ -1192,7 +1532,9 @@
   }
 
   function totalStars() {
-    return (state.stars[1] || 0) + (state.stars[2] || 0) + (state.stars[3] || 0);
+    var t = 0;
+    for (var i = 1; i <= 6; i++) t += state.stars[i] || 0;
+    return t;
   }
 
   function startLevel(n) {
@@ -1221,7 +1563,7 @@
 
   function renderLevels() {
     levelsList.innerHTML = "";
-    [1, 2, 3].forEach(function (n) {
+    [1, 2, 3, 4, 5, 6].forEach(function (n) {
       var b = document.createElement("button");
       b.type = "button";
       b.className = "level-card l" + n;
@@ -1317,7 +1659,7 @@
 
   btnNext.addEventListener("click", function () {
     sfxTap();
-    startLevel(Math.min(3, state.level + 1));
+    startLevel(Math.min(6, state.level + 1));
   });
 
   var photo = $("kid-photo");
@@ -1414,13 +1756,33 @@
         current: clips.current ? clips.current.getAttribute("src") : null,
       };
     },
+    forceType: function (level, type) {
+      var q = GENERATORS[type](level);
+      state.round = q;
+      state.lastType = type;
+      q.options = shuffle(q.options);
+      q.answerIndex = indexOfId(q.options, q.answerId);
+      renderRound();
+      if (q.storyKeys) {
+        stopSpeech();
+        playSequence(q.storyKeys, function () {
+          say(q.key, q.speak || q.prompt);
+        });
+      } else {
+        say(q.key, q.speak || q.prompt);
+      }
+      return { type: q.type, key: q.key, storyKeys: q.storyKeys || null };
+    },
+    allTypes: function () {
+      return Object.keys(GENERATORS);
+    },
     audioCoverage: function (rounds) {
       rounds = rounds || 400;
       var man = audioManifest() || {};
       var missing = {};
       var seen = {};
       var types = {};
-      for (var lvl = 1; lvl <= 3; lvl++) {
+      for (var lvl = 1; lvl <= 6; lvl++) {
         for (var i = 0; i < rounds; i++) {
           var q = makeQuestion(lvl, "");
           types[q.type] = (types[q.type] || 0) + 1;
@@ -1433,7 +1795,7 @@
         }
       }
       return {
-        generated: rounds * 3,
+        generated: rounds * 6,
         missingKeys: Object.keys(missing),
         keysSeen: Object.keys(seen).length,
         manifestKeys: Object.keys(man).length,
@@ -1443,6 +1805,6 @@
         types: types,
       };
     },
-    version: "1.2.1",
+    version: "1.3.0",
   };
 })();

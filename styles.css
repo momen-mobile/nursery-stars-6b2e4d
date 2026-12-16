@@ -656,3 +656,74 @@ body {
     animation: none;
   }
 }
+
+/* ===== المستويات ٤-٦: مشاهد، قصص، وزرار "قلتها" ===== */
+.levels-list {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.scene {
+  position: relative;
+  display: block;
+  width: 92px;
+  height: 86px;
+}
+.scene .crate {
+  position: absolute;
+  left: 12px;
+  top: 24px;
+  width: 44px;
+  height: 36px;
+  border: 4px solid #b07b3a;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.45);
+}
+.scene .ball {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ff6b6b;
+  box-shadow: inset -4px -4px 0 rgba(0, 0, 0, 0.08);
+}
+.scene.s-above .ball { left: 23px; top: 0; }
+.scene.s-under .ball { left: 23px; top: 62px; }
+.scene.s-inside .ball { left: 23px; top: 32px; }
+.scene.s-next .ball { left: 62px; top: 30px; }
+
+.story-box {
+  background: #fff;
+  border-radius: 18px;
+  padding: 12px 14px;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.06);
+  max-width: min(92vw, 520px);
+}
+.story-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 9px;
+}
+.story-line {
+  font-size: clamp(15px, 4.4vw, 20px);
+  color: #5b3a24;
+  line-height: 1.45;
+}
+.story-btn {
+  background: #ffd166;
+  border: 0;
+  border-radius: 999px;
+  padding: 9px 18px;
+  font: inherit;
+  font-size: 16px;
+  color: #5b3a24;
+  box-shadow: 0 3px 0 #e6b74f;
+}
+.say-board {
+  font-size: clamp(46px, 14vw, 72px);
+  line-height: 1;
+}
+.sayok {
+  font-size: clamp(18px, 5vw, 24px);
+  font-weight: 700;
+}

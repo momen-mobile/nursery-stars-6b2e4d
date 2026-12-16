@@ -14,16 +14,29 @@ var CONFIG = {
   levels: {
     1: { goal: 8, options: 3 },
     2: { goal: 10, options: 3 },
-    3: { goal: 12, options: 4 }
+    3: { goal: 12, options: 4 },
+    4: { goal: 10, options: 3 },
+    5: { goal: 12, options: 3 },
+    6: { goal: 14, options: 4 }
   }
 };
 
-var LEVEL_NAMES = { 1: "المستوى الأول", 2: "المستوى التاني", 3: "المستوى التالت" };
+var LEVEL_NAMES = {
+  1: "المستوى الأول",
+  2: "المستوى التاني",
+  3: "المستوى التالت",
+  4: "المستوى الرابع",
+  5: "المستوى الخامس",
+  6: "المستوى السادس"
+};
 
 var LEVEL_HINTS = {
   1: "ألوان وأشكال وحيوانات",
   2: "عكوس وربط وحروف",
   3: "أصعب شوية وعد لحد ١٠",
+  4: "إنجليزي وأحاسيس",
+  5: "أسئلة الحضانة وقصة",
+  6: "إنجليزي وقصص أصعب شوية",
 };
 
 // المدح — بيتقال بالاسم
@@ -76,34 +89,34 @@ var SHAPE_SVG = {
 };
 
 var ANIMALS = [
-  { id: "cat", name: "القطة", emoji: "🐱", sound: "مياو" },
-  { id: "dog", name: "الكلب", emoji: "🐶", sound: "هَو هَو" },
-  { id: "duck", name: "البطة", emoji: "🦆", sound: "بَط بَط" },
-  { id: "cow", name: "البقرة", emoji: "🐮", sound: "مُو" },
-  { id: "sheep", name: "الخروف", emoji: "🐑", sound: "مَاع" },
-  { id: "mouse", name: "الفار", emoji: "🐭", sound: "بيص بيص" },
-  { id: "lion", name: "الأسد", emoji: "🦁", sound: "أررر" },
-  { id: "elephant", name: "الفيل", emoji: "🐘", sound: "بارر" },
-  { id: "rooster", name: "الديك", emoji: "🐓", sound: "كوكوكو" },
-  { id: "horse", name: "الحصان", emoji: "🐴", sound: "هيهيهي" },
-  { id: "bird", name: "العصفورة", emoji: "🐦", sound: "زقزقة" },
-  { id: "frog", name: "الضفدع", emoji: "🐸", sound: "كواك" },
-  { id: "monkey", name: "القرد", emoji: "🐵", sound: "أُو أُو" },
-  { id: "bee", name: "النحلة", emoji: "🐝", sound: "زززز" },
+  { id: "cat", name: "القطة", emoji: "🐱", sound: "مياو" , en: "cat" },
+  { id: "dog", name: "الكلب", emoji: "🐶", sound: "هَو هَو" , en: "dog" },
+  { id: "duck", name: "البطة", emoji: "🦆", sound: "بَط بَط" , en: "duck" },
+  { id: "cow", name: "البقرة", emoji: "🐮", sound: "مُو" , en: "cow" },
+  { id: "sheep", name: "الخروف", emoji: "🐑", sound: "مَاع" , en: "sheep" },
+  { id: "mouse", name: "الفار", emoji: "🐭", sound: "بيص بيص" , en: "mouse" },
+  { id: "lion", name: "الأسد", emoji: "🦁", sound: "أررر" , en: "lion" },
+  { id: "elephant", name: "الفيل", emoji: "🐘", sound: "بارر" , en: "elephant" },
+  { id: "rooster", name: "الديك", emoji: "🐓", sound: "كوكوكو" , en: "rooster" },
+  { id: "horse", name: "الحصان", emoji: "🐴", sound: "هيهيهي" , en: "horse" },
+  { id: "bird", name: "العصفورة", emoji: "🐦", sound: "زقزقة" , en: "bird" },
+  { id: "frog", name: "الضفدع", emoji: "🐸", sound: "كواك" , en: "frog" },
+  { id: "monkey", name: "القرد", emoji: "🐵", sound: "أُو أُو" , en: "monkey" },
+  { id: "bee", name: "النحلة", emoji: "🐝", sound: "زززز" , en: "bee" },
 ];
 
 // حاجات للعد والتصنيف
 var COUNT_ITEMS = [
-  { emoji: "🍎", one: "تفاحة" },
-  { emoji: "🍌", one: "موزة" },
-  { emoji: "🍓", one: "فراولة" },
-  { emoji: "🎈", one: "بالونة" },
-  { emoji: "⭐", one: "نجمة" },
-  { emoji: "🐟", one: "سمكة" },
-  { emoji: "🌸", one: "وردة" },
-  { emoji: "🚗", one: "عربية" },
-  { emoji: "🥚", one: "بيضة" },
-  { emoji: "🧸", one: "دب" },
+  { emoji: "🍎", one: "تفاحة" , en: "apple", enPl: "apples" },
+  { emoji: "🍌", one: "موزة" , en: "banana", enPl: "bananas" },
+  { emoji: "🍓", one: "فراولة" , en: "strawberry", enPl: "strawberries" },
+  { emoji: "🎈", one: "بالونة" , en: "balloon", enPl: "balloons" },
+  { emoji: "⭐", one: "نجمة" , en: "star", enPl: "stars" },
+  { emoji: "🐟", one: "سمكة" , en: "fish", enPl: "fish" },
+  { emoji: "🌸", one: "وردة" , en: "flower", enPl: "flowers" },
+  { emoji: "🚗", one: "عربية" , en: "car", enPl: "cars" },
+  { emoji: "🥚", one: "بيضة" , en: "egg", enPl: "eggs" },
+  { emoji: "🧸", one: "دب" , en: "teddy bear", enPl: "teddy bears" },
 ];
 
 // حاجات زي بعضها — للتوأم والمطابقة
@@ -293,6 +306,156 @@ var NUM_WORDS = {
   10: "عشرة",
 };
 
+
+/* ============================================================
+   المستويات ٤ و٥ و٦: إنجليزي، أحاسيس، وأسئلة الحضانة
+   ============================================================ */
+
+// ألوان بالإنجليزي — الطفل يسمع الاسم الإنجليزي ويدوس على اللون
+var EN_COLORS = [
+  { id: "red", en: "red", name: "أحمر", hex: "#e23b3b" },
+  { id: "blue", en: "blue", name: "أزرق", hex: "#2f7fd6" },
+  { id: "yellow", en: "yellow", name: "أصفر", hex: "#f7c31c" },
+  { id: "green", en: "green", name: "أخضر", hex: "#3aa64b" },
+  { id: "orange", en: "orange", name: "برتقالي", hex: "#f47b20" },
+  { id: "purple", en: "purple", name: "بنفسجي", hex: "#8a54d6" },
+  { id: "pink", en: "pink", name: "وردي", hex: "#ef6ea8" },
+  { id: "black", en: "black", name: "أسود", hex: "#2b2b2b" },
+];
+
+// أرقام بالإنجليزي
+var EN_NUMBERS = [
+  { n: 1, en: "one" },
+  { n: 2, en: "two" },
+  { n: 3, en: "three" },
+  { n: 4, en: "four" },
+  { n: 5, en: "five" },
+  { n: 6, en: "six" },
+  { n: 7, en: "seven" },
+  { n: 8, en: "eight" },
+  { n: 9, en: "nine" },
+  { n: 10, en: "ten" },
+];
+
+// حاجات من البيت والحضانة بالإنجليزي
+var EN_OBJECTS = [
+  { id: "cup", en: "cup", emoji: "🥤", name: "كوباية" },
+  { id: "spoon", en: "spoon", emoji: "🥄", name: "معلقة" },
+  { id: "book", en: "book", emoji: "📕", name: "كتاب" },
+  { id: "shoe", en: "shoe", emoji: "👟", name: "جزمة" },
+  { id: "ball", en: "ball", emoji: "⚽", name: "كورة" },
+  { id: "chair", en: "chair", emoji: "🪑", name: "كرسي" },
+  { id: "apple", en: "apple", emoji: "🍎", name: "تفاحة" },
+  { id: "car", en: "car", emoji: "🚗", name: "عربية" },
+];
+
+// وشوش وأحاسيس
+var FACES = [
+  { id: "happy", emoji: "😄", name: "مبسوط" },
+  { id: "sad", emoji: "😢", name: "زعلان" },
+  { id: "angry", emoji: "😠", name: "غضبان" },
+  { id: "scared", emoji: "😨", name: "خايف" },
+  { id: "sleepy", emoji: "😴", name: "نعسان" },
+  { id: "hungry", emoji: "😋", name: "جعان" },
+];
+
+// إيه اللي بنعمل بيه الحاجة — أسئلة الاستخدام
+var USE_OBJECTS = [
+  { id: "cup", emoji: "🥤", name: "الكوباية", use: "بنشرب بيه" },
+  { id: "spoon", emoji: "🥄", name: "المعلقة", use: "بناكل بيه" },
+  { id: "pencil", emoji: "✏️", name: "القلم", use: "بنكتب بيه" },
+  { id: "shoe", emoji: "👟", name: "الجزمة", use: "بنلبسها في رجلينا" },
+  { id: "hat", emoji: "🧢", name: "الكاب", use: "بنحطه على دماغنا" },
+  { id: "bag", emoji: "🎒", name: "الشنطة", use: "بنحط فيها الكتب" },
+  { id: "brush", emoji: "🪥", name: "الفرشاة", use: "بنغسل بيها سناننا" },
+  { id: "bed", emoji: "🛏️", name: "السرير", use: "بننام عليه" },
+];
+
+// أسئلة عن نفسه — أسئلة الحضانة الشخصية
+var PERSONAL = [
+  {
+    key: "q_boygirl",
+    prompt: "إنت ولد ولا بنت؟",
+    answerId: "boy",
+    options: [
+      { id: "boy", kind: "emoji", emoji: "👦", label: "ولد" },
+      { id: "girl", kind: "emoji", emoji: "👧", label: "بنت" },
+    ],
+  },
+  {
+    key: "q_age",
+    prompt: "عندك كام سنة؟",
+    answerId: "a3",
+    options: [
+      { id: "a2", kind: "glyph", text: "٢", label: "اتنين" },
+      { id: "a3", kind: "glyph", text: "٣", label: "تلاتة" },
+      { id: "a4", kind: "glyph", text: "٤", label: "أربعة" },
+    ],
+  },
+  {
+    key: "q_athome",
+    prompt: "مين معاك في البيت؟",
+    answerId: "fam",
+    options: [
+      { id: "fam", kind: "emoji", emoji: "👨‍👩‍👦", label: "بابا وماما" },
+      { id: "alone", kind: "emoji", emoji: "🧍", label: "لوحدي" },
+      { id: "dog", kind: "emoji", emoji: "🐕", label: "كلب" },
+    ],
+  },
+];
+
+// جمل بيقولها هو — زرار واحد بعد ما يسمعها
+var SAY_IT = [
+  { key: "q_say_name", prompt: "اسمك إيه؟ قول معايا: أنا تميم" },
+  { key: "q_say_age", prompt: "عندك كام سنة؟ قول معايا: عندي تلات سنين" },
+  { key: "q_say_please", prompt: "لو عايز حاجة تقول إيه؟ قول معايا: لو سمحت" },
+];
+
+// فوق وتحت وجوه وجنب
+var PREPOSITIONS = [
+  { id: "above", name: "فوق" },
+  { id: "under", name: "تحت" },
+  { id: "inside", name: "جوه" },
+  { id: "next", name: "جنب" },
+];
+
+// قصص قصيرة وسؤال عليها
+var STORIES = [
+  {
+    id: "balloon",
+    lines: ["القطة شافت بالونة حمرا", "البالونة طارت في السما", "القطة جريت ورا البالونة"],
+    question: "البالونة كانت لونها إيه؟",
+    answerId: "red",
+    options: [
+      { id: "red", kind: "swatch", hex: "#e23b3b", label: "أحمر" },
+      { id: "blue", kind: "swatch", hex: "#2f7fd6", label: "أزرق" },
+      { id: "yellow", kind: "swatch", hex: "#f7c31c", label: "أصفر" },
+    ],
+  },
+  {
+    id: "bird",
+    lines: ["تميم كان بيلعب في الحديقة", "شاف عصفورة صغيرة على الأرض", "العصفورة طارت على الشجرة"],
+    question: "العصفورة طارت فين؟",
+    answerId: "tree",
+    options: [
+      { id: "tree", kind: "emoji", emoji: "🌳", label: "الشجرة" },
+      { id: "sea", kind: "emoji", emoji: "🌊", label: "البحر" },
+      { id: "house", kind: "emoji", emoji: "🏠", label: "البيت" },
+    ],
+  },
+  {
+    id: "food",
+    lines: ["ماما عملت أكل سخن", "تميم أكل وشبع", "غسل إيده وبقى نضيف"],
+    question: "تميم عمل إيه بعد الأكل؟",
+    answerId: "wash",
+    options: [
+      { id: "wash", kind: "emoji", emoji: "🧼", label: "غسل إيده" },
+      { id: "sleep", kind: "emoji", emoji: "🛏️", label: "نام" },
+      { id: "ball", kind: "emoji", emoji: "⚽", label: "لعب كورة" },
+    ],
+  },
+];
+
 // توزيع أنواع الأسئلة على المستويات (التكرار = وزن أكبر)
 var TYPE_PLAN = {
   1: [
@@ -328,5 +491,47 @@ var TYPE_PLAN = {
     "moreLess", "moreLess",
     "same",
     "shape",
+  ],
+  4: [
+    "color", "shape", "count",
+    "face", "face",
+    "enColor", "enColor", "enColor",
+    "enAnimal", "enAnimal",
+    "use", "use",
+    "arabicLetter",
+    "same",
+  ],
+  5: [
+    "face", "face",
+    "personal",
+    "use", "use",
+    "category",
+    "enAnimal", "enAnimal",
+    "enObject", "enObject",
+    "enNumber", "enNumber",
+    "enCount",
+    "opposite",
+    "related",
+    "yesNo",
+    "story",
+    "sayIt",
+  ],
+  6: [
+    "preposition", "preposition",
+    "category",
+    "yesNo", "yesNo",
+    "enColor",
+    "enNumber", "enNumber",
+    "enCount", "enCount",
+    "enObject",
+    "story", "story",
+    "arabicLetter",
+    "firstLetter",
+    "opposite",
+    "related",
+    "sayIt",
+    "face",
+    "personal",
+    "moreLess",
   ],
 };
