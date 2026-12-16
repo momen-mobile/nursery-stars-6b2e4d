@@ -1,4 +1,12 @@
 @font-face {
+  font-family: "Quran Naskh";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("./fonts/quran-naskh.ttf") format("truetype");
+}
+
+@font-face {
   font-family: "Baloo Bhaijaan 2";
   font-style: normal;
   font-weight: 100 900;
@@ -415,6 +423,8 @@ body {
 .tablabel { font-size: clamp(11px, 2.4vmin, 15px); font-weight: 700; }
 
 .tabpage-wrap { justify-content: flex-start; }
+/* شاشة القراءة ليها زرار رجوع خاص بيها، فشريط التاب بيتخفي */
+.tabpage-wrap:has(.reader) > .topbar { display: none; }
 .tabpage {
   width: 100%;
   max-width: 1080px;
@@ -548,6 +558,7 @@ body {
   overflow-y: auto;
 }
 .ayah {
+  font-family: "Quran Naskh", "Baloo Bhaijaan 2", serif;
   margin: 0;
   font-size: clamp(17px, 4vmin, 26px);
   line-height: 2;
