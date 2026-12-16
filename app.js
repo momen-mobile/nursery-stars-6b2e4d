@@ -940,6 +940,13 @@
     show("home");
   }
 
+  function goLevels() {
+    stopSpeech();
+    state.round = null;
+    renderLevels();
+    show("levels");
+  }
+
   /* ------------------------------ ربط الأزرار ------------------------------ */
 
   function unlockAudio() {
@@ -966,7 +973,7 @@
   });
 
   $("btn-home-1").addEventListener("click", goHome);
-  $("btn-home-2").addEventListener("click", goHome);
+  $("btn-home-2").addEventListener("click", goLevels);
 
   $("btn-repeat").addEventListener("click", function () {
     sfxTap();
@@ -1036,6 +1043,7 @@
     startLevel: startLevel,
     nextRound: nextRound,
     goHome: goHome,
+    goLevels: goLevels,
     totalStars: totalStars,
     hasVoice: function () {
       refreshVoices();
