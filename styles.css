@@ -94,7 +94,12 @@ body {
   object-fit: cover;
 }
 
+#kid-photo {
+  z-index: 2;
+}
+
 .photo-fallback {
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: center;
