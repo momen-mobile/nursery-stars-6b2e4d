@@ -1,0 +1,92 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>audio selftest</title>
+<style>body{margin:0;font:12px monospace}iframe{width:390px;height:844px;border:0}</style></head>
+<body><iframe id="f" src="index.html"></iframe><pre id="out">running</pre>
+<script>
+const f = document.getElementById('f');
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+const send = (o) => fetch('/result', { method: 'POST', body: JSON.stringify(o) });
+function since(g, mark, ev) {
+  return g.clipsInfo().log.filter(e => e.t >= mark.t && e.event === ev).map(e => e.key);
+}
+function mark(g) { return { t: Date.now() - 1 }; }
+async function run() {
+  const R = { version: null, clipsReady: null, coverage: null, rounds: [], praise: null, corr: null, win: null, repeat: null, audio: null, errors: [] };
+  for (let i = 0; i < 100 && !(f.contentWindow && f.contentWindow.__game); i++) await sleep(100);
+  const w = f.contentWindow, d = f.contentDocument, g = w.__game;
+  if (!g) { R.errors.push('no __game'); await send(R); return; }
+  R.version = g.version;
+  await g.probeClips();
+  await sleep(500);
+  R.clipsReady = g.clipsInfo().ready;
+  R.manifest = g.clipsInfo().manifestKeys;
+  R.coverage = g.audioCoverage(120);
+  g.unlockAudio();
+  R.audio = g.audioState();
+  // ---- rounds: every question must request + play + finish its clip
+  for (const lvl of [1, 2, 3]) {
+    g.startLevel(lvl);
+    for (let i = 0; i < 14; i++) {
+      const m = mark(g);
+      g.nextRound();
+      await sleep(750);
+      const q = g.state.round;
+      R.rounds.push({
+        lvl: lvl, type: q.type, key: q.key,
+        requested: since(g, m, 'request'), played: since(g, m, 'playing'), ended: since(g, m, 'ended'),
+        failed: since(g, m, 'play-failed').length, err: since(g, m, 'error').length,
+      });
+    }
+  }
+  // ---- praise
+  g.startLevel(1);
+  g.nextRound();
+  await sleep(700);
+  let m = mark(g);
+  let opts = d.querySelectorAll('#options .opt');
+  opts[g.state.round.answerIndex].click();
+  await sleep(1200);
+  R.praise = { requested: since(g, m, 'request'), played: since(g, m, 'playing'), ended: since(g, m, 'ended') };
+  // ---- correction
+  g.startLevel(1);
+  g.nextRound();
+  await sleep(700);
+  m = mark(g);
+  opts = d.querySelectorAll('#options .opt');
+  opts[(g.state.round.answerIndex + 1) % opts.length].click();
+  await sleep(1000);
+  R.corr = { requested: since(g, m, 'request'), played: since(g, m, 'playing'), ended: since(g, m, 'ended') };
+  // ---- level end
+  g.startLevel(2);
+  g.nextRound();
+  await sleep(700);
+  g.state.correct = g.state.goal - 1;
+  m = mark(g);
+  opts = d.querySelectorAll('#options .opt');
+  opts[g.state.round.answerIndex].click();
+  await sleep(1800);
+  R.win = { requested: since(g, m, 'request'), played: since(g, m, 'playing'), ended: since(g, m, 'ended'), screen: d.getElementById('screen-win').className };
+  // ---- repeat button replays the current question
+  g.startLevel(1);
+  g.nextRound();
+  await sleep(900);
+  const qkey = g.state.round.key;
+  m = mark(g);
+  d.getElementById('btn-repeat').click();
+  await sleep(900);
+  R.repeat = { key: qkey, requested: since(g, m, 'request'), played: since(g, m, 'playing'), ended: since(g, m, 'ended') };
+  R.audioEnd = g.audioState();
+  try {
+    const idx = await (await fetch('/assets/audio/index.json')).json();
+    const manKeys = Object.keys(w.AUDIO);
+    R.files = {
+      indexCount: idx.count,
+      missingFiles: manKeys.filter(k => idx.keys.indexOf(k) < 0),
+      extraFiles: idx.keys.filter(k => manKeys.indexOf(k) < 0),
+    };
+  } catch (e) { R.files = { error: String(e) }; }
+  R.totalPlayed = Object.keys(g.clipsInfo().played).length;
+  await send(R);
+  document.getElementById('out').textContent = 'done';
+}
+run().catch(async (e) => { await send({ fatal: String(e && e.stack || e) }); });
+</script></body></html>

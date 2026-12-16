@@ -1,0 +1,153 @@
+greet	يلا بينا نذاكر يا تميم	greet
+q_color_red	دوس على اللون أحمر	q
+q_color_blue	دوس على اللون أزرق	q
+q_color_yellow	دوس على اللون أصفر	q
+q_color_green	دوس على اللون أخضر	q
+q_color_orange	دوس على اللون برتقالي	q
+q_color_purple	دوس على اللون بنفسجي	q
+q_color_pink	دوس على اللون وردي	q
+q_color_brown	دوس على اللون بني	q
+q_color_black	دوس على اللون أسود	q
+q_color_white	دوس على اللون أبيض	q
+q_shape_circle	دوس على الدايرة	q
+q_shape_square	دوس على المربع	q
+q_shape_triangle	دوس على المثلث	q
+q_shape_star	دوس على النجمة	q
+q_shape_heart	دوس على القلب	q
+q_shape_rect	دوس على المستطيل	q
+q_asound_cat	مين اللي بيقول مياو	q
+q_asound_dog	مين اللي بيقول هَو هَو	q
+q_asound_duck	مين اللي بيقول بَط بَط	q
+q_asound_cow	مين اللي بيقول مُو	q
+q_asound_sheep	مين اللي بيقول مَاع	q
+q_asound_mouse	مين اللي بيقول بيص بيص	q
+q_asound_lion	مين اللي بيقول أررر	q
+q_asound_elephant	مين اللي بيقول بارر	q
+q_asound_rooster	مين اللي بيقول كوكوكو	q
+q_asound_horse	مين اللي بيقول هيهيهي	q
+q_asound_bird	مين اللي بيقول زقزقة	q
+q_asound_frog	مين اللي بيقول كواك	q
+q_asound_monkey	مين اللي بيقول أُو أُو	q
+q_asound_bee	مين اللي بيقول زززز	q
+q_aname_cat	فين القطة	q
+q_aname_dog	فين الكلب	q
+q_aname_duck	فين البطة	q
+q_aname_cow	فين البقرة	q
+q_aname_sheep	فين الخروف	q
+q_aname_mouse	فين الفار	q
+q_aname_lion	فين الأسد	q
+q_aname_elephant	فين الفيل	q
+q_aname_rooster	فين الديك	q
+q_aname_horse	فين الحصان	q
+q_aname_bird	فين العصفورة	q
+q_aname_frog	فين الضفدع	q
+q_aname_monkey	فين القرد	q
+q_aname_bee	فين النحلة	q
+q_same	دوس على الحاجة اللي زي دي	q
+q_odd	مين اللي مش زي التانيين	q
+q_related_01	إيه اللي بيروح مع السمكة	q
+q_related_02	إيه اللي بيروح مع فرشاة السنان	q
+q_related_03	إيه اللي بيروح مع القلم	q
+q_related_04	إيه اللي بيروح مع المفتاح	q
+q_related_05	إيه اللي بيروح مع الشمس	q
+q_related_06	إيه اللي بيروح مع الكوباية	q
+q_related_07	إيه اللي بيروح مع الجزمة	q
+q_related_08	إيه اللي بيروح مع العصفورة	q
+q_related_09	إيه اللي بيروح مع النحلة	q
+q_related_10	إيه اللي بيروح مع السرير	q
+q_related_11	إيه اللي بيروح مع القطر	q
+q_related_12	إيه اللي بيروح مع الطبق	q
+q_related_13	إيه اللي بيروح مع الصابون	q
+q_related_14	إيه اللي بيروح مع الكتاب	q
+q_hot	مين السخن	q
+q_cold	مين البارد	q
+q_opp_big	مين كبير	q
+q_opp_small	مين صغير	q
+q_opp_long	مين طويل	q
+q_opp_short	مين قصير	q
+q_opp_thick	مين تخين	q
+q_opp_thin	مين رفيع	q
+q_count_01	كام تفاحة	q
+q_count_02	كام موزة	q
+q_count_03	كام فراولة	q
+q_count_04	كام بالونة	q
+q_count_05	كام نجمة	q
+q_count_06	كام سمكة	q
+q_count_07	كام وردة	q
+q_count_08	كام عربية	q
+q_count_09	كام بيضة	q
+q_count_10	كام دب	q
+q_num_1	دوس على رقم واحد	q
+q_num_2	دوس على رقم اتنين	q
+q_num_3	دوس على رقم تلاتة	q
+q_num_4	دوس على رقم أربعة	q
+q_num_5	دوس على رقم خمسة	q
+q_num_6	دوس على رقم ستة	q
+q_num_7	دوس على رقم سبعة	q
+q_num_8	دوس على رقم تمانية	q
+q_num_9	دوس على رقم تسعة	q
+q_num_10	دوس على رقم عشرة	q
+q_arletter_01	فين حرف ألف	q
+q_arletter_02	فين حرف باء	q
+q_arletter_03	فين حرف تاء	q
+q_arletter_04	فين حرف ثاء	q
+q_arletter_05	فين حرف جيم	q
+q_arletter_06	فين حرف حاء	q
+q_arletter_07	فين حرف خاء	q
+q_arletter_08	فين حرف دال	q
+q_arletter_09	فين حرف ذال	q
+q_arletter_10	فين حرف راء	q
+q_arletter_11	فين حرف زاي	q
+q_arletter_12	فين حرف سين	q
+q_arletter_13	فين حرف شين	q
+q_arletter_14	فين حرف صاد	q
+q_arletter_15	فين حرف ضاد	q
+q_arletter_16	فين حرف طاء	q
+q_arletter_17	فين حرف ظاء	q
+q_arletter_18	فين حرف عين	q
+q_arletter_19	فين حرف غين	q
+q_arletter_20	فين حرف فاء	q
+q_arletter_21	فين حرف قاف	q
+q_arletter_22	فين حرف كاف	q
+q_arletter_23	فين حرف لام	q
+q_arletter_24	فين حرف ميم	q
+q_arletter_25	فين حرف نون	q
+q_arletter_26	فين حرف هاء	q
+q_arletter_27	فين حرف واو	q
+q_arletter_28	فين حرف ياء	q
+q_enletter_a	فين حرف إيه	q
+q_enletter_b	فين حرف بي	q
+q_enletter_c	فين حرف سي	q
+q_enletter_d	فين حرف دي	q
+q_enletter_e	فين حرف إي	q
+q_enletter_f	فين حرف إف	q
+q_enletter_g	فين حرف جي	q
+q_enletter_h	فين حرف إتش	q
+q_enletter_i	فين حرف آي	q
+q_enletter_j	فين حرف جيه	q
+q_firstletter_01	إيه أول حرف في كلمة تفاحة	q
+q_firstletter_02	إيه أول حرف في كلمة بطة	q
+q_firstletter_03	إيه أول حرف في كلمة شمس	q
+q_firstletter_04	إيه أول حرف في كلمة قمر	q
+q_firstletter_05	إيه أول حرف في كلمة موزة	q
+q_firstletter_06	إيه أول حرف في كلمة كتاب	q
+q_firstletter_07	إيه أول حرف في كلمة جمل	q
+q_firstletter_08	إيه أول حرف في كلمة سمكة	q
+q_firstletter_09	إيه أول حرف في كلمة حصان	q
+q_firstletter_10	إيه أول حرف في كلمة ديك	q
+q_firstletter_11	إيه أول حرف في كلمة عصفورة	q
+q_firstletter_12	إيه أول حرف في كلمة نحلة	q
+q_more	مين فيهم أكتر	q
+q_less	مين فيهم أقل	q
+praise_1	شاطر يا تميم	praise
+praise_2	برافو عليك يا تميم	praise
+praise_3	عاش يا تميم	praise
+praise_4	تحية كبيرة يا تميم	praise
+praise_5	إنت بطل يا تميم	praise
+corr_1	ركز يا تميم، الإجابة دي مش صح	corr
+corr_2	استنى يا تميم، جرب تاني	corr
+corr_3	قربت يا تميم، جرب كمان مرة	corr
+levelend_1	شاطر يا تميم! خلصت المستوى الأول	win
+levelend_2	شاطر يا تميم! خلصت المستوى التاني	win
+levelend_3	شاطر يا تميم! خلصت المستوى التالت	win
+soundtest	الصوت شغال يا تميم	praise

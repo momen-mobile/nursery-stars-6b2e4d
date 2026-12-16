@@ -51,3 +51,21 @@ python3 -m http.server 8000
 ## الخصوصية
 
 الصفحة فيها `noindex` ومش مربوطة بأي قوائم، والرابط نفسه مش متوقع.
+
+## الصوت (مقاطع جاهزة جوّه الريبو)
+
+كل جملة في التطبيق ليها ملف mp3 في `assets/audio/`، والتطبيق بيشغّله أول ما السؤال يظهر.
+لو الملف مش موجود، بيرجع لكلام الجهاز (speechSynthesis) تلقائيًا.
+
+- `audio.js` — قايمة الكلام: كل مفتاح وله النص واسم الملف. **متعدّلش بإيدك**، بيتولّد من `content.js`:
+  `node tools/build-audio-manifest.mjs`
+- `tools/audio-plan.tsv` — نفس القايمة بصيغة مفتاح/نص، وهي اللي بيتولّد منها الصوت.
+- `tools/gen-audio-toolsbox.sh` — بيولّد ملف wav لكل جملة بـ `tools speak` (للمAIN agent بس).
+- `tools/encode-audio.sh` — بيحوّل الـ wav لـ mp3 (mono، 32k، 44.1kHz) وبيكتب `assets/audio/index.json`.
+- التطبيق بيسأل على `assets/audio/index.json` مرة واحدة: لو موجود يشتغل بالمقاطع، لو مش موجود يكمل بكلام الجهاز.
+- لو عايز تغيّر جملة: عدّلها في `content.js`، شغّل `node tools/build-audio-manifest.mjs`، وولّد المقطع بتاعها.
+
+## اختبار الصوت
+
+`tools/audio-selftest.html` + `tools/serve-audio-test.py`: بيشغّلوا التطبيق في إطار وبيتأكدوا إن كل نوع سؤال
+بيطلب المقطع الصح ويشتغل ويخلص، وإن المدح والتصحيح وآخر المستوى وزرار التكرار شغالين.

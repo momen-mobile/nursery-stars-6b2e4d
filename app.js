@@ -307,9 +307,130 @@
   }
 
   function stopSpeech() {
+    stopClips();
     try {
       if (speech.supported) window.speechSynthesis.cancel();
     } catch (e) {}
+  }
+
+  /* ------------------------------ مقاطع الصوت ------------------------------ */
+  // كلام التطبيق كله بيتجاب من ملفات mp3 جوّه الريبو (القايمة في audio.js).
+  // لو الملف مش موجود أو الصوت مقفول، بيرجع لكلام الجهاز.
+
+  var clips = {
+    ready: false, // true لما assets/audio/index.json يكون موجود على السيرفر
+    available: 0,
+    log: [],
+    cache: {},
+    current: null,
+    played: {},
+    n: 0, // عدّاد لكل حدث — بيسهّل التتبع في الاختبارات
+  };
+
+  function clipLog(entry) {
+    entry.t = Date.now();
+    clips.n++;
+    clips.log.push(entry);
+    if (clips.log.length > 300) clips.log.shift();
+    try {
+      console.log("[clip]", JSON.stringify(entry));
+    } catch (e) {}
+  }
+
+  function audioManifest() {
+    return window.AUDIO || null;
+  }
+
+  function audioDir() {
+    return window.AUDIO_DIR || "assets/audio/";
+  }
+
+  // بنسأل مرة واحدة: فيه مقاطع ولا لأ؟
+  function probeClips() {
+    if (!window.fetch) return;
+    fetch(audioDir() + "index.json", { cache: "no-cache" })
+      .then(function (r) {
+        if (!r.ok) throw new Error("http " + r.status);
+        return r.json();
+      })
+      .then(function (info) {
+        clips.ready = true;
+        clips.available = (info && info.count) || 0;
+        clipLog({ event: "clips-ready", count: clips.available });
+        updateSoundNote();
+      })
+      .catch(function () {
+        clips.ready = false;
+        clipLog({ event: "clips-missing" });
+        updateSoundNote();
+      });
+  }
+
+  function stopClips() {
+    if (clips.current) {
+      try {
+        clips.current.pause();
+        clips.current.currentTime = 0;
+      } catch (e) {}
+    }
+  }
+
+  function playClip(key, fallbackText) {
+    var man = audioManifest();
+    var entry = man && key ? man[key] : null;
+    if (!clips.ready || !entry) return false;
+    var a = clips.cache[key];
+    if (!a) {
+      a = new Audio();
+      a.preload = "auto";
+      a.src = audioDir() + entry.f;
+      a.addEventListener("playing", function () {
+        clipLog({ event: "playing", key: key });
+      });
+      a.addEventListener("ended", function () {
+        clips.played[key] = (clips.played[key] || 0) + 1;
+        clipLog({ event: "ended", key: key, dur: Math.round((a.duration || 0) * 100) / 100 });
+      });
+      a.addEventListener("error", function () {
+        clipLog({ event: "error", key: key, code: a.error ? a.error.code : 0 });
+      });
+      clips.cache[key] = a;
+    }
+    if (clips.current && clips.current !== a) {
+      try {
+        clips.current.pause();
+        clips.current.currentTime = 0;
+      } catch (e) {}
+    }
+    clips.current = a;
+    try {
+      a.currentTime = 0;
+    } catch (e) {}
+    clipLog({ event: "request", key: key, file: entry.f, text: entry.t });
+    var pr = a.play();
+    if (pr && pr.then) {
+      pr.then(function () {
+        clipLog({ event: "play-ok", key: key });
+      }).catch(function (err) {
+        clipLog({ event: "play-failed", key: key, err: (err && err.name) || String(err) });
+        speak(entry.t || fallbackText);
+      });
+    }
+    return true;
+  }
+
+  // بيتكلم: المقطع الأول، ولو مفيش بيرجع لكلام الجهاز
+  function say(key, fallbackText) {
+    var man = audioManifest();
+    var entry = man && key ? man[key] : null;
+    var text = (entry && entry.t) || fallbackText;
+    if (playClip(key, text)) return;
+    speak(text);
+  }
+
+  function replayQuestion() {
+    if (!state.round) return;
+    say(state.round.key, state.round.speak || state.round.prompt);
   }
 
   function updateSoundNote() {
@@ -318,11 +439,11 @@
     var msg = "";
     if (!audio.attempted) {
       msg = "";
-    } else if (!speech.supported) {
-      msg = "المتصفح ده مش بيدعم الكلام — دوس هنا";
     } else if (audio.ctx && audio.ctx.state !== "running") {
       msg = "الصوت مقفول على الجهاز — دوس هنا";
-    } else if (speech.settled && !speech.voice) {
+    } else if (!clips.ready && !speech.supported) {
+      msg = "المتصفح ده مش بيدعم الكلام — دوس هنا";
+    } else if (!clips.ready && speech.settled && !speech.voice) {
       msg = "مفيش صوت عربي على الجهاز — دوس هنا";
     }
     if (msg) {
@@ -567,6 +688,10 @@
     return set;
   }
 
+  function pad2(n) {
+    return (n < 10 ? "0" : "") + n;
+  }
+
   function genColor(level) {
     var n = CONFIG.levels[level].options;
     var t = pick(COLORS);
@@ -576,6 +701,7 @@
     });
     return {
       type: "color",
+      key: "q_color_" + t.id,
       prompt: "دوس على اللون " + t.name,
       speak: "دوس على اللون " + t.name,
       answerId: "c-" + t.id,
@@ -592,6 +718,7 @@
     });
     return {
       type: "shape",
+      key: "q_shape_" + t.id,
       prompt: "دوس على ال" + t.name,
       speak: "دوس على ال" + t.name,
       answerId: "sh-" + t.id,
@@ -608,6 +735,7 @@
     });
     return {
       type: "animalSound",
+      key: "q_asound_" + a.id,
       prompt: 'مين اللي بيقول "' + a.sound + '"؟',
       speak: "مين اللي بيقول " + a.sound,
       answerId: "an-" + a.id,
@@ -624,6 +752,7 @@
     });
     return {
       type: "animalName",
+      key: "q_aname_" + a.id,
       prompt: "فين " + a.name + "؟",
       speak: "فين " + a.name,
       answerId: "an-" + a.id,
@@ -640,6 +769,7 @@
     });
     return {
       type: "same",
+      key: "q_same",
       prompt: "دوس على الحاجة اللي زي دي",
       speak: "دوس على الحاجة اللي زي دي",
       answerId: "sm-0",
@@ -663,6 +793,7 @@
     opts.push({ id: "od-out", kind: "emoji", emoji: outsider.emoji, label: outsider.name });
     return {
       type: "oddOne",
+      key: "q_odd",
       prompt: "مين اللي مش زي التانيين؟",
       speak: "مين اللي مش زي التانيين",
       answerId: "od-out",
@@ -686,6 +817,7 @@
     });
     return {
       type: "related",
+      key: "q_related_" + pad2(RELATED.indexOf(p) + 1),
       prompt: "إيه اللي بيروح مع " + p.a.name + "؟",
       speak: "إيه اللي بيروح مع " + p.a.name,
       answerId: "rl-0",
@@ -701,6 +833,7 @@
       var cold = { id: "op-cold", kind: "emoji", emoji: HOT_COLD.b.emoji, label: HOT_COLD.b.label };
       return {
         type: "opposite",
+        key: askHot ? "q_hot" : "q_cold",
         prompt: "مين " + (askHot ? "السخن" : "البارد") + "؟",
         speak: "مين " + (askHot ? "السخن" : "البارد"),
         answerId: askHot ? "op-hot" : "op-cold",
@@ -712,6 +845,7 @@
     var b = { id: "op-b", kind: "size", w: p.b.w, h: p.b.h, color: p.b.color, label: p.b.label };
     return {
       type: "opposite",
+      key: "q_opp_" + p.id,
       prompt: "مين " + p.ask + "؟",
       speak: "مين " + p.ask,
       answerId: p.a.label === p.ask ? "op-a" : "op-b",
@@ -729,6 +863,7 @@
     });
     return {
       type: "count",
+      key: "q_count_" + pad2(COUNT_ITEMS.indexOf(item) + 1),
       prompt: "كام " + item.one + "؟",
       speak: "كام " + item.one,
       answerId: "n-" + n,
@@ -746,6 +881,7 @@
     });
     return {
       type: "numberName",
+      key: "q_num_" + n,
       prompt: "دوس على رقم " + NUM_WORDS[n],
       speak: "دوس على رقم " + NUM_WORDS[n],
       answerId: "nn-" + n,
@@ -763,6 +899,7 @@
     });
     return {
       type: "arabicLetter",
+      key: "q_arletter_" + pad2(ARABIC_LETTERS.indexOf(t) + 1),
       prompt: "فين حرف " + t.n + "؟",
       speak: "فين حرف " + t.n,
       answerId: "ar-0",
@@ -780,6 +917,7 @@
     });
     return {
       type: "englishLetter",
+      key: "q_enletter_" + String(t.l).toLowerCase(),
       prompt: "دوس على حرف " + t.l,
       speak: "فين حرف " + t.n,
       answerId: "en-0",
@@ -805,6 +943,7 @@
     });
     return {
       type: "firstLetter",
+      key: "q_firstletter_" + pad2(FIRST_LETTER_WORDS.indexOf(w) + 1),
       prompt: "إيه أول حرف في كلمة " + w.w + "؟",
       speak: "إيه أول حرف في كلمة " + w.w,
       answerId: "fl-0",
@@ -823,6 +962,7 @@
     var answerId = askMore ? bigger : bigger === "A" ? "B" : "A";
     return {
       type: "moreLess",
+      key: askMore ? "q_more" : "q_less",
       prompt: askMore ? "مين فيهم أكتر؟" : "مين فيهم أقل؟",
       speak: askMore ? "مين فيهم أكتر" : "مين فيهم أقل",
       answerId: answerId,
@@ -956,7 +1096,7 @@
     q.answerIndex = indexOfId(q.options, q.answerId);
     state.round = q;
     renderRound();
-    speak(q.speak || q.prompt);
+    say(q.key, q.speak || q.prompt);
   }
 
   function onPick(i, el) {
@@ -976,7 +1116,7 @@
     state.correct++;
     var line = pick(PRAISE);
     showToast(line);
-    speak(line);
+    say("praise_" + (PRAISE.indexOf(line) + 1), line);
     renderProgress();
     setTimeout(function () {
       state.locked = false;
@@ -991,10 +1131,11 @@
   function onWrong(el) {
     el.classList.add("wrong");
     sfxWrong();
-    var line = CORRECTION[Math.min(state.wrong, CORRECTION.length - 1)];
+    var ci = Math.min(state.wrong, CORRECTION.length - 1);
+    var line = CORRECTION[ci];
     state.wrong++;
     showToast(line);
-    speak(line);
+    say("corr_" + (ci + 1), line);
     setTimeout(function () {
       el.classList.remove("wrong");
     }, 520);
@@ -1019,7 +1160,7 @@
       "خلصت " + LEVEL_NAMES[state.level] + " وخدت نجمة. عندك " + totalStars() + " نجمة";
     btnNext.style.display = state.level < 3 ? "" : "none";
     show("win");
-    speak(line);
+    say("levelend_" + state.level, line);
     sfxWin();
     celebrate();
   }
@@ -1107,7 +1248,7 @@
   $("sound-note").addEventListener("click", function () {
     unlockAudio();
     sfxCorrect();
-    speak("الصوت شغال يا " + CONFIG.childName, { retry: false });
+    say("soundtest", "الصوت شغال يا " + CONFIG.childName);
     if (audio.attempted && !speech.voice) {
       var ua = navigator.userAgent || "";
       var android = /Android/i.test(ua);
@@ -1122,7 +1263,7 @@
   btnStart.addEventListener("click", function () {
     unlockAudio();
     sfxTap();
-    speak(CONFIG.greeting);
+    say("greet", CONFIG.greeting);
     renderLevels();
     show("levels");
   });
@@ -1130,7 +1271,7 @@
   $("photo-btn").addEventListener("click", function () {
     unlockAudio();
     sfxTap();
-    speak(CONFIG.greeting);
+    say("greet", CONFIG.greeting);
     renderLevels();
     show("levels");
   });
@@ -1140,7 +1281,7 @@
 
   $("btn-repeat").addEventListener("click", function () {
     sfxTap();
-    if (state.round) speak(state.round.speak || state.round.prompt);
+    replayQuestion();
   });
 
   $("btn-again").addEventListener("click", function () {
@@ -1193,6 +1334,7 @@
   /* ------------------------------ التشغيل ------------------------------ */
 
   sizeCanvas();
+  probeClips();
   renderHome();
   renderLevels();
   show("home");
@@ -1203,6 +1345,9 @@
     state: state,
     log: speech.log,
     speak: speak,
+    say: say,
+    replayQuestion: replayQuestion,
+    probeClips: probeClips,
     startLevel: startLevel,
     nextRound: nextRound,
     goHome: goHome,
@@ -1232,6 +1377,46 @@
       refreshVoices();
       return speech.voice ? speech.voice.name + " / " + speech.voice.lang : null;
     },
-    version: "1.1.0",
+    clipsInfo: function () {
+      return {
+        ready: clips.ready,
+        available: clips.available,
+        manifestKeys: audioManifest() ? Object.keys(audioManifest()).length : 0,
+        log: clips.log.slice(-40),
+        seq: clips.n,
+        played: clips.played,
+        current: clips.current ? clips.current.getAttribute("src") : null,
+      };
+    },
+    audioCoverage: function (rounds) {
+      rounds = rounds || 400;
+      var man = audioManifest() || {};
+      var missing = {};
+      var seen = {};
+      var types = {};
+      for (var lvl = 1; lvl <= 3; lvl++) {
+        for (var i = 0; i < rounds; i++) {
+          var q = makeQuestion(lvl, "");
+          types[q.type] = (types[q.type] || 0) + 1;
+          if (!q.key) {
+            missing["<no-key:" + q.type + ">"] = true;
+            continue;
+          }
+          if (!man[q.key]) missing[q.key] = true;
+          else seen[q.key] = true;
+        }
+      }
+      return {
+        generated: rounds * 3,
+        missingKeys: Object.keys(missing),
+        keysSeen: Object.keys(seen).length,
+        manifestKeys: Object.keys(man).length,
+        unusedManifestKeys: Object.keys(man).filter(function (k) {
+          return !seen[k];
+        }),
+        types: types,
+      };
+    },
+    version: "1.2.0",
   };
 })();
