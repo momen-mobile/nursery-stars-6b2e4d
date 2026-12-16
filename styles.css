@@ -136,6 +136,24 @@ body {
   min-height: 1.4em;
 }
 
+.sound-note {
+  max-width: 90vw;
+  padding: 1.2vmin 3.2vmin;
+  border-radius: 999px;
+  background: #fff3d6;
+  border: 0.4vmin solid #ffcf7a;
+  color: #8a5312;
+  font-size: clamp(12px, 2.7vmin, 18px);
+  font-weight: 800;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 0.6vmin 1.6vmin rgba(160, 100, 40, 0.15);
+}
+
+.sound-note[hidden] {
+  display: none;
+}
+
 /* ---------------- الشريط العلوي ---------------- */
 
 .top-bar {

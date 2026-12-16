@@ -56,30 +56,86 @@
 
   /* ------------------------------ الأصوات ------------------------------ */
 
-  var audioCtx = null;
-  function ac() {
+  var audio = {
+    ctx: null,
+    attempted: false,
+    unlocked: false,
+    session: false,
+  };
+
+  function ensureCtx() {
+    if (audio.ctx) return audio.ctx;
     try {
-      if (!audioCtx) {
-        var C = window.AudioContext || window.webkitAudioContext;
-        if (!C) return null;
-        audioCtx = new C();
-      }
-      if (audioCtx.state === "suspended") audioCtx.resume();
-      return audioCtx;
+      var C = window.AudioContext || window.webkitAudioContext;
+      if (!C) return null;
+      audio.ctx = new C();
     } catch (e) {
-      return null;
+      audio.ctx = null;
     }
+    return audio.ctx;
   }
+
+  function setSession() {
+    // iOS: بيخلي الصوت يشتغل حتى لو زرار الصامت مقفول
+    try {
+      if (navigator.audioSession) {
+        navigator.audioSession.type = "playback";
+        audio.session = true;
+      }
+    } catch (e) {}
+  }
+
+  // لازم تتنادى من جوّه أول لمسة من المستخدم
+  function unlockAudio() {
+    audio.attempted = true;
+    var ctx = ensureCtx();
+    if (ctx) {
+      setSession();
+      try {
+        if (ctx.state === "suspended" && ctx.resume) {
+          ctx.resume().then(checkSound).catch(function () {});
+        }
+        // بافر صامت بيفك الصوت على iOS
+        var b = ctx.createBuffer(1, 1, 22050);
+        var s = ctx.createBufferSource();
+        s.buffer = b;
+        s.connect(ctx.destination);
+        if (s.start) s.start(0);
+      } catch (e) {}
+      audio.unlocked = ctx.state === "running";
+    }
+    refreshVoices();
+    pushLog({
+      event: "unlock",
+      state: ctx ? ctx.state : "no-audio-context",
+      voices: speech.anyVoices,
+      arabic: speech.voice ? speech.voice.name : null,
+    });
+    checkSound();
+    setTimeout(checkSound, 400);
+    setTimeout(function () {
+      if (!speech.anyVoices) speech.settled = true;
+      checkSound();
+    }, 2600);
+    return audio.unlocked;
+  }
+
+  function checkSound() {
+    if (audio.ctx) audio.unlocked = audio.ctx.state === "running";
+    updateSoundNote();
+  }
+
   function tone(freq, startAt, dur, type, gain) {
-    var ctx = ac();
+    var ctx = ensureCtx();
     if (!ctx) return;
     try {
+      if (ctx.state === "suspended" && ctx.resume) ctx.resume();
       var t0 = ctx.currentTime + startAt;
       var osc = ctx.createOscillator();
       var g = ctx.createGain();
       osc.type = type || "sine";
       osc.frequency.setValueAtTime(freq, t0);
-      g.gain.setValueAtTime(0, t0);
+      g.gain.setValueAtTime(0.0001, t0);
       g.gain.linearRampToValueAtTime(gain == null ? 0.16 : gain, t0 + 0.02);
       g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
       osc.connect(g).connect(ctx.destination);
@@ -88,20 +144,54 @@
     } catch (e) {}
   }
   function sfxTap() {
-    tone(520, 0, 0.06, "sine", 0.07);
+    tone(520, 0, 0.06, "sine", 0.09);
   }
   function sfxCorrect() {
-    tone(660, 0, 0.12, "sine", 0.16);
-    tone(880, 0.1, 0.16, "sine", 0.16);
-    tone(1180, 0.22, 0.18, "sine", 0.1);
+    tone(660, 0, 0.12, "sine", 0.18);
+    tone(880, 0.1, 0.16, "sine", 0.18);
+    tone(1180, 0.22, 0.18, "sine", 0.12);
   }
   function sfxWrong() {
-    tone(240, 0, 0.18, "triangle", 0.13);
-    tone(170, 0.16, 0.24, "triangle", 0.11);
+    tone(240, 0, 0.18, "triangle", 0.15);
+    tone(170, 0.16, 0.24, "triangle", 0.13);
   }
   function sfxWin() {
     var notes = [523, 659, 784, 1046, 1318];
-    for (var i = 0; i < notes.length; i++) tone(notes[i], i * 0.13, 0.3, "sine", 0.14);
+    for (var i = 0; i < notes.length; i++) tone(notes[i], i * 0.13, 0.3, "sine", 0.16);
+  }
+
+  // بيختبر توليد الصوت نفسه (مش مكبر الصوت) ويرجّع أعلى قيمة
+  function audioProbe() {
+    return new Promise(function (resolve) {
+      var OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+      if (!OAC) return resolve({ ok: false, reason: "no-offline-context" });
+      try {
+        var oc = new OAC(1, 44100, 44100);
+        var osc = oc.createOscillator();
+        var g = oc.createGain();
+        osc.type = "sine";
+        osc.frequency.value = 660;
+        g.gain.setValueAtTime(0.0001, 0);
+        g.gain.linearRampToValueAtTime(0.18, 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, 0.3);
+        osc.connect(g).connect(oc.destination);
+        osc.start(0);
+        osc.stop(0.32);
+        oc.startRendering().then(function (buf) {
+          var d = buf.getChannelData(0);
+          var peak = 0;
+          for (var i = 0; i < d.length; i++) {
+            var v = d[i] < 0 ? -d[i] : d[i];
+            if (v > peak) peak = v;
+          }
+          resolve({ ok: true, peak: peak, samples: d.length });
+        }).catch(function (e) {
+          resolve({ ok: false, reason: String(e) });
+        });
+      } catch (e) {
+        resolve({ ok: false, reason: String(e) });
+      }
+    });
   }
 
   /* ------------------------------ الكلام ------------------------------ */
@@ -109,7 +199,9 @@
   var speech = {
     supported: !!(window.speechSynthesis && window.SpeechSynthesisUtterance),
     voice: null,
-    checked: false,
+    anyVoices: 0,
+    settled: false,
+    seq: 0,
     log: [],
   };
 
@@ -124,14 +216,15 @@
   }
 
   function refreshVoices() {
-    if (!speech.supported) return;
+    if (!speech.supported) return false;
     var list = [];
     try {
       list = window.speechSynthesis.getVoices() || [];
     } catch (e) {
       list = [];
     }
-    if (!list.length) return;
+    speech.anyVoices = list.length;
+    if (!list.length) return false;
     var eg = null;
     var anyAr = null;
     for (var i = 0; i < list.length; i++) {
@@ -141,42 +234,75 @@
         if (lang.indexOf("ar-eg") === 0 || lang.indexOf("ar_eg") === 0) eg = list[i];
       }
     }
-    speech.voice = eg || anyAr;
-    speech.checked = true;
+    if (anyAr) speech.voice = eg || anyAr;
+    speech.settled = true;
+    return !!speech.voice;
   }
 
-  function speak(text) {
+  function waitForVoices(ms) {
+    return new Promise(function (resolve) {
+      var t0 = Date.now();
+      (function tick() {
+        if (refreshVoices()) return resolve(true);
+        if (Date.now() - t0 > ms) return resolve(false);
+        setTimeout(tick, 200);
+      })();
+    });
+  }
+
+  function makeUtterance(text) {
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = speech.voice && speech.voice.lang ? speech.voice.lang : "ar-EG";
+    if (speech.voice) u.voice = speech.voice;
+    u.rate = 0.92;
+    u.pitch = 1.05;
+    u.volume = 1;
+    return u;
+  }
+
+  function speak(text, opts) {
     if (!text) return;
-    refreshVoices();
+    opts = opts || {};
     if (!speech.supported) {
       pushLog({ event: "skip", reason: "no-speech-api", text: text });
       return;
     }
-    if (!speech.voice) {
-      pushLog({ event: "skip", reason: "no-arabic-voice", text: text });
-      return;
-    }
+    refreshVoices();
+    speech.seq++;
+    var seq = speech.seq;
+    var started = false;
+    var u;
     try {
-      window.speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance(text);
-      u.voice = speech.voice;
-      u.lang = speech.voice.lang || "ar-EG";
-      u.rate = 0.92;
-      u.pitch = 1.05;
-      u.volume = 1;
-      u.onstart = function () {
-        pushLog({ event: "start", text: text, voice: speech.voice.name });
-      };
-      u.onend = function () {
-        pushLog({ event: "end", text: text });
-      };
-      u.onerror = function (e) {
-        pushLog({ event: "error", text: text, error: (e && e.error) || "unknown" });
-      };
-      window.speechSynthesis.speak(u);
-      pushLog({ event: "queued", text: text, voice: speech.voice.name });
+      u = makeUtterance(text);
     } catch (e) {
       pushLog({ event: "error", text: text, error: String(e) });
+      return;
+    }
+    u.onstart = function () {
+      started = true;
+      pushLog({ event: "start", text: text, lang: u.lang, voice: u.voice ? u.voice.name : null });
+    };
+    u.onend = function () {
+      pushLog({ event: "end", text: text });
+    };
+    u.onerror = function (e) {
+      pushLog({ event: "error", text: text, lang: u.lang, error: (e && e.error) || "unknown" });
+    };
+    try {
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(u);
+      pushLog({ event: "queued", text: text, lang: u.lang, voice: u.voice ? u.voice.name : null });
+    } catch (e) {
+      pushLog({ event: "error", text: text, error: String(e) });
+      return;
+    }
+    if (!speech.voice && opts.retry !== false) {
+      waitForVoices(2500).then(function (ok) {
+        if (ok && !started && seq === speech.seq) {
+          pushLog({ event: "retry", text: text, voice: speech.voice.name });
+          speak(text, { retry: false });
+        }
+      });
     }
   }
 
@@ -186,10 +312,34 @@
     } catch (e) {}
   }
 
+  function updateSoundNote() {
+    var el = document.getElementById("sound-note");
+    if (!el) return;
+    var msg = "";
+    if (!audio.attempted) {
+      msg = "";
+    } else if (!speech.supported) {
+      msg = "المتصفح ده مش بيدعم الكلام — دوس هنا";
+    } else if (audio.ctx && audio.ctx.state !== "running") {
+      msg = "الصوت مقفول على الجهاز — دوس هنا";
+    } else if (speech.settled && !speech.voice) {
+      msg = "مفيش صوت عربي على الجهاز — دوس هنا";
+    }
+    if (msg) {
+      el.textContent = msg;
+      el.hidden = false;
+    } else {
+      el.hidden = true;
+    }
+  }
+
   if (speech.supported) {
     refreshVoices();
     try {
-      window.speechSynthesis.onvoiceschanged = refreshVoices;
+      window.speechSynthesis.onvoiceschanged = function () {
+        refreshVoices();
+        checkSound();
+      };
     } catch (e) {}
     setTimeout(refreshVoices, 300);
     setTimeout(refreshVoices, 1200);
@@ -949,12 +1099,21 @@
 
   /* ------------------------------ ربط الأزرار ------------------------------ */
 
-  function unlockAudio() {
-    ac();
-    refreshVoices();
-  }
+  // أول لمسة من المستخدم بتفتح الصوت كله (Web Audio + الكلام)
   document.addEventListener("touchstart", unlockAudio, { once: true, passive: true });
   document.addEventListener("mousedown", unlockAudio, { once: true });
+  document.addEventListener("keydown", unlockAudio, { once: true });
+
+  $("sound-note").addEventListener("click", function () {
+    unlockAudio();
+    sfxCorrect();
+    speak("الصوت شغال يا " + CONFIG.childName, { retry: false });
+    if (audio.attempted && !speech.voice) {
+      showToast(
+        "آيفون: الإعدادات ← إمكانية الوصول ← المحتوى المنطوق ← الأصوات ← عربي. أندرويد: الإعدادات ← اللغة ← تحويل النص لكلام ← تثبيت صوت عربي"
+      );
+    }
+  });
 
   btnStart.addEventListener("click", function () {
     unlockAudio();
@@ -1045,10 +1204,30 @@
     goHome: goHome,
     goLevels: goLevels,
     totalStars: totalStars,
+    unlockAudio: unlockAudio,
+    audioProbe: audioProbe,
+    audioState: function () {
+      return {
+        state: audio.ctx ? audio.ctx.state : "none",
+        unlocked: audio.unlocked,
+        attempted: audio.attempted,
+        session: audio.session,
+      };
+    },
+    speechInfo: function () {
+      refreshVoices();
+      return {
+        supported: speech.supported,
+        voice: speech.voice ? speech.voice.name : null,
+        voiceLang: speech.voice ? speech.voice.lang : null,
+        anyVoices: speech.anyVoices,
+        settled: speech.settled,
+      };
+    },
     hasVoice: function () {
       refreshVoices();
       return speech.voice ? speech.voice.name + " / " + speech.voice.lang : null;
     },
-    version: "1.0.0",
+    version: "1.1.0",
   };
 })();
