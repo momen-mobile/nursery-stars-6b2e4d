@@ -789,3 +789,6 @@ body {
   25% { transform: translateX(-5px); }
   75% { transform: translateX(5px); }
 }
+.level-card.l4 { background: linear-gradient(180deg, #5fd6c4 0%, #1f9c8f 100%); }
+.level-card.l5 { background: linear-gradient(180deg, #ffc06b 0%, #ef8b1c 100%); }
+.level-card.l6 { background: linear-gradient(180deg, #ff96b6 0%, #d94677 100%); }
