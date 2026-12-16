@@ -1,8 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { newQuestion } from "./game.js";
+import { newQuestion, GENERATORS } from "./game.js";
 import { CONFIG, LEVEL_NAMES, LEVEL_HINTS, PRAISE, CORRECTION, MATCH_DONE, SHAPE_SVG } from "./content.js";
-import { say, playSequence, stopAll, unlockAudio, probeClips, sfx } from "./audio.js";
+import { say, playSequence, stopAll, unlockAudio, probeClips, sfx, clipsInfo, audioState } from "./audio.js";
 import { TabBar, MenuTab, DailyTab, QuranTab } from "./tabs.jsx";
 import Ill from "./Ill.jsx";
 
@@ -288,7 +288,20 @@ export default function App() {
       setScreen("tab");
     } else if (lv >= 1 && lv <= 6) {
       startLevel(lv);
+      const forced = params.get("type");
+      if (forced && GENERATORS[forced]) {
+        const qq = GENERATORS[forced](lv);
+        if (!qq.match) {
+          qq.options = qq.options.slice();
+          qq.answerIndex = qq.options.findIndex((o) => o.id === qq.answerId);
+        }
+        setQ(qq);
+        setPicked(null);
+        say(qq.key, qq.prompt);
+      }
     }
+    // أدوات للمراجعة والاختبار
+    window.__app = { clipsInfo, audioState };
   }, []);
 
   useEffect(() => {
