@@ -7,6 +7,8 @@ Pixabay asks that the source be credited, so each photo lists its contributor an
 | --- | --- | --- |
 | `assets/img/daily/bath_in_2.jpg` | jarmoluk | https://pixabay.com/photos/bathroom-bath-toilets-toilet-2094733/ |
 | `assets/img/daily/bath_out.jpg` | Hainguyen1982 | https://pixabay.com/photos/kid-little-girl-5059832/ |
+| `assets/img/daily/bath_out_2.jpg` | ashiqraazz | https://pixabay.com/photos/prayer-allah-7220277/ |
+| `assets/img/daily/bath_out_3.jpg` | IvanLonan | https://pixabay.com/photos/child-hand-washing-6067646/ |
 | `assets/img/daily/bedtime_1.jpg` | GM-VA | https://pixabay.com/photos/girl-kid-bed-rest-child-little-6000962/ |
 | `assets/img/daily/bedtime_3.jpg` | mostafa_meraji | https://pixabay.com/photos/baby-child-human-girls-canon-photo-5238979/ |
 | `assets/img/daily/brush_teeth_1.jpg` | confidentdentalcare | https://pixabay.com/photos/best-dentist-bangalore-health-694654/ |
@@ -27,8 +29,10 @@ Pixabay asks that the source be credited, so each photo lists its contributor an
 | `assets/img/daily/wudu_7.jpg` | LoggaWiggler | https://pixabay.com/photos/ritual-washing-of-the-feet-64444/ |
 | `assets/img/daily/study_dad_2.jpg` | tiyowprasetyo | https://pixabay.com/photos/father-son-99745/ |
 | `assets/img/daily/brush_teeth_3.jpg` | balouriarajesh | https://pixabay.com/photos/little-kid-4178224/ |
+| `assets/img/daily/eat_manners_1.jpg` | ivabalk | https://pixabay.com/photos/washing-hands-wash-hands-4940239/ |
 | `assets/img/daily/sharing_1.jpg` | TungArt7 | https://pixabay.com/photos/toddlers-children-10172895/ |
 | `assets/img/daily/sharing_3.jpg` | ignartonosbg | https://pixabay.com/photos/mother-son-7484042/ |
+| `assets/img/duas/bath_out.jpg` | ashiqraazz | https://pixabay.com/photos/prayer-allah-7220277/ |
 | `assets/img/duas/sleep.jpg` | ddimitrova | https://pixabay.com/photos/baby-girl-sleep-sleeping-asleep-1151351/ |
 | `assets/img/food/jam.jpg` | jarmoluk | https://pixabay.com/photos/jam-fruit-jars-fruit-jams-428094/ |
 | `assets/img/food/pasta.jpg` | RitaE | https://pixabay.com/photos/pasta-italian-cuisine-dish-3547078/ |
