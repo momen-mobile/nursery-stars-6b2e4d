@@ -875,6 +875,15 @@ export const KNOW_SENSE_OBJECTS = [
   { id: "honey", name: "عسل", img: "food/honey", emoji: "🍯", sense: "tongue" },
 ];
 
+// الفصول الأربعة بعلاماتها، مش صور رمزية للفصل: صيف = شمس وبحر، شتا = تلج وبرد،
+// ربيع = زهر، خريف = ورق أصفر على الأرض. الصور في assets/img/seasons/<id>.jpg
+export const KNOW_SEASONS = [
+  { id: "summer", name: "صيف", desc: "شمس وحرارة والبحر", img: "seasons/summer", emoji: "☀️", key: "know_season_summer" },
+  { id: "winter", name: "شتا", desc: "مطر وبرد وهدوم تقيلة", img: "seasons/winter", emoji: "❄️", key: "know_season_winter" },
+  { id: "spring", name: "ربيع", desc: "ورد وأخضر وزهر", img: "seasons/spring", emoji: "🌸", key: "know_season_spring" },
+  { id: "autumn", name: "خريف", desc: "ورق بيقع وشجر من غير ورق", img: "seasons/autumn", emoji: "🍂", key: "know_season_autumn" },
+];
+
 // الطقس: الصور دي موجودة أصلًا في التطبيق وفي IMAGE-CREDITS.md
 // وكل حالة ليها مقطع بيقول اسمها والجو عامل إيه.
 export const KNOW_WEATHER = [
@@ -967,9 +976,10 @@ export const KNOW_TOPICS = [
     goal: "يسمي الطقس ويعرف يختار لبسه على حسب الجو",
     mastery: "يختار لبس النهاردة لوحده بعد ما يبص من الشباك",
     steps: [
-      { id: 1, kind: "copy", title: "الطقس", sub: "يشوف كل حالة ويقول اسمها", hint: "دوس على كل صورة، وتميم يقول اسمها والجو عامل إيه.", items: KNOW_WEATHER },
-      { id: 2, kind: "name", title: "سمّي الطقس", sub: "تسأله الجو عامل إيه النهاردة", hint: "اسأله: الجو عامل إيه؟ ومتساعدوش. دوس على كل حاجة يقولها لوحده.", items: KNOW_WEATHER },
-      { id: 3, kind: "dress", title: "نلبس إيه؟", sub: "يشوف الجو ويختار اللبس", items: KNOW_CLOTHES, outfits: KNOW_OUTFITS },
+      { id: 1, kind: "copy", title: "الفصول الأربعة", sub: "يشوف كل فصل ويقول اسمه", hint: "دوس على كل صورة، وتميم يقول اسم الفصل وأشهر علاماته.", items: KNOW_SEASONS },
+      { id: 2, kind: "copy", title: "الطقس", sub: "يشوف كل حالة ويقول اسمها", hint: "دوس على كل صورة، وتميم يقول اسمها والجو عامل إيه.", items: KNOW_WEATHER },
+      { id: 3, kind: "name", title: "سمّي الطقس", sub: "تسأله الجو عامل إيه النهاردة", hint: "اسأله: الجو عامل إيه؟ ومتساعدوش. دوس على كل حاجة يقولها لوحده.", items: KNOW_WEATHER },
+      { id: 4, kind: "dress", title: "نلبس إيه؟", sub: "يشوف الجو ويختار اللبس", items: KNOW_CLOTHES, outfits: KNOW_OUTFITS },
     ],
     action: {
       title: "عند الدولاب",

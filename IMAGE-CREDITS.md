@@ -110,3 +110,14 @@ The five sense photos are from Wikimedia Commons, not Pixabay. Each one was crop
 The eye, ear, tongue and hand photos show the part itself. The smell photo shows a person smelling a rose: the free libraries have no clean, child-appropriate close-up of a nose, and a picture of the sense in use teaches the same thing without a medical-looking image.
 
 A note on `senses/nose.jpg`: a real close-up of a nose was searched for on Wikimedia Commons and Openverse across several query phrasings. What turned up was either a medical photograph, an extreme close-up of skin pores, a photograph of an aeroplane nose, or `File:Nose.jpg` at 287px wide, which would be upscaled past twice its size and look soft next to the four sharp cards. So المناخير stays a photo of the sense in use, a person smelling a rose. It is the one compromise in this set.
+
+## الفصول الأربعة (Wikimedia Commons)
+
+Each season is taught by its signs rather than as an abstract picture of a season, and each photo was cropped to a square and resized to 640x640 for this app.
+
+| File | Author | Licence | Source |
+| --- | --- | --- | --- |
+| `assets/img/seasons/summer.jpg` | Jorge Felipe Henríquez | CC0 (cropped, resized) | https://commons.wikimedia.org/wiki/File:Summer_(195549849).jpeg |
+| `assets/img/seasons/winter.jpg` | Shixart1985 | CC BY 2.0 (cropped, resized) | https://commons.wikimedia.org/wiki/File:Snow-covered_trees_under_a_clear_blue_sky_in_a_winter_landscape_with_fluffy_clouds.jpg |
+| `assets/img/seasons/spring.jpg` | Adrian González Simón | CC0 (cropped, resized) | https://commons.wikimedia.org/wiki/File:Thick-pink-blossom-tree_(Unsplash).jpg |
+| `assets/img/seasons/autumn.jpg` | W.carter | CC BY 4.0 (cropped, resized) | https://commons.wikimedia.org/wiki/File:Trees_with_autumn_leaves_next_to_Myrstigen_trail,_Brastad_2.jpg |

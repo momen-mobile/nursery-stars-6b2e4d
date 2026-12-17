@@ -474,4 +474,8 @@ export const AUDIO = {
   "know_weather_rainbow": { t: "قوس قزح، ألوان في السما بعد المطر", f: "know_weather_rainbow.mp3" },
   "know_weather_cold": { t: "الجو برد، نلبس إيه؟", f: "know_weather_cold.mp3" },
   "know_weather_hot": { t: "الجو حر، نلبس إيه؟", f: "know_weather_hot.mp3" },
+  "know_season_summer": { t: "صيف، شمس وحرارة والبحر", f: "know_season_summer.mp3" },
+  "know_season_winter": { t: "شتا، مطر وبرد وهدوم تقيلة", f: "know_season_winter.mp3" },
+  "know_season_spring": { t: "ربيع، ورد وأخضر وزهر", f: "know_season_spring.mp3" },
+  "know_season_autumn": { t: "خريف، ورق بيقع وشجر من غير ورق", f: "know_season_autumn.mp3" },
 };
