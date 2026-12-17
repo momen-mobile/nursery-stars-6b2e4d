@@ -4,6 +4,7 @@ import { newQuestion, GENERATORS, TOPIC_MODES } from "./game.js";
 import { CONFIG, LEVEL_NAMES, LEVEL_HINTS, PRAISE, CORRECTION, MATCH_DONE, SHAPE_SVG } from "./content.js";
 import { say, playSequence, stopSequence, stopAll, unlockAudio, probeClips, sfx, setSfxEnabled, clipsInfo, audioState } from "./audio.js";
 import { BottomNav, MenuTab, DailyTab, QuranTab } from "./tabs.jsx";
+import { KnowledgeScreen } from "./knowledge.jsx";
 import GamesTab from "./GamesTab.jsx";
 import { NavIcon } from "./NavIcons.jsx";
 import Ill, { VisualModeContext } from "./Ill.jsx";
@@ -629,6 +630,7 @@ export default function App() {
                   { id: "daily", label: "حياة تميم", sub: "وضوء وصلاة وترتيب", icon: "daily", color: "#f08c2b" },
                   { id: "menu", label: "المنيو", sub: "فطار وغدا وعشا وحلو", icon: "menu", color: "#3aa64b" },
                   { id: "quran", label: "القرآن", sub: "تلاوة الشيخ البنا", icon: "quran", color: "#2a9d8f" },
+                  { id: "know", label: "معرفة", sub: "موضوعات الحضانة", icon: "levels", color: "#8a54d6" },
                 ].map((c) => (
                   <motion.button
                     key={c.id}
@@ -638,7 +640,8 @@ export default function App() {
                     onClick={() => {
                       sfx.tap();
                       unlockAudio();
-                      navigateDock(c.id);
+                      if (c.id === "know") setScreen("know");
+                      else navigateDock(c.id);
                     }}
                   >
                     <span className="home-tile-icon"><NavIcon name={c.icon} size={34} /></span>
@@ -650,6 +653,9 @@ export default function App() {
             </motion.section>
           )}
 
+          {screen === "know" && (
+            <KnowledgeScreen key="know" onExit={() => setScreen("home")} />
+          )}
           {screen === "levels" && (
             <motion.section key="levels" className="screen screen-in">
               <TopBar onHome={() => setScreen("home")} />

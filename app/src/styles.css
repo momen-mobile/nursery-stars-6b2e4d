@@ -1442,3 +1442,114 @@ body {
 .app.has-dock .plate-tray {
   bottom: calc(82px + var(--safe-bottom));
 }
+
+/* ================= قسم معرفة ================= */
+.know-grid {
+  width: 100%;
+  max-width: min(100%, 1080px);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(clamp(150px, 42vw, 240px), 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.know-card {
+  background: #fff;
+  border: 2px solid var(--card-line);
+  border-top: 6px solid var(--know-colour, var(--brand));
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 14px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-family: inherit;
+  color: var(--ink);
+  cursor: pointer;
+}
+.know-ico { font-size: clamp(28px, 7vmin, 46px); }
+.know-name { font-weight: 800; font-size: clamp(14px, 4vmin, 20px); text-align: center; }
+.know-dots { display: flex; gap: 5px; }
+.know-dots i { width: 9px; height: 9px; border-radius: 50%; background: #e2d3bd; display: block; }
+.know-dots i.on { background: var(--ok, #3aa64b); }
+.know-state { font-size: clamp(11px, 3.2vmin, 15px); color: var(--ink-soft); }
+.know-links { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+
+.know-step {
+  width: 100%;
+  max-width: min(100%, 820px);
+  margin-inline: auto;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: #fff;
+  border: 2px solid var(--card-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 12px;
+  margin-bottom: 10px;
+  font-family: inherit;
+  color: var(--ink);
+  text-align: start;
+  cursor: pointer;
+}
+.know-step:disabled { opacity: 0.55; cursor: default; }
+.know-step.done .n { background: var(--ok, #3aa64b); color: #fff; }
+.know-step.next { border-color: var(--brand); border-width: 3px; }
+.know-step .n {
+  width: 38px; height: 38px; border-radius: 50%; background: #f3e6d2;
+  display: grid; place-items: center; font-weight: 800; flex: 0 0 auto;
+}
+.know-step-text { display: flex; flex-direction: column; gap: 2px; }
+.know-step-text .t { font-weight: 800; font-size: clamp(15px, 4vmin, 20px); }
+.know-step-text .s { color: var(--ink-soft); font-size: clamp(12px, 3.4vmin, 16px); }
+
+.know-action {
+  width: 100%;
+  max-width: min(100%, 820px);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+  background: #fff;
+  border: 3px dashed var(--brand);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  margin: 6px 0 12px;
+  font-family: inherit;
+  color: var(--ink);
+  cursor: pointer;
+}
+.know-action:disabled { opacity: 0.5; cursor: default; border-style: solid; border-color: var(--card-line); }
+.know-action.done { border-style: solid; border-color: var(--ok, #3aa64b); }
+.know-action-title { font-weight: 800; font-size: clamp(16px, 4.4vmin, 22px); }
+.know-action-sub { color: var(--ink-soft); font-size: clamp(12px, 3.4vmin, 16px); text-align: center; }
+.know-action-cta { margin-top: 6px; background: var(--brand); color: #fff; border-radius: 14px; padding: 8px 22px; font-weight: 800; }
+
+.know-faces { display: grid; grid-template-columns: repeat(auto-fill, minmax(clamp(110px, 30vw, 190px), 1fr)); gap: 10px; margin-bottom: 14px; max-width: min(100%, 1080px); margin-inline: auto; }
+.know-face { background: #fff; border: 3px solid var(--card-line); border-radius: 20px; padding: 8px; display: flex; flex-direction: column; gap: 6px; align-items: center; font-family: inherit; color: var(--ink); cursor: pointer; }
+.know-face.seen { border-color: var(--ok, #3aa64b); }
+.know-face-pic { width: 100%; aspect-ratio: 1; border-radius: 14px; overflow: hidden; display: grid; place-items: center; background: #f7f0e4; }
+.know-face-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.know-face-pic .emoji { font-size: clamp(48px, 12vmin, 90px); }
+.know-face-name { font-weight: 800; font-size: clamp(14px, 3.8vmin, 19px); }
+
+.know-situation { max-width: min(100%, 820px); margin-inline: auto; background: #fff; border: 2px solid var(--card-line); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); padding: 18px; text-align: center; margin-bottom: 12px; }
+.know-situation-text { font-weight: 800; font-size: clamp(17px, 4.6vmin, 24px); }
+.know-chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 12px; }
+.know-chip { background: #fff; border: 2px solid var(--card-line); border-radius: 16px; padding: 10px 18px; font-family: inherit; font-weight: 800; font-size: clamp(15px, 4vmin, 20px); color: var(--ink); cursor: pointer; }
+.know-big-face { width: min(70vw, 320px); margin: 0 auto 12px; aspect-ratio: 1; border-radius: 22px; overflow: hidden; background: #f7f0e4; display: grid; place-items: center; }
+.know-big-face img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.know-big-face .emoji { font-size: clamp(80px, 22vmin, 160px); }
+.know-mastered { text-align: center; font-weight: 800; color: var(--ok, #3aa64b); font-size: clamp(15px, 4vmin, 20px); }
+.know-report-row { max-width: min(100%, 820px); margin-inline: auto; display: flex; flex-direction: column; gap: 2px; background: #fff; border: 2px solid var(--card-line); border-radius: 16px; padding: 12px; margin-bottom: 8px; }
+.know-report-name { font-weight: 800; font-size: clamp(15px, 4vmin, 20px); }
+.know-report-state { color: var(--ink-soft); font-size: clamp(12px, 3.4vmin, 16px); }
+.know-steps-list { margin: 0 0 12px; padding-inline-start: 22px; color: var(--ink); font-size: clamp(14px, 3.6vmin, 18px); line-height: 1.7; }
+@media (min-width: 1100px) {
+  .know-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: min(90vw, 1500px); }
+  .know-faces { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: min(90vw, 1400px); }
+  .know-big-face { width: min(30vw, 420px); }
+}

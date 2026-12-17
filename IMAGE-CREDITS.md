@@ -55,6 +55,11 @@ Pixabay asks that the source be credited, so each photo lists its contributor an
 | `assets/img/objects/banana.jpg` | _Alicja_ | https://pixabay.com/photos/bananas-fruits-food-fresh-mature-3700718/ |
 | `assets/img/objects/book.jpg` | DariuszSankowski | https://pixabay.com/photos/glasses-book-education-eyeglasses-1052010/ |
 | `assets/img/objects/bus.jpg` | RebaSpike | https://pixabay.com/photos/bus-8142339/ |
+| `assets/img/faces/angry.jpg` | AnnaKovalchuk | https://pixabay.com/photos/boy-2736659/ |
+| `assets/img/faces/happy.jpg` | elijahssong | https://pixabay.com/photos/child-476507/ |
+| `assets/img/faces/sad.jpg` | Pezibear | https://pixabay.com/photos/child-1463896/ |
+| `assets/img/faces/scared.jpg` | Bessi | https://pixabay.com/photos/girl-738306/ |
+| `assets/img/faces/sleepy.jpg` | truthseeker08 | https://pixabay.com/photos/yawning-1895561/ |
 | `assets/img/objects/cap.jpg` | Cecilievtb1991 | https://pixabay.com/photos/child-beach-summer-boy-caps-blue-9739906/ |
 | `assets/img/objects/cup.jpg` | gadost0 | https://pixabay.com/photos/cappuccino-drink-cup-coffee-756490/ |
 | `assets/img/objects/farmer.jpg` | MitraDesigns | https://pixabay.com/photos/indian-woman-farmer-rural-farming-9793079/ |
@@ -64,6 +69,8 @@ Pixabay asks that the source be credited, so each photo lists its contributor an
 | `assets/img/weather/rainy.jpg` | analogicus | https://pixabay.com/photos/raindrop-window-glass-glass-pane-3283946/ |
 | `assets/img/weather/snowy.jpg` | NickyPe | https://pixabay.com/photos/winter-snow-trees-frost-9168141/ |
 | `assets/img/weather/sunny.jpg` | jplenio | https://pixabay.com/photos/sun-sky-blue-sunlight-sunbeam-3588618/ |
+
+The five photos in `assets/img/faces/` are stock stand-ins for the feelings step of the معرفة section. They are there so the step works now; the plan is to replace each one with a photo of Tamim himself, and the step reads one image per feeling (`KNOW_FACES[].img`), so a swap is a file swap plus a row here. All five are colour, one child, plain or soft background, and none reads as real distress.
 
 ## Wikimedia Commons
 

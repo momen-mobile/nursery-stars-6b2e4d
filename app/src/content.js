@@ -818,6 +818,53 @@ const DUAS = [
 ];
 
 // التلاوة الحقيقية للشيخ محمد البنا — الملفات بتتحط في assets/quran/<رقم السورة>.mp3
+
+// ===== قسم معرفة: موضوعات منهج الحضانة =====
+// كل وش ليه صورته الخاصة، عشان نقدر نحط صورة تميم نفسه مكان أي وش بعدين.
+export const KNOW_FACES = [
+  { id: "happy", name: "فرحان", emoji: "😄", key: "feel_happy", img: "faces/happy" },
+  { id: "sad", name: "زعلان", emoji: "😢", key: "feel_sad", img: "faces/sad" },
+  { id: "angry", name: "غضبان", emoji: "😠", key: "feel_angry", img: "faces/angry" },
+  { id: "scared", name: "خايف", emoji: "😨", key: "feel_scared", img: "faces/scared" },
+  { id: "sleepy", name: "نعسان", emoji: "😴", key: "feel_sleepy", img: "faces/sleepy" },
+];
+
+export const KNOW_SITUATIONS = [
+  { id: "s1", text: "اللعبة اللي بيحبها وقعت واتكسرت" },
+  { id: "s2", text: "ماما سابت إيده في الشارع" },
+  { id: "s3", text: "بابا رجع البيت بالليل" },
+  { id: "s4", text: "صحى بدري ومش لاقي حد جنبه" },
+  { id: "s5", text: "أخوه خد اللعبة من إيده" },
+  { id: "s6", text: "خلص أكل وهو جعان" },
+];
+
+export const KNOW_TOPICS = [
+  {
+    id: "feelings",
+    name: "المشاعر",
+    icon: "😊",
+    colour: "#f08c2b",
+    goal: "يسمي أربع لست مشاعر ويعرفها في وش غيره",
+    mastery: "يقول «أنا زعلان» من نفسه من غير ما حد يسأله",
+    steps: [
+      { id: 1, kind: "copy", title: "شوف الوش", sub: "يشوف كل وش ويعمل زيه" },
+      { id: 2, kind: "say", title: "قول إحساسك", sub: "موقف حصل له، يقول حاسس بإيه" },
+      { id: 3, kind: "read", title: "اقرا وش غيرك", sub: "يشوف صورة ويقول صاحبها حاسس بإيه" },
+    ],
+    action: {
+      title: "إحساس النهاردة",
+      sub: "تسأله عن يومه وهو يقول إحساسه",
+      long: "قبل النوم، اسأل تميم عن حاجة حصلت في يومه، واسمع هو بيسمي إحساسه إيه. متساعدوش بالكلام، استنى.",
+      how: ["اسأله: إيه اللي حصل النهاردة؟", "اسأله: إنت حاسس بإيه؟", "سيب فرصة للسكوت، وبعدين دوس على الزر"],
+      cta: "قال إحساسه",
+    },
+  },
+  { id: "family", name: "عائلتي وبيتي", icon: "👨‍👩‍👧", colour: "#3aa64b", goal: "يسمي أفراد عيلته وأدوات البيت", mastery: "يسمي أربعة أفراد من غير صورة قدامه", steps: [], action: { title: "صورة العيلة", sub: "", long: "", how: [], cta: "" }, soon: true },
+  { id: "senses", name: "الحواس وأجزاء الجسم", icon: "👂", colour: "#8a54d6", goal: "يسمي الحواس الخمس وأجزاء جسمه", mastery: "لو سألته بأي حاسة تعرف إن الأكل حلو، يقول التذوق", steps: [], action: { title: "", sub: "", long: "", how: [], cta: "" }, soon: true },
+  { id: "seasons", name: "الفصول والطقس", icon: "🌦️", colour: "#2f86cf", goal: "يسمي الفصول ويربط اللبس بالجو", mastery: "يختار لبس النهاردة لوحده بعد ما يبص من الشباك", steps: [], action: { title: "", sub: "", long: "", how: [], cta: "" }, soon: true },
+  { id: "sorting", name: "التصنيف والمقاسات", icon: "🧺", colour: "#d94677", goal: "يصنف باللون والحجم والنوع", mastery: "يجمع ست صور في مجموعتين ويقول ليه", steps: [], action: { title: "", sub: "", long: "", how: [], cta: "" }, soon: true },
+];
+
 const QURAN_SURAHS = [
   { n: 107, name: "سورة الماعون" },
   { n: 108, name: "سورة الكوثر" },
