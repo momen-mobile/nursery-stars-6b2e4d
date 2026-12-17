@@ -72,10 +72,14 @@ Two photos in the salah story come from Wikimedia Commons, not Pixabay, and carr
 
 | File | Licence | Author | Source |
 | --- | --- | --- | --- |
-| `assets/img/daily/salah_2.jpg` | Public domain (work of the U.S. federal government, no attribution required, credited anyway) | Staff Sgt. Alexander Cook, U.S. Army | https://commons.wikimedia.org/wiki/File:Prayer_in_Sabanci_Mosque_6643128.jpg (originally https://www.dvidshub.net/image/6643102/) |
+| `assets/img/daily/salah_2.jpg` | GNU Free Documentation License 1.2 only, http://www.gnu.org/licenses/old-licenses/fdl-1.2.html. The licence text is in this repository at `LICENSES/GFDL-1.2.txt`. The file here is the original cropped to a square and re-encoded; that modification is stated here as the licence requires. | Muhammad Mahdi Karim | https://commons.wikimedia.org/wiki/File:Takbir_of_prayer.jpg |
 | `assets/img/daily/salah_4.jpg` | CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/ (attribution required, share-alike applies to this image) | Pharouqenr | https://commons.wikimedia.org/wiki/File:A_Muslim_worshipper_bows_in_ruk%C5%AB%CA%BF_during_prayer_in_the_holy_month_of_Ramadan.jpg |
 
 If `salah_4.jpg` is ever replaced, the CC BY-SA 4.0 obligation goes with it; the replacement must be re-credited or dropped.
+
+`salah_2.jpg` is GFDL 1.2 only, which is a copyleft licence: the licence text must travel with the image, which is why `LICENSES/GFDL-1.2.txt` is in the repository. If a takbir photo with a plain attribution licence turns up, replacing it would simplify the project's licensing.
+
+`salah_6.jpg` is not a photograph. It is an AI-generated watercolour illustration by Abdullah_Romman_ on Pixabay (https://pixabay.com/photos/muslim-9089845/), under the Pixabay Content License, which allows use without attribution; it is credited here anyway.
 
 The other photos in `assets/img/` predate this pass and came with the project; their sources are not recorded here.
 
