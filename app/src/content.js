@@ -838,6 +838,24 @@ export const KNOW_SITUATIONS = [
   { id: "s6", text: "خلص أكل وهو جعان" },
 ];
 
+// عيلة تميم: كل فرد ليه صورته الخاصة في assets/img/family/<id>.jpg.
+// الصور نفسها بتتحط بعد ما ولي الأمر يقرر، والخطوة بتشتغل بأيقونة لحد ما تتحط.
+export const KNOW_FAMILY = [
+  { id: "baba", name: "بابا", emoji: "👨", key: null, img: "family/baba" },
+  { id: "mama", name: "ماما", emoji: "👩", key: null, img: "family/mama" },
+  { id: "geddo", name: "جدو", emoji: "👴", key: null, img: "family/geddo" },
+  { id: "teta", name: "تيتا", emoji: "👵", key: null, img: "family/teta" },
+];
+
+// أدوات البيت من صور موجودة أصلًا في التطبيق ومصادرها متسجلة في IMAGE-CREDITS.md
+export const KNOW_HOME = [
+  { id: "chair", name: "كرسي", emoji: "🪑", key: null, img: "objects/chair" },
+  { id: "bed", name: "سرير", emoji: "🛏️", key: null, img: "objects/bed" },
+  { id: "cup", name: "كوباية", emoji: "🥛", key: null, img: "objects/cup" },
+  { id: "spoon", name: "معلقة", emoji: "🥄", key: null, img: "objects/spoon" },
+  { id: "soap", name: "صابونة", emoji: "🧼", key: null, img: "objects/soap" },
+];
+
 export const KNOW_TOPICS = [
   {
     id: "feelings", iconName: "feel",
@@ -847,9 +865,9 @@ export const KNOW_TOPICS = [
     goal: "يسمي أربع لست مشاعر ويعرفها في وش غيره",
     mastery: "يقول «أنا زعلان» من نفسه من غير ما حد يسأله",
     steps: [
-      { id: 1, kind: "copy", title: "شوف الوش", sub: "يشوف كل وش ويعمل زيه" },
-      { id: 2, kind: "say", title: "قول إحساسك", sub: "موقف حصل له، يقول حاسس بإيه" },
-      { id: 3, kind: "read", title: "اقرا وش غيرك", sub: "يشوف صورة ويقول صاحبها حاسس بإيه" },
+      { id: 1, kind: "copy", title: "شوف الوش", sub: "يشوف كل وش ويعمل زيه", hint: "دوس على كل وش، وتميم يعمل زيه.", items: KNOW_FACES },
+      { id: 2, kind: "say", title: "قول إحساسك", sub: "موقف حصل له، يقول حاسس بإيه", ask: "اسأله: إنت حاسس بإيه؟", items: KNOW_FACES, situations: KNOW_SITUATIONS },
+      { id: 3, kind: "read", title: "اقرا وش غيرك", sub: "يشوف صورة ويقول صاحبها حاسس بإيه", prompt: "شوف الوش. إيه اللي حاسس؟", items: KNOW_FACES },
     ],
     action: {
       title: "إحساس النهاردة",
@@ -859,7 +877,26 @@ export const KNOW_TOPICS = [
       cta: "قال إحساسه",
     },
   },
-  { id: "family", iconName: "family", name: "عائلتي وبيتي", icon: "👨‍👩‍👧", colour: "#3aa64b", goal: "يسمي أفراد عيلته وأدوات البيت", mastery: "يسمي أربعة أفراد من غير صورة قدامه", steps: [], action: { title: "صورة العيلة", sub: "", long: "", how: [], cta: "" }, soon: true },
+  {
+    id: "family", iconName: "family",
+    name: "عائلتي وبيتي",
+    icon: "👨‍👩‍👧",
+    colour: "#3aa64b",
+    goal: "يسمي أربعة أفراد من عيلته وأربع أدوات في البيت",
+    mastery: "يسمي أربعة أفراد من غير صورة قدامه",
+    steps: [
+      { id: 1, kind: "copy", title: "أفراد عيلتي", sub: "يشوف كل فرد ويقول اسمه", hint: "دوس على كل واحد، وتميم يقول اسمه.", items: KNOW_FAMILY },
+      { id: 2, kind: "copy", title: "أدوات البيت", sub: "يشوف كل حاجة في البيت ويسميها", hint: "دوس على كل حاجة، وتميم يقول اسمها.", items: KNOW_HOME },
+      { id: 3, kind: "name", title: "سمّيهم لوحدك", sub: "تسأله مين في عيلتنا وهو يسمي لوحده", hint: "اسأله: مين في عيلتنا؟ ومتساعدوش. دوس على كل اسم يقوله لوحده.", items: KNOW_FAMILY },
+    ],
+    action: {
+      title: "على السفرة",
+      sub: "تسأله مين معانا وهو يسمي كل واحد",
+      long: "وإنتو قاعدين على السفرة أو قبل النوم، اسأل تميم: مين معانا؟ وخليه يسمي كل واحد بنفسه من غير ما تشاور على حد.",
+      how: ["اسأله: مين معانا النهاردة؟", "استنى، ومتساعدوش بالأسماء", "لما يسمي أربعة، دوس على الزر"],
+      cta: "سمّى أربعة",
+    },
+  },
   { id: "senses", iconName: "senses", name: "الحواس وأجزاء الجسم", icon: "👂", colour: "#8a54d6", goal: "يسمي الحواس الخمس وأجزاء جسمه", mastery: "لو سألته بأي حاسة تعرف إن الأكل حلو، يقول التذوق", steps: [], action: { title: "", sub: "", long: "", how: [], cta: "" }, soon: true },
   { id: "seasons", iconName: "seasons", name: "الفصول والطقس", icon: "🌦️", colour: "#2f86cf", goal: "يسمي الفصول ويربط اللبس بالجو", mastery: "يختار لبس النهاردة لوحده بعد ما يبص من الشباك", steps: [], action: { title: "", sub: "", long: "", how: [], cta: "" }, soon: true },
   { id: "sorting", iconName: "sorting", name: "التصنيف والمقاسات", icon: "🧺", colour: "#d94677", goal: "يصنف باللون والحجم والنوع", mastery: "يجمع ست صور في مجموعتين ويقول ليه", steps: [], action: { title: "", sub: "", long: "", how: [], cta: "" }, soon: true },

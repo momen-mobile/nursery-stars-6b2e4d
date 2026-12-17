@@ -207,7 +207,8 @@ function StepView({ topic, step, onBack, onPass }) {
   const [seen, setSeen] = useState({});
   const [round, setRound] = useState(0);
   const [correct, setCorrect] = useState(0);
-  const faces = KNOW_FACES;
+  const faces = step.items && step.items.length ? step.items : KNOW_FACES;
+  const situations = step.situations && step.situations.length ? step.situations : KNOW_SITUATIONS;
 
   if (step.kind === "copy") {
     const all = faces.every((f) => seen[f.id]);
@@ -219,13 +220,13 @@ function StepView({ topic, step, onBack, onPass }) {
           <span className="icon ghost" />
         </div>
         <div className="tabpage know-page">
-          <p className="hint">{step.sub}. دوس على كل وش، وتميم يعمل زيه.</p>
+          <p className="hint">{step.sub}. {step.hint || "دوس على كل صورة، وتميم يسميها."}</p>
           <div className="know-faces">
             {faces.map((f) => (
               <button
                 key={f.id}
                 className={"know-face" + (seen[f.id] ? " seen" : "")}
-                onClick={() => { sfx.tap(); say(f.key, f.name); setSeen((s) => ({ ...s, [f.id]: true })); }}
+                onClick={() => { sfx.tap(); if (f.key) say(f.key, f.name); setSeen((s) => ({ ...s, [f.id]: true })); }}
               >
                 <span className="know-face-pic"><Ill e={f.emoji} img={`faces/${f.id}`} eager /></span>
                 <span className="know-face-name">{f.name}</span>
@@ -238,8 +239,42 @@ function StepView({ topic, step, onBack, onPass }) {
     );
   }
 
+  if (step.kind === "name") {
+    const named = faces.filter((f) => seen[f.id]).length;
+    const enough = named >= Math.min(4, faces.length);
+    return (
+      <motion.section className="screen tabpage-wrap screen-in" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+        <div className="reader-top">
+          <button className="icon" onClick={() => { sfx.tap(); onBack(); }} aria-label="رجوع"><NavIcon name="back" size={22} /></button>
+          <h2 className="h2">{step.title}</h2>
+          <span className="icon ghost" />
+        </div>
+        <div className="tabpage know-page">
+          <p className="hint">{step.hint || step.sub}</p>
+          <div className="know-chips">
+            {faces.map((f) => (
+              <button
+                key={f.id}
+                className={"know-chip" + (seen[f.id] ? " on" : "")}
+                onClick={() => {
+                  sfx.tap();
+                  if (f.key) say(f.key, f.name);
+                  setSeen((s) => ({ ...s, [f.id]: true }));
+                }}
+              >
+                {f.name}
+              </button>
+            ))}
+          </div>
+          <p className="hint">اتسمى {named} من {Math.min(4, faces.length)}</p>
+          <button className="cta" disabled={!enough} onClick={onPass}>خلصنا الخطوة</button>
+        </div>
+      </motion.section>
+    );
+  }
+
   if (step.kind === "say") {
-    const sit = KNOW_SITUATIONS[round % KNOW_SITUATIONS.length];
+    const sit = situations[round % situations.length];
     return (
       <motion.section className="screen tabpage-wrap screen-in" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
         <div className="reader-top">
@@ -252,7 +287,7 @@ function StepView({ topic, step, onBack, onPass }) {
           <div className="know-situation">
             <span className="know-situation-text">{sit.text}</span>
           </div>
-          <p className="hint">اسأله: إنت حاسس بإيه؟ وبعدين دوس على اللي قاله.</p>
+          <p className="hint">{step.ask || "اسأله: إنت حاسس بإيه؟"} وبعدين دوس على اللي قاله.</p>
           <div className="know-chips">
             {faces.map((f) => (
               <button
@@ -260,7 +295,7 @@ function StepView({ topic, step, onBack, onPass }) {
                 className="know-chip"
                 onClick={() => {
                   sfx.tap();
-                  say(f.key, f.name);
+                  if (f.key) say(f.key, f.name);
                   const n = correct + 1;
                   setCorrect(n);
                   setRound(round + 1);
@@ -291,7 +326,7 @@ function StepView({ topic, step, onBack, onPass }) {
         <span className="icon ghost" />
       </div>
       <div className="tabpage know-page">
-        <p className="hint">شوف الوش. إيه اللي حاسس؟</p>
+        <p className="hint">{step.prompt || "شوف الوش. إيه اللي حاسس؟"}</p>
         <div className="know-big-face"><Ill e={target.emoji} img={`faces/${target.id}`} eager /></div>
         <div className="know-chips">
           {options.map((f) => (
