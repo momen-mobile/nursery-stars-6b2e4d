@@ -875,6 +875,28 @@ export const KNOW_SENSE_OBJECTS = [
   { id: "honey", name: "عسل", img: "food/honey", emoji: "🍯", sense: "tongue" },
 ];
 
+// الطقس: الصور دي موجودة أصلًا في التطبيق وفي IMAGE-CREDITS.md
+// وكل حالة ليها مقطع بيقول اسمها والجو عامل إيه.
+export const KNOW_WEATHER = [
+  { id: "sunny", name: "الشمس", desc: "الجو مشمس ودافي", img: "weather/sunny", emoji: "🌞", key: "know_weather_sunny" },
+  { id: "rainy", name: "المطر", desc: "الدنيا بتمطر", img: "weather/rainy", emoji: "💧", key: "know_weather_rainy" },
+  { id: "snowy", name: "التلج", desc: "الجو برد أوي", img: "weather/snowy", emoji: "❄️", key: "know_weather_snowy" },
+  { id: "rainbow", name: "قوس قزح", desc: "ألوان في السما بعد المطر", img: "weather/rainbow", emoji: "🌈", key: "know_weather_rainbow" },
+];
+
+// الهدوم اللي في التطبيق أصلًا، وكلها صور حقيقية.
+export const KNOW_CLOTHES = [
+  { id: "jacket", name: "جاكيت", img: "objects/jacket", emoji: "🧥" },
+  { id: "tshirt", name: "تيشيرت", img: "objects/tshirt", emoji: "👕" },
+  { id: "cap", name: "كاب", img: "objects/cap", emoji: "🧢" },
+];
+
+// الجو واللبس اللي يناسبه: التلج → جاكيت، الشمس → تيشيرت، والكاب مش على الجو في الحالتين
+export const KNOW_OUTFITS = [
+  { id: "cold", weather: "snowy", weatherName: "التلج", askKey: "know_weather_cold", ask: "الجو برد، نلبس إيه؟", right: "jacket", options: ["jacket", "tshirt", "cap"] },
+  { id: "hot", weather: "sunny", weatherName: "الشمس", askKey: "know_weather_hot", ask: "الجو حر، نلبس إيه؟", right: "tshirt", options: ["tshirt", "jacket", "cap"] },
+];
+
 export const KNOW_TOPICS = [
   {
     id: "feelings", iconName: "feel",
@@ -937,7 +959,26 @@ export const KNOW_TOPICS = [
       cta: "لعبنا لعبة الحواس",
     },
   },
-  { id: "seasons", iconName: "seasons", name: "الفصول والطقس", icon: "🌦️", colour: "#2f86cf", goal: "يسمي الفصول ويربط اللبس بالجو", mastery: "يختار لبس النهاردة لوحده بعد ما يبص من الشباك", steps: [], action: { title: "", sub: "", long: "", how: [], cta: "" }, soon: true },
+  {
+    id: "seasons", iconName: "seasons",
+    name: "الفصول والطقس والملابس",
+    icon: "🌦️",
+    colour: "#2f86cf",
+    goal: "يسمي الطقس ويعرف يختار لبسه على حسب الجو",
+    mastery: "يختار لبس النهاردة لوحده بعد ما يبص من الشباك",
+    steps: [
+      { id: 1, kind: "copy", title: "الطقس", sub: "يشوف كل حالة ويقول اسمها", hint: "دوس على كل صورة، وتميم يقول اسمها والجو عامل إيه.", items: KNOW_WEATHER },
+      { id: 2, kind: "name", title: "سمّي الطقس", sub: "تسأله الجو عامل إيه النهاردة", hint: "اسأله: الجو عامل إيه؟ ومتساعدوش. دوس على كل حاجة يقولها لوحده.", items: KNOW_WEATHER },
+      { id: 3, kind: "dress", title: "نلبس إيه؟", sub: "يشوف الجو ويختار اللبس", items: KNOW_CLOTHES, outfits: KNOW_OUTFITS },
+    ],
+    action: {
+      title: "عند الدولاب",
+      sub: "يبص من الشباك ويختار لبسه لوحده",
+      long: "الصبح، خليه يبص من الشباك ويقول الجو عامل إيه، وبعدين افتح الدولاب وسيبه يختار هو اللبس. لو اختار حاجة مش على الجو، اسأله: إحنا فين رايحين؟ متقولوش غلط.",
+      how: ["خليه يبص من الشباك ويقول الجو", "افتح الدولاب وسيبه يختار لوحده", "اسأله: اللبس ده ينفع في الجو ده؟", "لما يخلص، دوس على الزر"],
+      cta: "اختار لبسه",
+    },
+  },
   { id: "sorting", iconName: "sorting", name: "التصنيف والمقاسات", icon: "🧺", colour: "#d94677", goal: "يصنف باللون والحجم والنوع", mastery: "يجمع ست صور في مجموعتين ويقول ليه", steps: [], action: { title: "", sub: "", long: "", how: [], cta: "" }, soon: true },
 ];
 

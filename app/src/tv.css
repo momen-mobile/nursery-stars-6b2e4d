@@ -388,3 +388,15 @@
   .know-report-state { font-size: clamp(16px, 1.8vmin, 32px); }
   .know-steps-list { font-size: clamp(18px, 2vmin, 38px); padding-inline-start: clamp(22px, 2.6vmin, 48px); }
 }
+
+/* خطوة «نلبس إيه؟» على التلفزيون: الصورة والهدوم لازم يفضلوا فوق شريط التاب */
+@media (min-width: 1100px) {
+  .know-dress .know-big-face { width: min(30vw, 520px, 32vh); }
+  .know-dress .know-faces {
+    grid-template-columns: repeat(3, minmax(0, 240px));
+    justify-content: center;
+    max-width: 100%;
+  }
+  .know-dress .know-face-pic { border-radius: clamp(12px, 1.4vmin, 22px); }
+  .know-dress .know-face-name { font-size: clamp(18px, 1.8vmin, 30px); }
+}

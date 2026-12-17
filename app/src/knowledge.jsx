@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import { KNOW_TOPICS, KNOW_FACES, KNOW_SITUATIONS, KNOW_SENSES } from "./content.js";
+import { KNOW_TOPICS, KNOW_FACES, KNOW_SITUATIONS, KNOW_SENSES, KNOW_WEATHER } from "./content.js";
 import { say, sfx, unlockAudio } from "./audio.js";
 import Ill from "./Ill.jsx";
 import { NavIcon } from "./NavIcons.jsx";
@@ -234,6 +234,13 @@ function StepView({ topic, step, onBack, onPass }) {
     if (step.kind === "sense" && step.askKey) say(step.askKey, step.ask);
   }, [step.id]);
 
+  // في خطوة اللبس كل جو ليه سؤاله، فالسؤال بيتقال كل ما الصورة تتغير
+  const outfits = step.outfits || [];
+  const outfit = outfits.length ? outfits[round % outfits.length] : null;
+  useEffect(() => {
+    if (step.kind === "dress" && outfit && outfit.askKey) say(outfit.askKey, outfit.ask);
+  }, [step.id, round]);
+
   if (step.kind === "copy") {
     const all = faces.every((f) => seen[f.id]);
     return (
@@ -385,6 +392,70 @@ function StepView({ topic, step, onBack, onPass }) {
                 }}
               >
                 {s.name}
+              </button>
+            ))}
+          </div>
+          <p className="hint">اتسجل {correct} من {need}</p>
+        </div>
+      </motion.section>
+    );
+  }
+
+  if (step.kind === "dress") {
+    const clothes = step.items || [];
+    if (!outfit || !clothes.length) {
+      return (
+        <motion.section className="screen tabpage-wrap screen-in" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+          <div className="reader-top">
+            <button className="icon" onClick={() => { sfx.tap(); onBack(); }} aria-label="رجوع"><NavIcon name="back" size={22} /></button>
+            <h2 className="h2">{step.title}</h2>
+            <span className="icon ghost" />
+          </div>
+          <div className="tabpage know-page">
+            <p className="hint">الخطوة دي لسه بتتجهز.</p>
+          </div>
+        </motion.section>
+      );
+    }
+    const need = Math.min(2, outfits.length);
+    const weather = KNOW_WEATHER.find((w) => w.id === outfit.weather);
+    const options = outfit.options
+      .map((id) => clothes.find((c) => c.id === id))
+      .filter(Boolean);
+    return (
+      <motion.section className="screen tabpage-wrap screen-in" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+        <div className="reader-top">
+          <button className="icon" onClick={() => { sfx.tap(); onBack(); }} aria-label="رجوع"><NavIcon name="back" size={22} /></button>
+          <h2 className="h2">{step.title}</h2>
+          <span className="icon ghost" />
+        </div>
+        <div className="tabpage know-page know-dress">
+          <p className="hint">{outfit.ask}</p>
+          <div className="know-big-face">
+            {weather ? <Ill e={weather.emoji} img={weather.img} eager /> : null}
+          </div>
+          <p className="hint">الجو: {outfit.weatherName}</p>
+          <div className="know-faces">
+            {options.map((c) => (
+              <button
+                key={c.id}
+                className="know-face"
+                onClick={() => {
+                  if (c.id === outfit.right) {
+                    sfx.tap();
+                    say("praise_1");
+                    const n = correct + 1;
+                    setCorrect(n);
+                    setRound(round + 1);
+                    if (n >= need) onPass();
+                  } else {
+                    sfx.tap();
+                    say("corr_2");
+                  }
+                }}
+              >
+                <span className="know-face-pic"><Ill e={c.emoji} img={c.img} eager /></span>
+                <span className="know-face-name">{c.name}</span>
               </button>
             ))}
           </div>

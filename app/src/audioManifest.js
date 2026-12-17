@@ -468,4 +468,10 @@ export const AUDIO = {
   "feel_angry": { t: "غضبان", f: "feel_angry.mp3" },
   "feel_scared": { t: "خايف", f: "feel_scared.mp3" },
   "feel_sleepy": { t: "نعسان", f: "feel_sleepy.mp3" },
+  "know_weather_sunny": { t: "الشمس، الجو مشمس ودافي", f: "know_weather_sunny.mp3" },
+  "know_weather_rainy": { t: "المطر، الدنيا بتمطر", f: "know_weather_rainy.mp3" },
+  "know_weather_snowy": { t: "التلج، الجو برد أوي", f: "know_weather_snowy.mp3" },
+  "know_weather_rainbow": { t: "قوس قزح، ألوان في السما بعد المطر", f: "know_weather_rainbow.mp3" },
+  "know_weather_cold": { t: "الجو برد، نلبس إيه؟", f: "know_weather_cold.mp3" },
+  "know_weather_hot": { t: "الجو حر، نلبس إيه؟", f: "know_weather_hot.mp3" },
 };
