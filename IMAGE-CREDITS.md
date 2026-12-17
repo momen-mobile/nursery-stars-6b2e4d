@@ -108,3 +108,5 @@ The five sense photos are from Wikimedia Commons, not Pixabay. Each one was crop
 | `assets/img/senses/hand.jpg` | FrognerSvart | CC0 (cropped, resized) | https://commons.wikimedia.org/wiki/File:Human_hand.jpg |
 
 The eye, ear, tongue and hand photos show the part itself. The smell photo shows a person smelling a rose: the free libraries have no clean, child-appropriate close-up of a nose, and a picture of the sense in use teaches the same thing without a medical-looking image.
+
+A note on `senses/nose.jpg`: a real close-up of a nose was searched for on Wikimedia Commons and Openverse across several query phrasings. What turned up was either a medical photograph, an extreme close-up of skin pores, a photograph of an aeroplane nose, or `File:Nose.jpg` at 287px wide, which would be upscaled past twice its size and look soft next to the four sharp cards. So المناخير stays a photo of the sense in use, a person smelling a rose. It is the one compromise in this set.

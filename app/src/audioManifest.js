@@ -463,4 +463,9 @@ export const AUDIO = {
   "know_senses_tongue": { t: "اللسان، بندوق بيه", f: "know_senses_tongue.mp3" },
   "know_senses_hand": { t: "الإيد، بنلمس بيها", f: "know_senses_hand.mp3" },
   "know_senses_ask": { t: "بأي حاسة تعرف ده؟", f: "know_senses_ask.mp3" },
+  "feel_happy": { t: "فرحان", f: "feel_happy.mp3" },
+  "feel_sad": { t: "زعلان", f: "feel_sad.mp3" },
+  "feel_angry": { t: "غضبان", f: "feel_angry.mp3" },
+  "feel_scared": { t: "خايف", f: "feel_scared.mp3" },
+  "feel_sleepy": { t: "نعسان", f: "feel_sleepy.mp3" },
 };
