@@ -140,6 +140,7 @@ export const AVAILABLE_IMAGES = new Set([
   "daily/wudu_4",
   "daily/wudu_5",
   "duas/after_food",
+  "duas/bath_in",
   "duas/bath_out",
   "duas/before_food",
   "duas/home_in",

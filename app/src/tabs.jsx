@@ -300,8 +300,8 @@ export function DailyTab() {
               breakfast: "food/egg",
               toys: "daily/toys_away",
               study: "daily/study_dad",
-              quran: "daily/salah_3",
-              help: "daily/tidy_mum",
+              quran: "daily/salah",
+              help: "daily/clothes_away_2",
               sleep: "daily/bedtime",
             };
             return (
