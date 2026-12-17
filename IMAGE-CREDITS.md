@@ -25,8 +25,16 @@ Pixabay asks that the source be credited, so each photo lists its contributor an
 | `assets/img/daily/tidy_mum_3.jpg` | StockSnap | https://pixabay.com/photos/woman-2566854/ |
 | `assets/img/daily/toys_away_1.jpg` | congerdesign | https://pixabay.com/photos/package-parcel-packaging-to-ship-2366468/ |
 | `assets/img/daily/sharing.jpg` | pramoddhamagaye | https://pixabay.com/photos/child-children-5505755/ |
-| `assets/img/daily/wudu_3.jpg` | slavoljubovski | https://pixabay.com/photos/hand-washing-soap-wash-hygiene-4818792/ |
+| `assets/img/daily/wudu_3.jpg` | ELG21 | https://pixabay.com/photos/kid-9183732/ |
 | `assets/img/daily/wudu_7.jpg` | LoggaWiggler | https://pixabay.com/photos/ritual-washing-of-the-feet-64444/ |
+| `assets/img/daily/wudu.jpg` | berggeschwister | https://pixabay.com/photos/washing-hands-5999120/ |
+| `assets/img/daily/wudu_1.jpg` | Engin_Akyurt | https://pixabay.com/photos/hands-2350566/ |
+| `assets/img/daily/wudu_2.jpg` | Myriams-Fotos | https://pixabay.com/photos/toddler-hand-1893255/ |
+| `assets/img/daily/wudu_4.jpg` | OleksandrPidvalnyi | https://pixabay.com/photos/woman-6881935/ |
+| `assets/img/daily/wudu_5.jpg` | Gentle07 | https://pixabay.com/photos/wash-hands-2631777/ |
+| `assets/img/daily/wudu_6.jpg` | Gpop_nl | https://pixabay.com/photos/happy-7855832/ |
+| `assets/img/daily/salah_5.jpg` | IdeasLeader | https://pixabay.com/photos/muslim-4231248/ |
+| `assets/img/daily/salah_6.jpg` | Abdullah_Romman_ | https://pixabay.com/photos/muslim-9089845/ |
 | `assets/img/daily/study_dad_2.jpg` | tiyowprasetyo | https://pixabay.com/photos/father-son-99745/ |
 | `assets/img/daily/brush_teeth_3.jpg` | balouriarajesh | https://pixabay.com/photos/little-kid-4178224/ |
 | `assets/img/daily/eat_manners_1.jpg` | ivabalk | https://pixabay.com/photos/washing-hands-wash-hands-4940239/ |
@@ -58,8 +66,19 @@ Pixabay asks that the source be credited, so each photo lists its contributor an
 | `assets/img/weather/snowy.jpg` | NickyPe | https://pixabay.com/photos/winter-snow-trees-frost-9168141/ |
 | `assets/img/weather/sunny.jpg` | jplenio | https://pixabay.com/photos/sun-sky-blue-sunlight-sunbeam-3588618/ |
 
+## Wikimedia Commons
+
+Two photos in the salah story come from Wikimedia Commons, not Pixabay, and carry their licences here.
+
+| File | Licence | Author | Source |
+| --- | --- | --- | --- |
+| `assets/img/daily/salah_2.jpg` | Public domain (work of the U.S. federal government, no attribution required, credited anyway) | Staff Sgt. Alexander Cook, U.S. Army | https://commons.wikimedia.org/wiki/File:Prayer_in_Sabanci_Mosque_6643128.jpg (originally https://www.dvidshub.net/image/6643102/) |
+| `assets/img/daily/salah_4.jpg` | CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/ (attribution required, share-alike applies to this image) | Pharouqenr | https://commons.wikimedia.org/wiki/File:A_Muslim_worshipper_bows_in_ruk%C5%AB%CA%BF_during_prayer_in_the_holy_month_of_Ramadan.jpg |
+
+If `salah_4.jpg` is ever replaced, the CC BY-SA 4.0 obligation goes with it; the replacement must be re-credited or dropped.
+
 The other photos in `assets/img/` predate this pass and came with the project; their sources are not recorded here.
 
-Card thumbnails in the daily tab read `assets/img/daily/<story id>.jpg`. Five of them are the same photos as a page image of that story, copied so the card and its first page match: `clothes_off.jpg` = `clothes_off_3.jpg` (Nessaboo), `tidy_mum.jpg` = `tidy_mum_1.jpg` (Jupilu), `tidy_dad.jpg` = `tidy_dad_1.jpg` (epochalstock), and `clothes_away.jpg` = `clothes_off_4.jpg` (AGKrejci), which is the only photo in the set that reads as folded clothes at thumbnail size.
+Card thumbnails in the daily tab read `assets/img/daily/<story id>.jpg`. Five of them are the same photos as a page image of that story, copied so the card and its first page match: `clothes_off.jpg` = `clothes_off_3.jpg` (Nessaboo), `tidy_mum.jpg` = `tidy_mum_1.jpg` (Jupilu), `tidy_dad.jpg` = `tidy_dad_1.jpg` (epochalstock), and `clothes_away.jpg` = `clothes_off_4.jpg` (AGKrejci), which is the only photo in the set that reads as folded clothes at thumbnail size. `salah.jpg` is deliberately the same photo as `salah_1.jpg` (the Kaaba), because the card is the first page of that story.
 
 Three story pages (`daily/salah_3.jpg`, `daily/bedtime_2.jpg`, `daily/sharing_2.jpg`) were added to the build source in the same pass. They are pre-existing project photos whose Pixabay source was never recorded, so they carry no row above.
