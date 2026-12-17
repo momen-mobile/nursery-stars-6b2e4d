@@ -6,6 +6,7 @@ Pixabay asks that the source be credited, so each photo lists its contributor an
 | File | Contributor | Source |
 | --- | --- | --- |
 | `assets/img/daily/bath_in_2.jpg` | jarmoluk | https://pixabay.com/photos/bathroom-bath-toilets-toilet-2094733/ |
+| `assets/img/daily/bath_out.jpg` | Hainguyen1982 | https://pixabay.com/photos/kid-little-girl-5059832/ |
 | `assets/img/daily/bedtime_1.jpg` | GM-VA | https://pixabay.com/photos/girl-kid-bed-rest-child-little-6000962/ |
 | `assets/img/daily/bedtime_3.jpg` | mostafa_meraji | https://pixabay.com/photos/baby-child-human-girls-canon-photo-5238979/ |
 | `assets/img/daily/brush_teeth_1.jpg` | confidentdentalcare | https://pixabay.com/photos/best-dentist-bangalore-health-694654/ |
@@ -21,6 +22,7 @@ Pixabay asks that the source be credited, so each photo lists its contributor an
 | `assets/img/daily/tidy_mum_1.jpg` | Jupilu | https://pixabay.com/photos/mother-daughter-kiss-parent-child-6935336/ |
 | `assets/img/daily/tidy_mum_3.jpg` | StockSnap | https://pixabay.com/photos/woman-2566854/ |
 | `assets/img/daily/toys_away_1.jpg` | congerdesign | https://pixabay.com/photos/package-parcel-packaging-to-ship-2366468/ |
+| `assets/img/daily/sharing.jpg` | pramoddhamagaye | https://pixabay.com/photos/child-children-5505755/ |
 | `assets/img/daily/wudu_3.jpg` | slavoljubovski | https://pixabay.com/photos/hand-washing-soap-wash-hygiene-4818792/ |
 | `assets/img/duas/sleep.jpg` | ddimitrova | https://pixabay.com/photos/baby-girl-sleep-sleeping-asleep-1151351/ |
 | `assets/img/food/jam.jpg` | jarmoluk | https://pixabay.com/photos/jam-fruit-jars-fruit-jams-428094/ |
@@ -48,3 +50,5 @@ Pixabay asks that the source be credited, so each photo lists its contributor an
 | `assets/img/weather/sunny.jpg` | jplenio | https://pixabay.com/photos/sun-sky-blue-sunlight-sunbeam-3588618/ |
 
 The other photos in `assets/img/` predate this pass and came with the project; their sources are not recorded here.
+
+Card thumbnails in the daily tab read `assets/img/daily/<story id>.jpg`. Five of them are the same photos as a page image of that story, copied so the card and its first page match: `clothes_off.jpg` = `clothes_off_3.jpg` (Nessaboo), `tidy_mum.jpg` = `tidy_mum_1.jpg` (Jupilu), `tidy_dad.jpg` = `tidy_dad_1.jpg` (epochalstock), and `clothes_away.jpg` = `clothes_off_4.jpg` (AGKrejci), which is the only photo in the set that reads as folded clothes at thumbnail size.
