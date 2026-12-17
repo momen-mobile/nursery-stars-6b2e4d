@@ -15,13 +15,13 @@ export function omName(e) {
  * يعرض صورة واقعية (WebP) لو متاحة ومفعّلة، وإلا يرجع تلقائياً لرسمة OpenMoji SVG.
  * forceIcon=true يُستخدم للأيقونات الصغيرة والظلال (matchShadow) عشان تفضل واضحة.
  */
-export default function Ill({ e, img, fallbackImg, className = "", style, forceIcon = false, alt = "" }) {
+export default function Ill({ e, img, className = "", style, forceIcon = false, alt = "" }) {
   const { realistic } = useContext(VisualModeContext);
   const [failed, setFailed] = useState(false);
 
   const realSrc =
     !forceIcon && realistic && !failed
-      ? resolveRealImage(img, null) || resolveRealImage(fallbackImg, e)
+      ? resolveRealImage(img, e)
       : null;
 
   if (realSrc) {
