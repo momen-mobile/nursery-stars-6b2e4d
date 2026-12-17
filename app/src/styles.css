@@ -1468,7 +1468,10 @@ body {
   color: var(--ink);
   cursor: pointer;
 }
-.know-ico { font-size: clamp(28px, 7vmin, 46px); }
+.know-ico { width: clamp(44px, 11vmin, 76px); height: clamp(44px, 11vmin, 76px); display: grid; place-items: center; }
+.know-ico svg { width: 100%; height: 100%; }
+.know-report-ico { display: inline-flex; width: clamp(20px, 5vmin, 28px); height: clamp(20px, 5vmin, 28px); vertical-align: -0.15em; }
+.know-report-ico svg { width: 100%; height: 100%; }
 .know-name { font-weight: 800; font-size: clamp(14px, 4vmin, 20px); text-align: center; }
 .know-dots { display: flex; gap: 5px; }
 .know-dots i { width: 9px; height: 9px; border-radius: 50%; background: #e2d3bd; display: block; }

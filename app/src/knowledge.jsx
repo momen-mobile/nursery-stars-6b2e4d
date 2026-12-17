@@ -121,7 +121,7 @@ export function KnowledgeScreen({ onExit }) {
         <h2 className="h2">معرفة</h2>
         <span className="icon ghost" />
       </div>
-      <div className="tabpage">
+      <div className="tabpage know-page">
         <p className="hint">موضوعات منهج الحضانة. كل موضوع تلات خطوات، وآخره حاجة يعملها تميم بره الشاشة.</p>
         <div className="know-grid">
           {KNOW_TOPICS.map((t) => {
@@ -134,7 +134,7 @@ export function KnowledgeScreen({ onExit }) {
                 whileTap={{ scale: 0.96 }}
                 onClick={() => openTopic(t)}
               >
-                <span className="know-ico">{t.icon}</span>
+                <span className="know-ico"><NavIcon name={t.iconName} size={44} /></span>
                 <span className="know-name">{t.name}</span>
                 <span className="know-dots">
                   {t.steps.map((s) => (
@@ -166,7 +166,7 @@ function TopicView({ topic, state, onBack, onOpenStep, onAction }) {
         <h2 className="h2">{topic.name}</h2>
         <span className="icon ghost" />
       </div>
-      <div className="tabpage">
+      <div className="tabpage know-page">
         <p className="hint">{topic.goal}</p>
         {topic.steps.map((s) => {
           const done = state.steps[s.id] && state.steps[s.id].done;
@@ -218,7 +218,7 @@ function StepView({ topic, step, onBack, onPass }) {
           <h2 className="h2">{step.title}</h2>
           <span className="icon ghost" />
         </div>
-        <div className="tabpage">
+        <div className="tabpage know-page">
           <p className="hint">{step.sub}. دوس على كل وش، وتميم يعمل زيه.</p>
           <div className="know-faces">
             {faces.map((f) => (
@@ -227,7 +227,7 @@ function StepView({ topic, step, onBack, onPass }) {
                 className={"know-face" + (seen[f.id] ? " seen" : "")}
                 onClick={() => { sfx.tap(); say(f.key, f.name); setSeen((s) => ({ ...s, [f.id]: true })); }}
               >
-                <span className="know-face-pic"><Ill e={f.emoji} img={`faces/${f.id}`} /></span>
+                <span className="know-face-pic"><Ill e={f.emoji} img={`faces/${f.id}`} eager /></span>
                 <span className="know-face-name">{f.name}</span>
               </button>
             ))}
@@ -247,7 +247,7 @@ function StepView({ topic, step, onBack, onPass }) {
           <h2 className="h2">{step.title}</h2>
           <span className="icon ghost" />
         </div>
-        <div className="tabpage">
+        <div className="tabpage know-page">
           <p className="hint">{step.sub}</p>
           <div className="know-situation">
             <span className="know-situation-text">{sit.text}</span>
@@ -290,9 +290,9 @@ function StepView({ topic, step, onBack, onPass }) {
         <h2 className="h2">{step.title}</h2>
         <span className="icon ghost" />
       </div>
-      <div className="tabpage">
+      <div className="tabpage know-page">
         <p className="hint">شوف الوش. إيه اللي حاسس؟</p>
-        <div className="know-big-face"><Ill e={target.emoji} img={`faces/${target.id}`} /></div>
+        <div className="know-big-face"><Ill e={target.emoji} img={`faces/${target.id}`} eager /></div>
         <div className="know-chips">
           {options.map((f) => (
             <button
@@ -329,7 +329,7 @@ function ActionView({ topic, done, onBack, onDone }) {
         <h2 className="h2">{topic.action.title}</h2>
         <span className="icon ghost" />
       </div>
-      <div className="tabpage">
+      <div className="tabpage know-page">
         <p className="hint">{topic.action.long}</p>
         <ul className="know-steps-list">
           {topic.action.how.map((h, i) => (
@@ -355,12 +355,12 @@ function ReportView({ store, onBack }) {
         <h2 className="h2">تقرير ولي الأمر</h2>
         <span className="icon ghost" />
       </div>
-      <div className="tabpage">
+      <div className="tabpage know-page">
         {KNOW_TOPICS.map((t) => {
           const st = topicState(store, t);
           return (
             <div className="know-report-row" key={t.id}>
-              <span className="know-report-name">{t.icon} {t.name}</span>
+              <span className="know-report-name"><span className="know-report-ico"><NavIcon name={t.iconName} size={22} /></span> {t.name}</span>
               <span className="know-report-state">
                 {st.mastered ? "متقن" : st.doneCount ? `خطوة ${st.doneCount} من ${t.steps.length}` : "ما بدأش"}
                 {st.action ? ` · الفعل ${st.action.at}` : " · الفعل لسه"}
@@ -393,7 +393,7 @@ function PlanView({ store, onBack, onOpen }) {
         <h2 className="h2">خطة عشر دقايق</h2>
         <span className="icon ghost" />
       </div>
-      <div className="tabpage">
+      <div className="tabpage know-page">
         <p className="hint">تلات حاجات بس، بالترتيب. مراجعة، وخطوة جديدة، وفعل بره الشاشة.</p>
         {items.length === 0 && <p className="hint">مفيش حاجة ناقصة في الموضوعات اللي بنيناها.</p>}
         {items.map((it, i) => (

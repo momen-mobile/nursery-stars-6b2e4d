@@ -152,6 +152,51 @@ export function NavIcon({ name, size = 28 }) {
           <path d="M31 18C33.5 20.5 33.5 27.5 31 30M35.5 14C40 18.5 40 29.5 35.5 34" stroke="#2F7FD6" strokeWidth="3" strokeLinecap="round" />
         </svg>
       );
+    case "feel":
+      return (
+        <svg {...props}>
+          <circle cx="24" cy="24" r="18" fill="#FFD166" stroke="#E2871B" strokeWidth="3" />
+          <circle cx="18" cy="20" r="2.8" fill="#7A4A12" />
+          <circle cx="30" cy="20" r="2.8" fill="#7A4A12" />
+          <path d="M15 28 Q24 37 33 28" stroke="#7A4A12" strokeWidth="3.2" fill="none" strokeLinecap="round" />
+        </svg>
+      );
+    case "family":
+      return (
+        <svg {...props}>
+          <circle cx="10" cy="19" r="4.6" fill="#F7C89B" stroke="#B86214" strokeWidth="2.2" />
+          <path d="M3 41 C3 33 17 33 17 41 Z" fill="#8A54D6" />
+          <circle cx="38" cy="19" r="4.6" fill="#F7C89B" stroke="#B86214" strokeWidth="2.2" />
+          <path d="M31 41 C31 33 45 33 45 41 Z" fill="#2F86CF" />
+          <circle cx="24" cy="13" r="6" fill="#F7C89B" stroke="#B86214" strokeWidth="2.4" />
+          <path d="M13 41 C13 29 35 29 35 41 Z" fill="#3AA64B" />
+        </svg>
+      );
+    case "senses":
+      return (
+        <svg {...props}>
+          <path d="M6 24 C12 15 36 15 42 24 C36 33 12 33 6 24 Z" fill="#FFF" stroke="#B86214" strokeWidth="2.8" strokeLinejoin="round" />
+          <circle cx="24" cy="24" r="6.6" fill="#2F86CF" />
+          <circle cx="24" cy="24" r="2.6" fill="#10263A" />
+        </svg>
+      );
+    case "seasons":
+      return (
+        <svg {...props}>
+          <circle cx="22" cy="17" r="8" fill="#FFD166" stroke="#E2871B" strokeWidth="2.6" />
+          <path d="M22 4V7M22 27V30M9 17H12M32 17H35M13 8L15 10M29 24L31 26M31 8L29 10M15 24L13 26" stroke="#E2871B" strokeWidth="2.6" strokeLinecap="round" />
+          <path d="M16 40 C16 36.7 18.7 34 22 34 C22.9 30.9 25.7 29 28.8 29 C32.8 29 36 32.2 36 36.2 C38.4 36.6 40 38.5 40 41 Z" fill="#EAF4FF" stroke="#2F86CF" strokeWidth="2.6" strokeLinejoin="round" />
+        </svg>
+      );
+    case "sorting":
+      return (
+        <svg {...props}>
+          <rect x="5" y="11" width="14" height="14" rx="4" fill="#FFD166" stroke="#E2871B" strokeWidth="2.6" />
+          <rect x="5" y="30" width="14" height="9" rx="3" fill="#FFD166" stroke="#E2871B" strokeWidth="2.6" />
+          <circle cx="34" cy="18" r="7.5" fill="#8A54D6" stroke="#5F2FA8" strokeWidth="2.6" />
+          <circle cx="34" cy="35" r="7.5" fill="#8A54D6" stroke="#5F2FA8" strokeWidth="2.6" />
+        </svg>
+      );
     case "back":
       return (
         <svg {...props}>

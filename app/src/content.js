@@ -840,7 +840,7 @@ export const KNOW_SITUATIONS = [
 
 export const KNOW_TOPICS = [
   {
-    id: "feelings",
+    id: "feelings", iconName: "feel",
     name: "المشاعر",
     icon: "😊",
     colour: "#f08c2b",
@@ -859,10 +859,10 @@ export const KNOW_TOPICS = [
       cta: "قال إحساسه",
     },
   },
-  { id: "family", name: "عائلتي وبيتي", icon: "👨‍👩‍👧", colour: "#3aa64b", goal: "يسمي أفراد عيلته وأدوات البيت", mastery: "يسمي أربعة أفراد من غير صورة قدامه", steps: [], action: { title: "صورة العيلة", sub: "", long: "", how: [], cta: "" }, soon: true },
-  { id: "senses", name: "الحواس وأجزاء الجسم", icon: "👂", colour: "#8a54d6", goal: "يسمي الحواس الخمس وأجزاء جسمه", mastery: "لو سألته بأي حاسة تعرف إن الأكل حلو، يقول التذوق", steps: [], action: { title: "", sub: "", long: "", how: [], cta: "" }, soon: true },
-  { id: "seasons", name: "الفصول والطقس", icon: "🌦️", colour: "#2f86cf", goal: "يسمي الفصول ويربط اللبس بالجو", mastery: "يختار لبس النهاردة لوحده بعد ما يبص من الشباك", steps: [], action: { title: "", sub: "", long: "", how: [], cta: "" }, soon: true },
-  { id: "sorting", name: "التصنيف والمقاسات", icon: "🧺", colour: "#d94677", goal: "يصنف باللون والحجم والنوع", mastery: "يجمع ست صور في مجموعتين ويقول ليه", steps: [], action: { title: "", sub: "", long: "", how: [], cta: "" }, soon: true },
+  { id: "family", iconName: "family", name: "عائلتي وبيتي", icon: "👨‍👩‍👧", colour: "#3aa64b", goal: "يسمي أفراد عيلته وأدوات البيت", mastery: "يسمي أربعة أفراد من غير صورة قدامه", steps: [], action: { title: "صورة العيلة", sub: "", long: "", how: [], cta: "" }, soon: true },
+  { id: "senses", iconName: "senses", name: "الحواس وأجزاء الجسم", icon: "👂", colour: "#8a54d6", goal: "يسمي الحواس الخمس وأجزاء جسمه", mastery: "لو سألته بأي حاسة تعرف إن الأكل حلو، يقول التذوق", steps: [], action: { title: "", sub: "", long: "", how: [], cta: "" }, soon: true },
+  { id: "seasons", iconName: "seasons", name: "الفصول والطقس", icon: "🌦️", colour: "#2f86cf", goal: "يسمي الفصول ويربط اللبس بالجو", mastery: "يختار لبس النهاردة لوحده بعد ما يبص من الشباك", steps: [], action: { title: "", sub: "", long: "", how: [], cta: "" }, soon: true },
+  { id: "sorting", iconName: "sorting", name: "التصنيف والمقاسات", icon: "🧺", colour: "#d94677", goal: "يصنف باللون والحجم والنوع", mastery: "يجمع ست صور في مجموعتين ويقول ليه", steps: [], action: { title: "", sub: "", long: "", how: [], cta: "" }, soon: true },
 ];
 
 const QURAN_SURAHS = [

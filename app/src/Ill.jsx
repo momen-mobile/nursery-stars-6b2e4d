@@ -15,7 +15,7 @@ export function omName(e) {
  * يعرض صورة واقعية (WebP) لو متاحة ومفعّلة، وإلا يرجع تلقائياً لرسمة OpenMoji SVG.
  * forceIcon=true يُستخدم للأيقونات الصغيرة والظلال (matchShadow) عشان تفضل واضحة.
  */
-export default function Ill({ e, img, className = "", style, forceIcon = false, alt = "" }) {
+export default function Ill({ e, img, className = "", style, forceIcon = false, alt = "", eager = false }) {
   const { realistic } = useContext(VisualModeContext);
   const [failed, setFailed] = useState(false);
 
@@ -30,8 +30,8 @@ export default function Ill({ e, img, className = "", style, forceIcon = false, 
         className={"ill ill-real " + className}
         src={realSrc}
         alt={alt}
-        loading="lazy"
-        decoding="async"
+        loading={eager ? "eager" : "lazy"}
+        decoding={eager ? "sync" : "async"}
         draggable="false"
         style={style}
         onError={() => setFailed(true)}
