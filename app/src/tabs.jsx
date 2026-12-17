@@ -202,7 +202,6 @@ function StoryReader({ story, onBack }) {
           <Ill
             e={line.e}
             img={`daily/${story.id}_${page + 1}`}
-            fallbackImg={`daily/${story.id}`}
           />
         </div>
         <p className="reader-text">{line.t}</p>

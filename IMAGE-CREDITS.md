@@ -24,6 +24,11 @@ Pixabay asks that the source be credited, so each photo lists its contributor an
 | `assets/img/daily/toys_away_1.jpg` | congerdesign | https://pixabay.com/photos/package-parcel-packaging-to-ship-2366468/ |
 | `assets/img/daily/sharing.jpg` | pramoddhamagaye | https://pixabay.com/photos/child-children-5505755/ |
 | `assets/img/daily/wudu_3.jpg` | slavoljubovski | https://pixabay.com/photos/hand-washing-soap-wash-hygiene-4818792/ |
+| `assets/img/daily/wudu_7.jpg` | LoggaWiggler | https://pixabay.com/photos/ritual-washing-of-the-feet-64444/ |
+| `assets/img/daily/study_dad_2.jpg` | tiyowprasetyo | https://pixabay.com/photos/father-son-99745/ |
+| `assets/img/daily/brush_teeth_3.jpg` | balouriarajesh | https://pixabay.com/photos/little-kid-4178224/ |
+| `assets/img/daily/sharing_1.jpg` | TungArt7 | https://pixabay.com/photos/toddlers-children-10172895/ |
+| `assets/img/daily/sharing_3.jpg` | ignartonosbg | https://pixabay.com/photos/mother-son-7484042/ |
 | `assets/img/duas/sleep.jpg` | ddimitrova | https://pixabay.com/photos/baby-girl-sleep-sleeping-asleep-1151351/ |
 | `assets/img/food/jam.jpg` | jarmoluk | https://pixabay.com/photos/jam-fruit-jars-fruit-jams-428094/ |
 | `assets/img/food/pasta.jpg` | RitaE | https://pixabay.com/photos/pasta-italian-cuisine-dish-3547078/ |

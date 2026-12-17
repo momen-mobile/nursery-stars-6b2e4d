@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { DAILY_STORIES } from "../app/src/content.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, "..");
@@ -23,6 +24,22 @@ function walk(dir, prefix = "") {
 
 walk(imgRoot);
 keys.sort();
+
+// A story card or page with no file used to fail silently: the card fell back to
+// an emoji and the reader fell back to the story card photo. Fail the build instead.
+const missing = [];
+for (const st of DAILY_STORIES) {
+  if (!keys.includes(`daily/${st.id}`)) missing.push(`daily/${st.id}.jpg  (card: ${st.title})`);
+  st.lines.forEach((_, i) => {
+    const key = `daily/${st.id}_${i + 1}`;
+    if (!keys.includes(key)) missing.push(`${key}.jpg  (page ${i + 1} of ${st.title})`);
+  });
+}
+if (missing.length) {
+  console.error(`\nMissing story images (${missing.length}):\n  ` + missing.join("\n  "));
+  console.error("\nAdd the file under app/public/assets/img/ or the build will not run.\n");
+  process.exit(1);
+}
 
 const src = fs.readFileSync(outFile, "utf8");
 const listBlock =
