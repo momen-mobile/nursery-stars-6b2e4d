@@ -851,7 +851,7 @@ export const KNOW_FAMILY = [
 export const KNOW_HOME = [
   { id: "chair", name: "كرسي", emoji: "🪑", key: null, img: "objects/chair" },
   { id: "bed", name: "سرير", emoji: "🛏️", key: null, img: "objects/bed" },
-  { id: "cup", name: "كوباية", emoji: "🥛", key: null, img: "objects/cup" },
+  { id: "glass", name: "كوباية", emoji: "🥛", key: null, img: "objects/glass" },
   { id: "spoon", name: "معلقة", emoji: "🥄", key: null, img: "objects/spoon" },
   { id: "soap", name: "صابونة", emoji: "🧼", key: null, img: "objects/soap" },
 ];
@@ -884,8 +884,9 @@ export const KNOW_TOPICS = [
     colour: "#3aa64b",
     goal: "يسمي أربعة أفراد من عيلته وأربع أدوات في البيت",
     mastery: "يسمي أربعة أفراد من غير صورة قدامه",
+    photosPending: "صور العيلة لسه رسومات مؤقتة",
     steps: [
-      { id: 1, kind: "copy", title: "أفراد عيلتي", sub: "يشوف كل فرد ويقول اسمه", hint: "دوس على كل واحد، وتميم يقول اسمه.", items: KNOW_FAMILY },
+      { id: 1, kind: "copy", title: "أفراد عيلتي", hint: "دوس على كل واحد، وتميم يقول اسمه. الصور دي رسومات مؤقتة لحد ما تتحط صور العيلة.", sub: "يشوف كل فرد ويقول اسمه", items: KNOW_FAMILY },
       { id: 2, kind: "copy", title: "أدوات البيت", sub: "يشوف كل حاجة في البيت ويسميها", hint: "دوس على كل حاجة، وتميم يقول اسمها.", items: KNOW_HOME },
       { id: 3, kind: "name", title: "سمّيهم لوحدك", sub: "تسأله مين في عيلتنا وهو يسمي لوحده", hint: "اسأله: مين في عيلتنا؟ ومتساعدوش. دوس على كل اسم يقوله لوحده.", items: KNOW_FAMILY },
     ],

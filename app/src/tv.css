@@ -345,6 +345,7 @@
   .know-ico { width: clamp(72px, 9vmin, 150px); height: clamp(72px, 9vmin, 150px); }
   .know-name { font-size: clamp(26px, 2.8vmin, 52px); }
   .know-state { font-size: clamp(18px, 1.9vmin, 34px); }
+  .know-pending { font-size: clamp(14px, 1.5vmin, 26px); padding: clamp(3px, 0.4vmin, 8px) clamp(10px, 1.2vmin, 22px); }
   .know-dots i { width: clamp(10px, 1.1vmin, 20px); height: clamp(10px, 1.1vmin, 20px); }
   .know-links { gap: clamp(12px, 1.6vmin, 30px); }
 

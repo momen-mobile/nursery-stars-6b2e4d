@@ -144,6 +144,7 @@ export function KnowledgeScreen({ onExit }) {
                 <span className="know-state">
                   {st.mastered ? "اتقنه" : st.doneCount ? `خطوة ${st.doneCount} من ${t.steps.length}` : "لسه ما بدأش"}
                 </span>
+                {t.photosPending && <span className="know-pending">{t.photosPending}</span>}
               </motion.button>
             );
           })}
@@ -401,6 +402,7 @@ function ReportView({ store, onBack }) {
                 {st.action ? ` · الفعل ${st.action.at}` : " · الفعل لسه"}
                 {st.last ? ` · آخر مرة ${st.last}` : ""}
               </span>
+              {t.photosPending && <span className="know-pending">{t.photosPending}</span>}
             </div>
           );
         })}

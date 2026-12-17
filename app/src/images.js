@@ -220,6 +220,7 @@ export const AVAILABLE_IMAGES = new Set([
   "objects/cup",
   "objects/farmer",
   "objects/flower",
+  "objects/glass",
   "objects/grapes",
   "objects/house",
   "objects/jacket",

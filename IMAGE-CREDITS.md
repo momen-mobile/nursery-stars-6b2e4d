@@ -63,6 +63,7 @@ Pixabay asks that the source be credited, so each photo lists its contributor an
 | `assets/img/objects/cap.jpg` | Cecilievtb1991 | https://pixabay.com/photos/child-beach-summer-boy-caps-blue-9739906/ |
 | `assets/img/objects/cup.jpg` | gadost0 | https://pixabay.com/photos/cappuccino-drink-cup-coffee-756490/ |
 | `assets/img/objects/farmer.jpg` | MitraDesigns | https://pixabay.com/photos/indian-woman-farmer-rural-farming-9793079/ |
+| `assets/img/objects/glass.jpg` | HeikoAL | https://pixabay.com/photos/glass-3132832/ |
 | `assets/img/objects/house.jpg` | analogicus | https://pixabay.com/photos/houses-colorful-architecture-6504533/ |
 | `assets/img/objects/shoe.jpg` | LMX5Fotografie | https://pixabay.com/photos/children-childrens-shoes-shoes-1725116/ |
 | `assets/img/objects/teddy.jpg` | Bellahu123 | https://pixabay.com/photos/teddy-cuddly-toy-stuffed-animal-8783348/ |
