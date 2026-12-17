@@ -52,3 +52,5 @@ Pixabay asks that the source be credited, so each photo lists its contributor an
 The other photos in `assets/img/` predate this pass and came with the project; their sources are not recorded here.
 
 Card thumbnails in the daily tab read `assets/img/daily/<story id>.jpg`. Five of them are the same photos as a page image of that story, copied so the card and its first page match: `clothes_off.jpg` = `clothes_off_3.jpg` (Nessaboo), `tidy_mum.jpg` = `tidy_mum_1.jpg` (Jupilu), `tidy_dad.jpg` = `tidy_dad_1.jpg` (epochalstock), and `clothes_away.jpg` = `clothes_off_4.jpg` (AGKrejci), which is the only photo in the set that reads as folded clothes at thumbnail size.
+
+Three story pages (`daily/salah_3.jpg`, `daily/bedtime_2.jpg`, `daily/sharing_2.jpg`) were added to the build source in the same pass. They are pre-existing project photos whose Pixabay source was never recorded, so they carry no row above.
