@@ -376,7 +376,7 @@
   .know-face { border-radius: clamp(20px, 2.4vmin, 40px); padding: clamp(8px, 1.1vmin, 18px); gap: clamp(6px, 0.9vmin, 14px); }
   .know-face-pic { border-radius: clamp(14px, 1.8vmin, 30px); }
   .know-face-name { font-size: clamp(20px, 2.2vmin, 40px); }
-  .know-big-face { width: min(40vw, 720px); border-radius: clamp(24px, 3vmin, 48px); }
+  .know-big-face { width: min(40vw, 720px, 48vh); border-radius: clamp(24px, 3vmin, 48px); }
   .know-situation { max-width: min(88vw, 1500px); padding: clamp(18px, 2.4vmin, 44px); border-radius: clamp(22px, 2.6vmin, 44px); }
   .know-situation-text { font-size: clamp(24px, 2.6vmin, 50px); }
   .know-chips { gap: clamp(10px, 1.4vmin, 26px); }

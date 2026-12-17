@@ -94,3 +94,17 @@ The other photos in `assets/img/` predate this pass and came with the project; t
 Card thumbnails in the daily tab read `assets/img/daily/<story id>.jpg`. Five of them are the same photos as a page image of that story, copied so the card and its first page match: `clothes_off.jpg` = `clothes_off_3.jpg` (Nessaboo), `tidy_mum.jpg` = `tidy_mum_1.jpg` (Jupilu), `tidy_dad.jpg` = `tidy_dad_1.jpg` (epochalstock), and `clothes_away.jpg` = `clothes_off_4.jpg` (AGKrejci), which is the only photo in the set that reads as folded clothes at thumbnail size. `salah.jpg` is deliberately the same photo as `salah_1.jpg` (the Kaaba), because the card is the first page of that story.
 
 Three story pages (`daily/salah_3.jpg`, `daily/bedtime_2.jpg`, `daily/sharing_2.jpg`) were added to the build source in the same pass. They are pre-existing project photos whose Pixabay source was never recorded, so they carry no row above.
+
+## الحواس وأجزاء الجسم (Wikimedia Commons)
+
+The five sense photos are from Wikimedia Commons, not Pixabay. Each one was cropped to a square and resized to 640x640 for this app, which is a change, so the licence line says so where the licence asks for it.
+
+| File | Author | Licence | Source |
+| --- | --- | --- | --- |
+| `assets/img/senses/eye.jpg` | Rapidreflex | CC BY-SA 4.0 (cropped, resized) | https://commons.wikimedia.org/wiki/File:Human_eye_in_bright_light.jpg |
+| `assets/img/senses/ear.jpg` | photographer credited on the Commons page (אנדר-ויק) | Public domain (cropped, resized) | https://commons.wikimedia.org/wiki/File:Closeup_of_a_human_ear.jpg |
+| `assets/img/senses/nose.jpg` | D. Sharon Pruitt, Hill Air Force Base | CC BY 2.0 (cropped, resized) | https://commons.wikimedia.org/wiki/File:Woman_smelling_rose.jpg |
+| `assets/img/senses/tongue.jpg` | uploader Maksim on Commons (the file page carries no separate author line) | CC BY-SA 3.0 (cropped, resized) | https://commons.wikimedia.org/wiki/File:Child_tongue.jpg |
+| `assets/img/senses/hand.jpg` | FrognerSvart | CC0 (cropped, resized) | https://commons.wikimedia.org/wiki/File:Human_hand.jpg |
+
+The eye, ear, tongue and hand photos show the part itself. The smell photo shows a person smelling a rose: the free libraries have no clean, child-appropriate close-up of a nose, and a picture of the sense in use teaches the same thing without a medical-looking image.

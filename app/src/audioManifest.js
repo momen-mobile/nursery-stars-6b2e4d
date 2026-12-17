@@ -457,4 +457,10 @@ export const AUDIO = {
   "check_quran": { t: "ما شاء الله يا تميم! سمعنا قرآن وصلّينا", f: "check_quran.mp3" },
   "check_help": { t: "أحلى تميم! ساعدنا ماما في البيت", f: "check_help.mp3" },
   "check_sleep": { t: "تصبح على خير يا تميم! لبسنا البيجاما وقلنا الدعاء", f: "check_sleep.mp3" },
+  "know_senses_eye": { t: "العين، بنشوف بيها", f: "know_senses_eye.mp3" },
+  "know_senses_ear": { t: "الودن، بنسمع بيها", f: "know_senses_ear.mp3" },
+  "know_senses_nose": { t: "المناخير، بنشم بيها", f: "know_senses_nose.mp3" },
+  "know_senses_tongue": { t: "اللسان، بندوق بيه", f: "know_senses_tongue.mp3" },
+  "know_senses_hand": { t: "الإيد، بنلمس بيها", f: "know_senses_hand.mp3" },
+  "know_senses_ask": { t: "بأي حاسة تعرف ده؟", f: "know_senses_ask.mp3" },
 };

@@ -1,4 +1,4 @@
-const CACHE_NAME = "yalla-nataallam-v11";
+const CACHE_NAME = "yalla-nataallam-v12";
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();

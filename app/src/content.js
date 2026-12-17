@@ -856,6 +856,25 @@ export const KNOW_HOME = [
   { id: "soap", name: "صابونة", emoji: "🧼", key: null, img: "objects/soap" },
 ];
 
+// الحواس الخمس: كل حاسة ليها صورتها في assets/img/senses/<id>.jpg
+// وكل حاسة ليها مقطع صوتي بيقول اسمها وبيعمل بيها إيه.
+export const KNOW_SENSES = [
+  { id: "eye", name: "العين", verb: "بنشوف بيها", emoji: "👁️", key: "know_senses_eye", img: "senses/eye" },
+  { id: "ear", name: "الودن", verb: "بنسمع بيها", emoji: "👂", key: "know_senses_ear", img: "senses/ear" },
+  { id: "nose", name: "المناخير", verb: "بنشم بيها", emoji: "👃", key: "know_senses_nose", img: "senses/nose" },
+  { id: "tongue", name: "اللسان", verb: "بندوق بيه", emoji: "👅", key: "know_senses_tongue", img: "senses/tongue" },
+  { id: "hand", name: "الإيد", verb: "بنلمس بيها", emoji: "🖐️", key: "know_senses_hand", img: "senses/hand" },
+];
+
+// حاجات بنعرفها بحاسة واحدة بس، عشان خطوة «بأي حاسة؟».
+// اللمس مش هنا بنفس الطريقة: مفيش صورة تثبت إن الحاجة ناعمة، فاللمس بيتعلم في الفعل اللي بره الشاشة.
+export const KNOW_SENSE_OBJECTS = [
+  { id: "flower", name: "وردة", img: "objects/flower", emoji: "🌸", sense: "nose" },
+  { id: "bird", name: "عصفورة", img: "animals/bird", emoji: "🐦", sense: "ear" },
+  { id: "rainbow", name: "قوس قزح", img: "weather/rainbow", emoji: "🌈", sense: "eye" },
+  { id: "honey", name: "عسل", img: "food/honey", emoji: "🍯", sense: "tongue" },
+];
+
 export const KNOW_TOPICS = [
   {
     id: "feelings", iconName: "feel",
@@ -898,7 +917,26 @@ export const KNOW_TOPICS = [
       cta: "سمّى أربعة",
     },
   },
-  { id: "senses", iconName: "senses", name: "الحواس وأجزاء الجسم", icon: "👂", colour: "#8a54d6", goal: "يسمي الحواس الخمس وأجزاء جسمه", mastery: "لو سألته بأي حاسة تعرف إن الأكل حلو، يقول التذوق", steps: [], action: { title: "", sub: "", long: "", how: [], cta: "" }, soon: true },
+  {
+    id: "senses", iconName: "senses",
+    name: "الحواس وأجزاء الجسم",
+    icon: "👂",
+    colour: "#8a54d6",
+    goal: "يسمي الحواس الخمس ويعرف كل حاسة بتعمل إيه",
+    mastery: "لو سألته بأي حاسة تعرف إن الأكل حلو، يقول التذوق",
+    steps: [
+      { id: 1, kind: "copy", title: "الحواس الخمسة", sub: "يشوف كل حاسة ويقول اسمها", hint: "دوس على كل حاسة، وتميم يقول اسمها وبيعمل بيها إيه.", items: KNOW_SENSES },
+      { id: 2, kind: "name", title: "سمّي الحواس", sub: "تسأله إيه الحواس اللي عندنا", hint: "اسأله: إيه الحواس اللي عندنا؟ ومتساعدوش. دوس على كل حاسة يقولها لوحده.", items: KNOW_SENSES },
+      { id: 3, kind: "sense", title: "بأي حاسة؟", sub: "يشوف حاجة ويقول نعرفها بأي حاسة", askKey: "know_senses_ask", ask: "بأي حاسة تعرف ده؟", items: KNOW_SENSES, objects: KNOW_SENSE_OBJECTS },
+    ],
+    action: {
+      title: "لعبة الحواس",
+      sub: "لعبة بعين مقفولة، يشم ويلمس ويقول",
+      long: "اقعد مع تميم وخليه يقفل عينه شوية. حط في إيده حاجة من غير ما يشوف (معلقة، كورة، قماش) وخليه يقول إيه هي. وبعدين خليه يشم حاجة ريحتها واضحة (ليمون، بصل، وردة) ويقول ريحتها إيه.",
+      how: ["خليه يقفل عينه", "حط في إيده حاجة وخليه يقول إيه هي", "خليه يشم حاجة ويقول ريحتها", "لما يخلص، دوس على الزر"],
+      cta: "لعبنا لعبة الحواس",
+    },
+  },
   { id: "seasons", iconName: "seasons", name: "الفصول والطقس", icon: "🌦️", colour: "#2f86cf", goal: "يسمي الفصول ويربط اللبس بالجو", mastery: "يختار لبس النهاردة لوحده بعد ما يبص من الشباك", steps: [], action: { title: "", sub: "", long: "", how: [], cta: "" }, soon: true },
   { id: "sorting", iconName: "sorting", name: "التصنيف والمقاسات", icon: "🧺", colour: "#d94677", goal: "يصنف باللون والحجم والنوع", mastery: "يجمع ست صور في مجموعتين ويقول ليه", steps: [], action: { title: "", sub: "", long: "", how: [], cta: "" }, soon: true },
 ];

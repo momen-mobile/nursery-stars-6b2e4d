@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import { KNOW_TOPICS, KNOW_FACES, KNOW_SITUATIONS } from "./content.js";
+import { KNOW_TOPICS, KNOW_FACES, KNOW_SITUATIONS, KNOW_SENSES } from "./content.js";
 import { say, sfx, unlockAudio } from "./audio.js";
 import Ill from "./Ill.jsx";
 import { NavIcon } from "./NavIcons.jsx";
@@ -30,7 +30,8 @@ function topicState(store, topic) {
   const allSteps = doneCount === topic.steps.length;
   const action = t.action || null;
   // الإتقان مش من الضغط على الشاشة لوحده: لازم الخطوات + الفعل اللي بره الشاشة
-  const mastered = allSteps && !!action;
+  // وموضوع لسه فاضي (من غير خطوات) مايتحسبش متقن أبداً
+  const mastered = topic.steps.length > 0 && allSteps && !!action;
   return { steps, doneCount, allSteps, action, mastered, last: t.last || null };
 }
 
@@ -50,6 +51,7 @@ export function KnowledgeScreen({ onExit }) {
 
   const openTopic = (topic) => {
     sfx.tap();
+    if (topic.soon) return;
     setView({ name: "topic", topicId: topic.id });
   };
 
@@ -132,6 +134,7 @@ export function KnowledgeScreen({ onExit }) {
                 className="know-card"
                 style={{ "--know-colour": t.colour }}
                 whileTap={{ scale: 0.96 }}
+                disabled={!!t.soon}
                 onClick={() => openTopic(t)}
               >
                 <span className="know-ico"><NavIcon name={t.iconName} size={44} /></span>
@@ -142,7 +145,7 @@ export function KnowledgeScreen({ onExit }) {
                   ))}
                 </span>
                 <span className="know-state">
-                  {st.mastered ? "اتقنه" : st.doneCount ? `خطوة ${st.doneCount} من ${t.steps.length}` : "لسه ما بدأش"}
+                  {t.soon ? "لسه بنجهزها" : st.mastered ? "اتقنه" : st.doneCount ? `خطوة ${st.doneCount} من ${t.steps.length}` : "لسه ما بدأش"}
                 </span>
                 {t.photosPending && <span className="know-pending">{t.photosPending}</span>}
               </motion.button>
@@ -160,6 +163,20 @@ export function KnowledgeScreen({ onExit }) {
 
 function TopicView({ topic, state, onBack, onOpenStep, onAction }) {
   const nextStep = topic.steps.find((s) => !(state.steps[s.id] && state.steps[s.id].done));
+  if (!topic.steps.length) {
+    return (
+      <motion.section className="screen tabpage-wrap screen-in" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+        <div className="reader-top">
+          <button className="icon" onClick={() => { sfx.tap(); onBack(); }} aria-label="رجوع"><NavIcon name="back" size={22} /></button>
+          <h2 className="h2">{topic.name}</h2>
+          <span className="icon ghost" />
+        </div>
+        <div className="tabpage know-page">
+          <p className="hint">الموضوع ده لسه بنجهزه. هتلاقيه هنا أول ما يخلص.</p>
+        </div>
+      </motion.section>
+    );
+  }
   return (
     <motion.section className="screen tabpage-wrap screen-in" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
       <div className="reader-top">
@@ -210,6 +227,12 @@ function StepView({ topic, step, onBack, onPass }) {
   const [correct, setCorrect] = useState(0);
   const faces = step.items && step.items.length ? step.items : KNOW_FACES;
   const situations = step.situations && step.situations.length ? step.situations : KNOW_SITUATIONS;
+  const senses = step.items && step.items.length && step.kind === "sense" ? step.items : KNOW_SENSES;
+
+  // السؤال بيتقال أول ما الخطوة تفتح، لأن تميم مايقدرش يقرا
+  useEffect(() => {
+    if (step.kind === "sense" && step.askKey) say(step.askKey, step.ask);
+  }, [step.id]);
 
   if (step.kind === "copy") {
     const all = faces.every((f) => seen[f.id]);
@@ -229,7 +252,7 @@ function StepView({ topic, step, onBack, onPass }) {
                 className={"know-face" + (seen[f.id] ? " seen" : "")}
                 onClick={() => { sfx.tap(); if (f.key) say(f.key, f.name); setSeen((s) => ({ ...s, [f.id]: true })); }}
               >
-                <span className="know-face-pic"><Ill e={f.emoji} img={`faces/${f.id}`} eager /></span>
+                <span className="know-face-pic"><Ill e={f.emoji} img={f.img || `faces/${f.id}`} eager /></span>
                 <span className="know-face-name">{f.name}</span>
               </button>
             ))}
@@ -313,6 +336,64 @@ function StepView({ topic, step, onBack, onPass }) {
     );
   }
 
+  if (step.kind === "sense") {
+    const list = step.objects && step.objects.length ? step.objects : [];
+    const need = Math.min(3, list.length);
+    if (!list.length) {
+      return (
+        <motion.section className="screen tabpage-wrap screen-in" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+          <div className="reader-top">
+            <button className="icon" onClick={() => { sfx.tap(); onBack(); }} aria-label="رجوع"><NavIcon name="back" size={22} /></button>
+            <h2 className="h2">{step.title}</h2>
+            <span className="icon ghost" />
+          </div>
+          <div className="tabpage know-page">
+            <p className="hint">الخطوة دي لسه بتتجهز.</p>
+          </div>
+        </motion.section>
+      );
+    }
+    const obj = list[round % list.length];
+    return (
+      <motion.section className="screen tabpage-wrap screen-in" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+        <div className="reader-top">
+          <button className="icon" onClick={() => { sfx.tap(); onBack(); }} aria-label="رجوع"><NavIcon name="back" size={22} /></button>
+          <h2 className="h2">{step.title}</h2>
+          <span className="icon ghost" />
+        </div>
+        <div className="tabpage know-page">
+          <p className="hint">{step.ask || "بأي حاسة تعرف ده؟"}</p>
+          <div className="know-big-face"><Ill e={obj.emoji} img={obj.img} eager /></div>
+          <p className="hint">الحاجة دي: {obj.name}</p>
+          <div className="know-chips">
+            {senses.map((s) => (
+              <button
+                key={s.id}
+                className="know-chip"
+                onClick={() => {
+                  if (s.id === obj.sense) {
+                    sfx.tap();
+                    say(s.key, s.name);
+                    const n = correct + 1;
+                    setCorrect(n);
+                    setRound(round + 1);
+                    if (n >= need) onPass();
+                  } else {
+                    sfx.tap();
+                    say("corr_2");
+                  }
+                }}
+              >
+                {s.name}
+              </button>
+            ))}
+          </div>
+          <p className="hint">اتسجل {correct} من {need}</p>
+        </div>
+      </motion.section>
+    );
+  }
+
   // read: reads another person's feeling from a photo
   const target = faces[round % faces.length];
   const options = useMemo(() => {
@@ -328,7 +409,7 @@ function StepView({ topic, step, onBack, onPass }) {
       </div>
       <div className="tabpage know-page">
         <p className="hint">{step.prompt || "شوف الوش. إيه اللي حاسس؟"}</p>
-        <div className="know-big-face"><Ill e={target.emoji} img={`faces/${target.id}`} eager /></div>
+        <div className="know-big-face"><Ill e={target.emoji} img={target.img || `faces/${target.id}`} eager /></div>
         <div className="know-chips">
           {options.map((f) => (
             <button
@@ -398,9 +479,9 @@ function ReportView({ store, onBack }) {
             <div className="know-report-row" key={t.id}>
               <span className="know-report-name"><span className="know-report-ico"><NavIcon name={t.iconName} size={22} /></span> {t.name}</span>
               <span className="know-report-state">
-                {st.mastered ? "متقن" : st.doneCount ? `خطوة ${st.doneCount} من ${t.steps.length}` : "ما بدأش"}
-                {st.action ? ` · الفعل ${st.action.at}` : " · الفعل لسه"}
-                {st.last ? ` · آخر مرة ${st.last}` : ""}
+                {t.soon ? "لسه بنجهزها" : st.mastered ? "متقن" : st.doneCount ? `خطوة ${st.doneCount} من ${t.steps.length}` : "ما بدأش"}
+                {t.soon ? "" : st.action ? ` · الفعل ${st.action.at}` : " · الفعل لسه"}
+                {t.soon ? "" : st.last ? ` · آخر مرة ${st.last}` : ""}
               </span>
               {t.photosPending && <span className="know-pending">{t.photosPending}</span>}
             </div>
