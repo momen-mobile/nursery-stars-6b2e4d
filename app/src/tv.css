@@ -128,7 +128,7 @@
   .board-item { font-size: clamp(56px, 9vmin, 140px); }
   .board-item.big { font-size: clamp(100px, 18vmin, 260px); }
   .puzzle-peek { width: clamp(120px, 14vmin, 220px); height: clamp(120px, 14vmin, 220px); }
-  .puzzle-board { width: min(70vw, 900px); }
+  .puzzle-board { width: min(70vw, 900px, 66vh); }
 
   /* حاويات التابات: ارفع السقف القديم المخصص للموبايل */
   .tabpage { max-width: min(90vw, 1700px); }

@@ -372,6 +372,7 @@ export function QuranTab() {
   const [playing, setPlaying] = useState(false);
   const [loop, setLoop] = useState(false);
   const [missing, setMissing] = useState({});
+  const [blocked, setBlocked] = useState({});
   const [progress, setProgress] = useState(0);
   const [timeInfo, setTimeInfo] = useState({ cur: 0, dur: 0 });
   const audioRef = useRef(null);
@@ -402,8 +403,17 @@ export function QuranTab() {
     };
     const onErr = () => {
       if (!a.error) return;
-      setMissing((m) => ({ ...m, [a.dataset.n]: true }));
+      const n = a.dataset.n;
       setPlaying(false);
+      if (!n) return;
+      const src = a.currentSrc || a.src || "";
+      // ملف ناقص بيرد 404. أي حاجة تانية دي مشكلة تشغيل مش ملف ناقص.
+      fetch(src, { method: "HEAD" })
+        .then((r) => {
+          if (r && !r.ok) setMissing((m) => ({ ...m, [n]: true }));
+          else setBlocked((m) => ({ ...m, [n]: true }));
+        })
+        .catch(() => setBlocked((m) => ({ ...m, [n]: true })));
     };
     a.addEventListener("ended", onEnd);
     a.addEventListener("timeupdate", onTime);
@@ -421,6 +431,8 @@ export function QuranTab() {
   const openSurah = (s) => {
     sfx.tap();
     setOpen(s);
+    setMissing((m) => ({ ...m, [s.n]: false }));
+    setBlocked((m) => ({ ...m, [s.n]: false }));
     setProgress(0);
     setTimeInfo({ cur: 0, dur: 0 });
     setPlaying(false);
@@ -440,6 +452,7 @@ export function QuranTab() {
         .then(() => {
           setPlaying(true);
           setMissing((m) => ({ ...m, [open.n]: false }));
+          setBlocked((m) => ({ ...m, [open.n]: false }));
         })
         .catch((err) => {
           if (err && err.name === "AbortError") return;
@@ -447,7 +460,7 @@ export function QuranTab() {
             setTimeout(() => attempt(false), 450);
             return;
           }
-          setMissing((m) => ({ ...m, [open.n]: true }));
+          setBlocked((m) => ({ ...m, [open.n]: true }));
           setPlaying(false);
         });
     attempt(true);
@@ -519,6 +532,7 @@ export function QuranTab() {
           )}
         </div>
         {missing[open.n] && <p className="hint">التلاوة لسه مش موجودة على الجهاز</p>}
+        {!missing[open.n] && blocked[open.n] && <p className="hint">الصوت مش شغال دلوقتي، دوس على اسمع تاني</p>}
       </div>
     );
   }

@@ -1429,6 +1429,14 @@ body {
 .job-pic { width: 100px; height: 100px; display: grid; place-items: center; }
 .job-name { font-size: 15px; font-weight: 800; }
 .job-role { font-size: 12px; color: var(--ink-soft); }
+/* شاشات قصيرة: خلي كل المهن تبان من غير سكرول */
+@media (max-height: 900px) {
+  .jobs-grid { gap: 8px; }
+  .job-card { padding: 6px; gap: 2px; border-radius: 18px; }
+  .job-pic { width: 64px; height: 64px; }
+  .job-name { font-size: 14px; }
+  .job-role { font-size: 11px; }
+}
 
 /* تحريك شريط الطبق فوق الدوك السفلي */
 .app.has-dock .plate-tray {
