@@ -1,9 +1,9 @@
 /* محرّك الأسئلة — مولّدات الأسئلة نفسها اللي في النسخة القديمة */
 import {
-  CONFIG, TYPE_PLAN, COLORS, SHAPES, ANIMALS, COUNT_ITEMS, SAME_POOL, RELATED, CATEGORIES,
+  CONFIG, TYPE_PLAN, EASY_TYPES, COLORS, SHAPES, ANIMALS, COUNT_ITEMS, SAME_POOL, RELATED, CATEGORIES,
   OPPOSITE_PAIRS, HOT_COLD, ARABIC_LETTERS, FIRST_LETTER_WORDS, ENGLISH_LETTERS,
   NUM_WORDS, EN_COLORS, EN_NUMBERS, EN_OBJECTS, FACES, USE_OBJECTS, PERSONAL,
-  SAY_IT, PREPOSITIONS, STORIES, MATCH_ASKS, MATCH_DONE,
+  SAY_IT, PREPOSITIONS, STORIES, MATCH_ASKS, MATCH_DONE, JOBS, WEATHER_ITEMS, BODY_PARTS,
 } from "./content.js";
 
 function rnd(n) {
@@ -266,7 +266,7 @@ function indexOfId(list, id) {
   }
 
   function genEnglishLetter(level) {
-    var poolSize = level === 2 ? 5 : 10;
+    var poolSize = level <= 2 ? 8 : level === 3 ? 14 : ENGLISH_LETTERS.length;
     var pool = ENGLISH_LETTERS.slice(0, poolSize);
     var t = pick(pool);
     var others = sampleExcept(pool, CONFIG.levels[level].options - 1, [t]);
@@ -642,6 +642,74 @@ function indexOfId(list, id) {
     return matchRound("matchCount", "match_count", MATCH_ASKS.count, pairs);
   }
 
+  function genJobName(level) {
+    var n = CONFIG.levels[level] ? CONFIG.levels[level].options : 3;
+    var j = pick(JOBS);
+    var others = sampleExcept(JOBS, n - 1, [j]);
+    var opts = [j].concat(others).map(function (x) {
+      return { id: "jb-" + x.id, kind: "emoji", emoji: x.fallbackEmoji, img: x.img, label: x.name };
+    });
+    return {
+      type: "jobName",
+      key: "q_job_" + j.id,
+      prompt: "فين " + j.name + "؟",
+      speak: "فين " + j.name,
+      answerId: "jb-" + j.id,
+      options: opts,
+    };
+  }
+
+  function genJobRole(level) {
+    var n = CONFIG.levels[level] ? CONFIG.levels[level].options : 3;
+    var j = pick(JOBS);
+    var others = sampleExcept(JOBS, n - 1, [j]);
+    var opts = [j].concat(others).map(function (x) {
+      return { id: "jr-" + x.id, kind: "emoji", emoji: x.fallbackEmoji, img: x.img, label: x.name };
+    });
+    return {
+      type: "jobRole",
+      key: "q_jobrole_" + j.id,
+      prompt: "مين اللي " + j.role + "؟",
+      speak: "مين اللي " + j.role,
+      answerId: "jr-" + j.id,
+      options: opts,
+    };
+  }
+
+  function genWeather(level) {
+    var n = Math.min(WEATHER_ITEMS.length, CONFIG.levels[level] ? CONFIG.levels[level].options : 3);
+    var w = pick(WEATHER_ITEMS);
+    var others = sampleExcept(WEATHER_ITEMS, n - 1, [w]);
+    var opts = [w].concat(others).map(function (x) {
+      return { id: "wt-" + x.id, kind: "emoji", emoji: x.emoji, img: x.img, label: x.name };
+    });
+    return {
+      type: "weather",
+      key: "q_weather_" + w.id,
+      prompt: "فين " + w.name + "؟",
+      speak: "فين " + w.name,
+      answerId: "wt-" + w.id,
+      options: opts,
+    };
+  }
+
+  function genBodyPart(level) {
+    var n = Math.min(BODY_PARTS.length, CONFIG.levels[level] ? CONFIG.levels[level].options : 3);
+    var b = pick(BODY_PARTS);
+    var others = sampleExcept(BODY_PARTS, n - 1, [b]);
+    var opts = [b].concat(others).map(function (x) {
+      return { id: "bp-" + x.id, kind: "emoji", emoji: x.emoji, label: x.name };
+    });
+    return {
+      type: "bodyPart",
+      key: "q_body_" + b.id,
+      prompt: "إيه اللي " + b.use + "؟",
+      speak: "إيه اللي " + b.use,
+      answerId: "bp-" + b.id,
+      options: opts,
+    };
+  }
+
   var GENERATORS = {
     color: genColor,
     shape: genShape,
@@ -675,11 +743,33 @@ function indexOfId(list, id) {
     matchRelated: genMatchRelated,
     matchLetter: genMatchLetter,
     matchCount: genMatchCount,
+    jobName: genJobName,
+    jobRole: genJobRole,
+    weather: genWeather,
+    bodyPart: genBodyPart,
   };
 
 
-export function newQuestion(level, lastType, correctSoFar) {
-  const plan = TYPE_PLAN[level];
+export const TOPIC_MODES = [
+  { id: "animals", label: "الحيوانات", icon: "🦁", img: "animals/lion", color: "#58b957", types: ["animalName", "animalSound", "enAnimal"] },
+  { id: "jobs", label: "الوظائف والمهن", icon: "👨", img: "jobs/doctor", color: "#2f7fd6", types: ["jobName", "jobRole"] },
+  { id: "colors", label: "ألوان وأشكال", icon: "🖍️", img: "", color: "#3b9ae1", types: ["color", "shape", "enColor"] },
+  { id: "numbers", label: "الأرقام والعد", icon: "⭐", img: "", color: "#9b5de5", types: ["count", "numberName", "moreLess", "matchCount"] },
+  { id: "arabic", label: "الحروف العربي", icon: "📚", img: "objects/book", color: "#f08c2b", types: ["arabicLetter", "firstLetter", "matchLetter"] },
+  { id: "english", label: "إنجليزي A-Z", icon: "📖", img: "", color: "#20b2aa", types: ["englishLetter", "enColor", "enAnimal", "enObject", "enNumber", "enCount"] },
+  { id: "world", label: "الطقس والجسم", icon: "🌞", img: "weather/rainbow", color: "#00a896", types: ["weather", "bodyPart", "face", "use"] },
+  { id: "match", label: "ألعاب التوصيل", icon: "🧩", img: "", color: "#e85d8a", types: ["matchSame", "matchShadow", "matchRelated", "matchLetter", "matchCount"] },
+  { id: "thinking", label: "ذكاء وقصص", icon: "🧸", img: "objects/teddy", color: "#e6a817", types: ["same", "oddOne", "related", "opposite", "category", "preposition", "story"] },
+];
+
+export function newQuestion(level, lastType, correctSoFar = 0, topicId = null) {
+  let plan = TYPE_PLAN[level] || TYPE_PLAN[1];
+  if (topicId) {
+    const topic = TOPIC_MODES.find((t) => t.id === topicId);
+    if (topic) plan = topic.types;
+  } else if (correctSoFar < 2 && EASY_TYPES && EASY_TYPES.length > 0) {
+    plan = EASY_TYPES;
+  }
   let type = lastType;
   let tries = 0;
   do {

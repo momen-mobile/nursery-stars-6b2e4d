@@ -1,9 +1,10 @@
 import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { MENU_MEALS, DAILY_STORIES, DUAS, QURAN_SURAHS, QURAN_DIR } from "./content.js";
-import { say, playSequence, sfx, unlockAudio } from "./audio.js";
+import { MENU_MEALS, DAILY_STORIES, DUAS, QURAN_SURAHS, QURAN_DIR, CONFIG, DAILY_CHECKLIST } from "./content.js";
+import { say, playSequence, stopAll, sfx, unlockAudio } from "./audio.js";
 import QURAN_TEXT from "./quranText.json";
 import Ill from "./Ill.jsx";
+import { NavIcon } from "./NavIcons.jsx";
 
 const pop = {
   hidden: { opacity: 1, y: 10, scale: 0.98 },
@@ -13,38 +14,74 @@ const pop = {
   }),
 };
 
-export function TabBar({ onPick }) {
+function fmtTime(sec) {
+  if (!sec || !isFinite(sec)) return "0:00";
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return `${m}:${s < 10 ? "0" : ""}${s}`;
+}
+
+export function BottomNav({ active, onPick }) {
   const tabs = [
-    { id: "levels", label: "تمارين", icon: "🎯" },
-    { id: "menu", label: "منيو", icon: "🍽️" },
-    { id: "daily", label: "يومية", icon: "📖" },
-    { id: "quran", label: "قرآن", icon: "📕" },
+    { id: "home", label: "الرئيسية", icon: "home" },
+    { id: "levels", label: "تمارين", icon: "levels" },
+    { id: "games", label: "ألعاب", icon: "games" },
+    { id: "daily", label: "يومية", icon: "daily" },
+    { id: "menu", label: "منيو", icon: "menu" },
+    { id: "quran", label: "قرآن", icon: "quran" },
   ];
   return (
-    <div className="tabbar">
-      {tabs.map((t) => (
-        <motion.button
-          key={t.id}
-          className="tabbtn"
-          whileTap={{ scale: 0.93 }}
-          onClick={() => {
-            sfx.tap();
-            unlockAudio();
-            onPick(t.id);
-          }}
-        >
-          <span className="tabicon"><Ill e={t.icon} /></span>
-          <span className="tablabel">{t.label}</span>
-        </motion.button>
-      ))}
-    </div>
+    <nav className="bottom-nav" aria-label="التنقل الرئيسي">
+      {tabs.map((t) => {
+        const isOn = active === t.id;
+        return (
+          <motion.button
+            key={t.id}
+            className={"bnav-btn" + (isOn ? " on" : "")}
+            whileTap={{ scale: 0.9 }}
+            onClick={() => {
+              sfx.tap();
+              unlockAudio();
+              onPick(t.id);
+            }}
+          >
+            <span className="bnav-icon"><NavIcon name={t.icon} size={26} /></span>
+            <span className="bnav-label">{t.label}</span>
+          </motion.button>
+        );
+      })}
+    </nav>
   );
 }
 
 export function MenuTab() {
+  const [plate, setPlate] = useState([]);
+  const [pickMode, setPickMode] = useState(false);
+  const [activeId, setActiveId] = useState(null);
+
+  const togglePlate = (it) => {
+    setPlate((prev) =>
+      prev.some((x) => x.id === it.id)
+        ? prev.filter((x) => x.id !== it.id)
+        : [...prev, it]
+    );
+  };
+
   return (
-    <div className="tabpage">
-      <h2 className="h2">المنيو</h2>
+    <div className={"tabpage" + (plate.length > 0 ? " has-plate" : "")}>
+      <div className="tab-head-row">
+        <h2 className="h2">منيو {CONFIG.childName}</h2>
+        <button
+          className={"mode-pill" + (pickMode ? " on" : "")}
+          onClick={() => {
+            sfx.tap();
+            setPickMode((v) => !v);
+          }}
+        >
+          {pickMode ? "🍽️ وضع اختيار الأكل: شغّال" : "🍽️ اختار أكلتك النهاردة"}
+        </button>
+      </div>
+
       {MENU_MEALS.map((meal, mi) => (
         <motion.section
           key={meal.id}
@@ -61,58 +98,113 @@ export function MenuTab() {
               say("menu_meal_" + meal.id, meal.name);
             }}
           >
-            <span className="meal-emoji"><Ill e={meal.emoji} /></span>
+            <span className="meal-emoji"><Ill e={meal.emoji} forceIcon /></span>
             <span>{meal.name}</span>
           </button>
           <div className="meal-items">
-            {meal.items.map((it) => (
-              <motion.button
-                key={it.id}
-                className="food"
-                whileTap={{ scale: 0.95 }}
-                onClick={() => {
-                  sfx.tap();
-                  say("menu_" + it.id, it.name);
-                }}
-              >
-                <span className="food-emoji"><Ill e={it.emoji} /></span>
-                <span className="food-name">{it.name}</span>
-              </motion.button>
-            ))}
+            {meal.items.map((it) => {
+              const inPlate = plate.some((x) => x.id === it.id);
+              const isAct = activeId === it.id;
+              return (
+                <motion.button
+                  key={it.id}
+                  className={"food" + (inPlate ? " picked" : "") + (isAct ? " active-tap" : "")}
+                  whileTap={{ scale: 0.95 }}
+                  onClick={() => {
+                    sfx.tap();
+                    say("menu_" + it.id, it.name);
+                    setActiveId(it.id);
+                    setTimeout(() => setActiveId((cur) => (cur === it.id ? null : cur)), 650);
+                    if (pickMode) togglePlate(it);
+                  }}
+                >
+                  {inPlate && <span className="food-check" aria-hidden="true">✓</span>}
+                  <span className="food-emoji"><Ill e={it.emoji} img={`food/${it.id}`} /></span>
+                  <span className="food-name">{it.name}</span>
+                </motion.button>
+              );
+            })}
           </div>
         </motion.section>
       ))}
+
+      <AnimatePresence>
+        {plate.length > 0 && (
+          <motion.div
+            className="plate-tray"
+            initial={{ y: 80, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: 80, opacity: 0 }}
+          >
+            <div className="plate-info">
+              <span className="plate-title">طبق {CONFIG.childName} ({plate.length}):</span>
+              <span className="plate-list">{plate.map((p) => p.name).join(" • ")}</span>
+            </div>
+            <button
+              className="mini-btn danger"
+              onClick={() => {
+                sfx.tap();
+                setPlate([]);
+              }}
+            >
+              مسح
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
 
 function StoryReader({ story, onBack }) {
   const [page, setPage] = useState(0);
+  const enteredRef = useRef(false);
   const line = story.lines[page];
+
   useEffect(() => {
-    say(`daily_${story.id}_${page + 1}`, line.t);
+    if (page === 0 && !enteredRef.current) {
+      enteredRef.current = true;
+      playSequence([`daily_${story.id}_title`, `daily_${story.id}_1`]);
+    } else {
+      say(`daily_${story.id}_${page + 1}`, line.t);
+    }
   }, [page, story.id, line.t]);
+
+  useEffect(() => () => stopAll(), []);
+
+  const goBack = () => {
+    stopAll();
+    sfx.tap();
+    onBack();
+  };
+
   return (
     <div className="tabpage reader">
       <div className="reader-top">
-        <button className="icon" onClick={onBack} aria-label="رجوع">⌂</button>
+        <button className="icon" onClick={goBack} aria-label="رجوع"><NavIcon name="back" size={22} /></button>
         <h2 className="h2">{story.title}</h2>
         <button
           className="icon"
           aria-label="اسمع تاني"
           onClick={() => say(`daily_${story.id}_${page + 1}`, line.t)}
         >
-          🔊
+          <NavIcon name="speaker" size={24} />
         </button>
       </div>
       <motion.div
         key={page}
         className="reader-card"
-        initial={{ x: 30 }}
+        initial={{ x: 30, opacity: 0.7 }}
         animate={{ opacity: 1, x: 0 }}
         exit={{ opacity: 0, x: -30 }}
       >
-        <div className="reader-pic"><Ill e={line.e} /></div>
+        <div className="reader-pic">
+          <Ill
+            e={line.e}
+            img={`daily/${story.id}_${page + 1}`}
+            fallbackImg={`daily/${story.id}`}
+          />
+        </div>
         <p className="reader-text">{line.t}</p>
       </motion.div>
       <div className="reader-actions">
@@ -142,7 +234,7 @@ function StoryReader({ story, onBack }) {
             اللي بعد
           </button>
         ) : (
-          <button className="cta" onClick={onBack}>
+          <button className="cta" onClick={goBack}>
             خلصت
           </button>
         )}
@@ -151,12 +243,84 @@ function StoryReader({ story, onBack }) {
   );
 }
 
+function todayKey() {
+  const d = new Date();
+  return `tamim-day-${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+}
+
 export function DailyTab() {
   const [open, setOpen] = useState(null);
+  const [activeDua, setActiveDua] = useState(null);
+  const [checked, setChecked] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem(todayKey()) || "{}") || {};
+    } catch (e) {
+      return {};
+    }
+  });
+
+  const toggleHabit = (h) => {
+    const next = { ...checked, [h.id]: !checked[h.id] };
+    setChecked(next);
+    try {
+      localStorage.setItem(todayKey(), JSON.stringify(next));
+    } catch (e) {}
+    if (next[h.id]) {
+      sfx.correct();
+      const doneCount = Object.values(next).filter(Boolean).length;
+      if (doneCount === DAILY_CHECKLIST.length) {
+        sfx.win();
+        say("praise_5", `شاطر يا ${CONFIG.childName}! خلصت كل عادات اليوم`);
+      } else {
+        say("check_" + h.id, h.title);
+      }
+    } else {
+      sfx.tap();
+    }
+  };
+
   if (open) return <StoryReader story={open} onBack={() => setOpen(null)} />;
+
+  const doneCount = DAILY_CHECKLIST.filter((h) => checked[h.id]).length;
+
   return (
     <div className="tabpage">
-      <h2 className="h2">اليومية</h2>
+      <h2 className="h2">حياة {CONFIG.childName} اليومية</h2>
+
+      <section className="meal checklist-box">
+        <div className="tab-head-row">
+          <h3 className="h3">جدول يومي النهاردة ({doneCount} / {DAILY_CHECKLIST.length} ⭐)</h3>
+        </div>
+        <div className="checklist-grid">
+          {DAILY_CHECKLIST.map((h) => {
+            const isDone = !!checked[h.id];
+            const habitImgMap = {
+              wake: "duas/wake",
+              teeth: "daily/brush_teeth",
+              breakfast: "food/egg",
+              toys: "daily/toys_away",
+              study: "daily/study_dad",
+              quran: "daily/salah_3",
+              help: "daily/tidy_mum",
+              sleep: "daily/bedtime",
+            };
+            return (
+              <motion.button
+                key={h.id}
+                whileTap={{ scale: 0.95 }}
+                className={"habit-card" + (isDone ? " done" : "")}
+                onClick={() => toggleHabit(h)}
+              >
+                <span className="habit-icon"><Ill e={h.emoji} img={habitImgMap[h.id]} /></span>
+                <span className="habit-title">{h.title}</span>
+                <span className="habit-badge">{isDone ? "⭐" : "○"}</span>
+              </motion.button>
+            );
+          })}
+        </div>
+      </section>
+
+      <h3 className="h3">قصص وعادات اليوم (الوضوء، الصلاة، الترتيب، والمذاكرة)</h3>
       <div className="cards">
         {DAILY_STORIES.map((st, i) => (
           <motion.button
@@ -169,28 +333,32 @@ export function DailyTab() {
             className="story-card"
             onClick={() => {
               sfx.tap();
-              say("daily_" + st.id + "_title", st.title);
               setOpen(st);
             }}
           >
-            <span className="story-card-pic"><Ill e={st.lines[0].e} /></span>
+            <span className="story-card-pic">
+              <Ill e={st.lines[0].e} img={`daily/${st.id}`} />
+            </span>
             <span className="story-card-title">{st.title}</span>
           </motion.button>
         ))}
       </div>
-      <h3 className="h3">أدعية</h3>
+
+      <h3 className="h3">أدعية اليوم</h3>
       <div className="cards">
         {DUAS.map((d) => (
           <motion.button
             key={d.id}
             whileTap={{ scale: 0.96 }}
-            className="dua-card"
+            className={"dua-card" + (activeDua === d.id ? " active-tap" : "")}
             onClick={() => {
               sfx.tap();
               say("dua_" + d.id, d.text);
+              setActiveDua(d.id);
+              setTimeout(() => setActiveDua((cur) => (cur === d.id ? null : cur)), 800);
             }}
           >
-            <span className="story-card-pic"><Ill e={d.e} /></span>
+            <span className="story-card-pic"><Ill e={d.e} img={`duas/${d.id}`} /></span>
             <span className="dua-title">{d.title}</span>
             <span className="dua-text">{d.text}</span>
           </motion.button>
@@ -203,32 +371,49 @@ export function DailyTab() {
 export function QuranTab() {
   const [open, setOpen] = useState(null);
   const [playing, setPlaying] = useState(false);
+  const [loop, setLoop] = useState(false);
   const [missing, setMissing] = useState({});
   const [progress, setProgress] = useState(0);
+  const [timeInfo, setTimeInfo] = useState({ cur: 0, dur: 0 });
   const audioRef = useRef(null);
+  const loopRef = useRef(false);
+
+  useEffect(() => {
+    loopRef.current = loop;
+  }, [loop]);
 
   useEffect(() => {
     const a = new Audio();
     a.preload = "metadata";
     audioRef.current = a;
     const onEnd = () => {
+      if (loopRef.current) {
+        a.currentTime = 0;
+        a.play().catch(() => setPlaying(false));
+        return;
+      }
       setPlaying(false);
       setProgress(1);
     };
     const onTime = () => {
-      if (a.duration) setProgress(a.currentTime / a.duration);
+      if (a.duration) {
+        setProgress(a.currentTime / a.duration);
+        setTimeInfo({ cur: a.currentTime, dur: a.duration });
+      }
     };
     const onErr = () => {
-      if (!a.error) return; // مانغيرش الرسالة غير لو الملف نفسه فشل
+      if (!a.error) return;
       setMissing((m) => ({ ...m, [a.dataset.n]: true }));
       setPlaying(false);
     };
     a.addEventListener("ended", onEnd);
     a.addEventListener("timeupdate", onTime);
+    a.addEventListener("loadedmetadata", onTime);
     a.addEventListener("error", onErr);
     return () => {
       a.removeEventListener("ended", onEnd);
       a.removeEventListener("timeupdate", onTime);
+      a.removeEventListener("loadedmetadata", onTime);
       a.removeEventListener("error", onErr);
       a.pause();
     };
@@ -238,6 +423,7 @@ export function QuranTab() {
     sfx.tap();
     setOpen(s);
     setProgress(0);
+    setTimeInfo({ cur: 0, dur: 0 });
     setPlaying(false);
   };
 
@@ -257,7 +443,7 @@ export function QuranTab() {
           setMissing((m) => ({ ...m, [open.n]: false }));
         })
         .catch((err) => {
-          if (err && err.name === "AbortError") return; // اتقاطعت، مش مشكلة في الملف
+          if (err && err.name === "AbortError") return;
           if (retry) {
             setTimeout(() => attempt(false), 450);
             return;
@@ -282,12 +468,21 @@ export function QuranTab() {
     play();
   };
 
+  const seek = (e) => {
+    const a = audioRef.current;
+    if (!a || !a.duration) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+    a.currentTime = ratio * a.duration;
+    setProgress(ratio);
+  };
+
   if (open) {
     const text = QURAN_TEXT[String(open.n)] || { ayahs: [] };
     return (
       <div className="tabpage reader">
         <div className="reader-top">
-          <button className="icon" onClick={() => { pause(); setOpen(null); }} aria-label="رجوع">⌂</button>
+          <button className="icon" onClick={() => { pause(); setOpen(null); }} aria-label="رجوع"><NavIcon name="back" size={22} /></button>
           <h2 className="h2">{open.name}</h2>
           <span className="icon ghost" />
         </div>
@@ -303,9 +498,26 @@ export function QuranTab() {
           <motion.button className="cta ghost-cta" whileTap={{ scale: 0.95 }} onClick={replay}>
             🔁 من الأول
           </motion.button>
+          <motion.button
+            className={"cta ghost-cta" + (loop ? " loop-on" : "")}
+            whileTap={{ scale: 0.95 }}
+            onClick={() => {
+              sfx.tap();
+              setLoop((v) => !v);
+            }}
+          >
+            {loop ? "♾️ التكرار شغّال" : "♾️ كرّر السورة"}
+          </motion.button>
         </div>
-        <div className="progress">
-          <span style={{ width: `${Math.round(progress * 100)}%` }} />
+        <div className="progress-wrap">
+          <div className="progress interactive" onClick={seek} role="slider" aria-label="تقدم التلاوة" aria-valuenow={Math.round(progress * 100)}>
+            <span style={{ width: `${Math.round(progress * 100)}%` }} />
+          </div>
+          {timeInfo.dur > 0 && (
+            <span className="time-label">
+              {fmtTime(timeInfo.cur)} / {fmtTime(timeInfo.dur)}
+            </span>
+          )}
         </div>
         {missing[open.n] && <p className="hint">التلاوة لسه مش موجودة على الجهاز</p>}
       </div>
@@ -314,7 +526,7 @@ export function QuranTab() {
 
   return (
     <div className="tabpage">
-      <h2 className="h2">القرآن</h2>
+      <h2 className="h2">القرآن الكريم</h2>
       <p className="hint">تلاوة الشيخ محمود علي البنا</p>
       <div className="cards">
         {QURAN_SURAHS.map((s, i) => (

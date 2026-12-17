@@ -1,0 +1,21 @@
+{
+  "name": "يلا نتعلم",
+  "short_name": "يلا نتعلم",
+  "description": "لعبة تعليمية تفاعلية للأطفال مع المنيو والقصص اليومية والقرآن",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fff8ef",
+  "theme_color": "#fff8ef",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -191,6 +191,10 @@ export function stopAll() {
 /* ---- مؤثرات Web Audio ---- */
 let ctx = null;
 let unlocked = false;
+let sfxOn = true;
+export function setSfxEnabled(v) {
+  sfxOn = !!v;
+}
 export function unlockAudio() {
   try {
     if (!ctx) {
@@ -220,7 +224,7 @@ export const audioState = () => ({
 });
 
 function tone(freq, at, dur, type, gain) {
-  if (!ctx) return;
+  if (!ctx || !sfxOn) return;
   try {
     if (ctx.state === "suspended" && ctx.resume) ctx.resume();
     const t0 = ctx.currentTime + at;

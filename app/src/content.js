@@ -292,6 +292,22 @@ const ENGLISH_LETTERS = [
   { l: "H", n: "إتش" },
   { l: "I", n: "آي" },
   { l: "J", n: "جيه" },
+  { l: "K", n: "كيه" },
+  { l: "L", n: "إل" },
+  { l: "M", n: "إم" },
+  { l: "N", n: "إن" },
+  { l: "O", n: "أو" },
+  { l: "P", n: "بي" },
+  { l: "Q", n: "كيو" },
+  { l: "R", n: "آر" },
+  { l: "S", n: "إس" },
+  { l: "T", n: "تي" },
+  { l: "U", n: "يو" },
+  { l: "V", n: "في" },
+  { l: "W", n: "دبليو" },
+  { l: "X", n: "إكس" },
+  { l: "Y", n: "واي" },
+  { l: "Z", n: "زيد" },
 ];
 
 const NUM_WORDS = {
@@ -710,6 +726,84 @@ const DAILY_STORIES = [
       { t: "والصندوق في مكانه", e: "✅" },
     ],
   },
+  {
+    id: "brush_teeth",
+    title: "بنغسل سناننا",
+    lines: [
+      { t: "بنجيب الفرشاة والمعجون", e: "🪥" },
+      { t: "بنغسل سناننا فوق وتحت بشويش", e: "😊" },
+      { t: "بنتمضمض بالمية وسناننا بتلمع", e: "💧" },
+    ],
+  },
+  {
+    id: "eat_manners",
+    title: "آداب الأكل",
+    lines: [
+      { t: "بنغسل إيدينا قبل الأكل", e: "🧼" },
+      { t: "بنقعد ونقول بسم الله", e: "🍽️" },
+      { t: "بناكل بإيدنا اليمين ولما نخلص نقول الحمد لله", e: "🤲" },
+    ],
+  },
+  {
+    id: "bedtime",
+    title: "وقت النوم",
+    lines: [
+      { t: "بنلبس البيجاما الحلوة", e: "👕" },
+      { t: "بنغسل سناننا ونسمع حدوتة", e: "📖" },
+      { t: "بنقول دعاء النوم وننام هاديين", e: "🌙" },
+    ],
+  },
+  {
+    id: "sharing",
+    title: "بنشارك أصحابنا",
+    lines: [
+      { t: "لما نلعب مع أصحابنا بنشارك اللعب", e: "🧸" },
+      { t: "لو عايز حاجة بقول لو سمحت", e: "🤝" },
+      { t: "ولما حد يساعدني بقول شكراً", e: "❤️" },
+    ],
+  },
+];
+
+// الوظائف والمهن
+const JOBS = [
+  { id: "doctor", name: "الدكتور", role: "بيعالجنا لما نتعب", img: "jobs/doctor", emoji: "👨‍⚕️", fallbackEmoji: "👨" },
+  { id: "firefighter", name: "رجل المطافي", role: "بيطفي النار وينقذ الناس", img: "jobs/firefighter", emoji: "🚒", fallbackEmoji: "🚗" },
+  { id: "police", name: "ظابط الشرطة", role: "بيحمينا وينظم المرور", img: "jobs/police", emoji: "👮", fallbackEmoji: "👨" },
+  { id: "teacher", name: "المدرّس", role: "بيعلمنا الحروف والأرقام", img: "jobs/teacher", emoji: "📚", fallbackEmoji: "📚" },
+  { id: "chef", name: "الطبّاخ", role: "بيطبخ أكل لذيذ", img: "jobs/chef", emoji: "🍲", fallbackEmoji: "🍲" },
+  { id: "pilot", name: "الطيّار", role: "بيسوق الطيارة في السما", img: "jobs/pilot", emoji: "✈️", fallbackEmoji: "✈️" },
+  { id: "engineer", name: "المهندس", role: "بيبني البيوت والكباري", img: "jobs/engineer", emoji: "🏠", fallbackEmoji: "🏠" },
+  { id: "farmer", name: "الفلاح", role: "بيزرع الفواكه والخضار", img: "jobs/farmer", emoji: "🌳", fallbackEmoji: "🌳" },
+  { id: "baker", name: "الخبّاز", role: "بيعمل العيش السخن", img: "jobs/baker", emoji: "🍞", fallbackEmoji: "🍞" },
+  { id: "astronaut", name: "رائد الفضاء", role: "بيطلع القمر والنجوم", img: "jobs/astronaut", emoji: "⭐", fallbackEmoji: "⭐" },
+];
+
+// الطقس والفصول
+const WEATHER_ITEMS = [
+  { id: "sunny", name: "الشمس", desc: "الجو مشمس ودافي", img: "weather/sunny", emoji: "🌞" },
+  { id: "rainy", name: "المطر", desc: "الدنيا بتمطر مية", img: "weather/rainy", emoji: "💧" },
+  { id: "snowy", name: "التلج", desc: "الجو برد وفيه تلج", img: "weather/snowy", emoji: "❄️" },
+  { id: "rainbow", name: "قوس قزح", desc: "ألوان حلوة في السما بعد المطر", img: "weather/rainbow", emoji: "☁️" },
+];
+
+// أجزاء الجسم
+const BODY_PARTS = [
+  { id: "hand", name: "الإيد", use: "بنمسك بيها الحاجات", emoji: "🖐️" },
+  { id: "ear", name: "الودن", use: "بنسمع بيها الأصوات", emoji: "👂" },
+  { id: "foot", name: "الرجل", use: "بنمشي ونجري بيها", emoji: "🦶" },
+  { id: "face", name: "الوش", use: "بنضحك بيه لماما وبابا", emoji: "😊" },
+];
+
+// جدول يوم تميم التفاعلي
+const DAILY_CHECKLIST = [
+  { id: "wake", title: "صحينا وغسلنا وشنا", emoji: "🌞" },
+  { id: "teeth", title: "غسلنا سناننا بالفرشاة", emoji: "🪥" },
+  { id: "breakfast", title: "فطرنا أكل صحي", emoji: "🥚" },
+  { id: "toys", title: "لمّينا اللعب في الصندوق", emoji: "🧸" },
+  { id: "study", title: "ذاكرنا مع بابا وماما", emoji: "📚" },
+  { id: "quran", title: "سمعنا قرآن أو صلّينا", emoji: "🕌" },
+  { id: "help", title: "ساعدنا ماما في البيت", emoji: "❤️" },
+  { id: "sleep", title: "لبسنا البيجاما وقلنا الدعاء", emoji: "🌙" },
 ];
 
 const DUAS = [
@@ -737,4 +831,4 @@ const QURAN_SURAHS = [
 const QURAN_DIR = "assets/quran/";
 
 
-export { CONFIG, LEVEL_NAMES, LEVEL_HINTS, PRAISE, CORRECTION, COLORS, SHAPES, SHAPE_SVG, ANIMALS, COUNT_ITEMS, SAME_POOL, RELATED, CATEGORIES, OPPOSITE_PAIRS, HOT_COLD, ARABIC_LETTERS, FIRST_LETTER_WORDS, ENGLISH_LETTERS, NUM_WORDS, EN_COLORS, EN_NUMBERS, EN_OBJECTS, FACES, USE_OBJECTS, PERSONAL, SAY_IT, PREPOSITIONS, STORIES, MATCH_ASKS, MATCH_DONE, TYPE_PLAN, EASY_TYPES, MENU_MEALS, DAILY_STORIES, DUAS, QURAN_SURAHS, QURAN_DIR };
+export { CONFIG, LEVEL_NAMES, LEVEL_HINTS, PRAISE, CORRECTION, COLORS, SHAPES, SHAPE_SVG, ANIMALS, COUNT_ITEMS, SAME_POOL, RELATED, CATEGORIES, OPPOSITE_PAIRS, HOT_COLD, ARABIC_LETTERS, FIRST_LETTER_WORDS, ENGLISH_LETTERS, NUM_WORDS, EN_COLORS, EN_NUMBERS, EN_OBJECTS, FACES, USE_OBJECTS, PERSONAL, SAY_IT, PREPOSITIONS, STORIES, MATCH_ASKS, MATCH_DONE, TYPE_PLAN, EASY_TYPES, MENU_MEALS, DAILY_STORIES, DUAS, QURAN_SURAHS, QURAN_DIR, JOBS, WEATHER_ITEMS, BODY_PARTS, DAILY_CHECKLIST };
