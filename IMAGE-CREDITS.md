@@ -1,0 +1,50 @@
+# Image credits
+
+Every photo added in this pass was downloaded from Pixabay and is stored inside this repository (nothing is hotlinked).
+Pixabay asks that the source be credited, so each photo lists its contributor and the Pixabay page it came from.
+
+| File | Contributor | Source |
+| --- | --- | --- |
+| `assets/img/daily/bath_in_2.jpg` | jarmoluk | https://pixabay.com/photos/bathroom-bath-toilets-toilet-2094733/ |
+| `assets/img/daily/bedtime_1.jpg` | GM-VA | https://pixabay.com/photos/girl-kid-bed-rest-child-little-6000962/ |
+| `assets/img/daily/bedtime_3.jpg` | mostafa_meraji | https://pixabay.com/photos/baby-child-human-girls-canon-photo-5238979/ |
+| `assets/img/daily/brush_teeth_1.jpg` | confidentdentalcare | https://pixabay.com/photos/best-dentist-bangalore-health-694654/ |
+| `assets/img/daily/clothes_off_1.jpg` | Jupilu | https://pixabay.com/photos/shoes-girl-baby-fashion-6615585/ |
+| `assets/img/daily/clothes_off_2.jpg` | elizabethannphotolv | https://pixabay.com/photos/newborn-baby-feet-young-delicate-1399155/ |
+| `assets/img/daily/clothes_off_3.jpg` | Photochief_ | https://pixabay.com/photos/boy-kid-child-black-ghana-africa-8444907/ |
+| `assets/img/daily/clothes_off_4.jpg` | AGKrejci | https://pixabay.com/photos/folded-laundry-stack-t-shirt-red-443509/ |
+| `assets/img/daily/study_dad_1.jpg` | 2081671 | https://pixabay.com/photos/child-family-daughter-dad-father-3046495/ |
+| `assets/img/daily/study_dad_3.jpg` | ddimitrova | https://pixabay.com/photos/girl-father-portrait-family-1641215/ |
+| `assets/img/daily/study_dad_4.jpg` | marimari1101 | https://pixabay.com/photos/drawing-child-graffiti-2009817/ |
+| `assets/img/daily/tidy_dad_1.jpg` | 2081671 | https://pixabay.com/photos/child-family-daughter-dad-father-3046495/ |
+| `assets/img/daily/tidy_dad_3.jpg` | uncleSR | https://pixabay.com/photos/family-parent-baby-father-mom-9050396/ |
+| `assets/img/daily/tidy_mum_1.jpg` | Jupilu | https://pixabay.com/photos/mother-daughter-kiss-parent-child-6935336/ |
+| `assets/img/daily/tidy_mum_3.jpg` | stevepb | https://pixabay.com/photos/vacuum-cleaner-carpet-cleaner-657719/ |
+| `assets/img/daily/toys_away_1.jpg` | congerdesign | https://pixabay.com/photos/package-parcel-packaging-to-ship-2366468/ |
+| `assets/img/daily/wudu_3.jpg` | slavoljubovski | https://pixabay.com/photos/hand-washing-soap-wash-hygiene-4818792/ |
+| `assets/img/duas/sleep.jpg` | ddimitrova | https://pixabay.com/photos/baby-girl-sleep-sleeping-asleep-1151351/ |
+| `assets/img/food/jam.jpg` | jarmoluk | https://pixabay.com/photos/jam-fruit-jars-fruit-jams-428094/ |
+| `assets/img/food/pasta.jpg` | RitaE | https://pixabay.com/photos/pasta-italian-cuisine-dish-3547078/ |
+| `assets/img/food/peas.jpg` | balouriarajesh | https://pixabay.com/photos/green-peas-fresh-organic-food-8445284/ |
+| `assets/img/food/potato.jpg` | stanbalik | https://pixabay.com/photos/potatoes-vegetables-nature-fresh-4331742/ |
+| `assets/img/food/rice.jpg` | tehzeebkazmii | https://pixabay.com/photos/rice-bowl-white-rice-side-dish-10370578/ |
+| `assets/img/food/triangle_cheese.jpg` | Couleur | https://pixabay.com/photos/cheese-rind-cheese-aged-cheese-10394798/ |
+| `assets/img/jobs/chef.jpg` | 752910 | https://pixabay.com/photos/man-cook-cooking-cut-food-meat-890885/ |
+| `assets/img/jobs/firefighter.jpg` | 12019 | https://pixabay.com/photos/firefighters-fire-firefighting-115800/ |
+| `assets/img/jobs/pilot.jpg` | Bluesnap | https://pixabay.com/photos/harvard-pilot-adjusting-oxygen-mask-9478129/ |
+| `assets/img/jobs/police.jpg` | fsHH | https://pixabay.com/photos/man-police-g20-guard-security-2479882/ |
+| `assets/img/jobs/teacher.jpg` | sasint | https://pixabay.com/photos/school-teacher-education-asia-1782427/ |
+| `assets/img/objects/banana.jpg` | _Alicja_ | https://pixabay.com/photos/bananas-fruits-food-fresh-mature-3700718/ |
+| `assets/img/objects/book.jpg` | DariuszSankowski | https://pixabay.com/photos/glasses-book-education-eyeglasses-1052010/ |
+| `assets/img/objects/bus.jpg` | Surprising_Media | https://pixabay.com/photos/bus-coach-bridge-tourists-tourism-8016675/ |
+| `assets/img/objects/cap.jpg` | Cecilievtb1991 | https://pixabay.com/photos/child-beach-summer-boy-caps-blue-9739906/ |
+| `assets/img/objects/cup.jpg` | gadost0 | https://pixabay.com/photos/cappuccino-drink-cup-coffee-756490/ |
+| `assets/img/objects/farmer.jpg` | MitraDesigns | https://pixabay.com/photos/indian-woman-farmer-rural-farming-9793079/ |
+| `assets/img/objects/house.jpg` | analogicus | https://pixabay.com/photos/houses-colorful-architecture-6504533/ |
+| `assets/img/objects/shoe.jpg` | LMX5Fotografie | https://pixabay.com/photos/children-childrens-shoes-shoes-1725116/ |
+| `assets/img/objects/teddy.jpg` | Bellahu123 | https://pixabay.com/photos/teddy-cuddly-toy-stuffed-animal-8783348/ |
+| `assets/img/weather/rainy.jpg` | analogicus | https://pixabay.com/photos/raindrop-window-glass-glass-pane-3283946/ |
+| `assets/img/weather/snowy.jpg` | NickyPe | https://pixabay.com/photos/winter-snow-trees-frost-9168141/ |
+| `assets/img/weather/sunny.jpg` | jplenio | https://pixabay.com/photos/sun-sky-blue-sunlight-sunbeam-3588618/ |
+
+The other photos in `assets/img/` predate this pass and came with the project; their sources are not recorded here.

@@ -405,7 +405,9 @@ export default function App() {
     const params = new URLSearchParams(location.search);
     const t = params.get("tab");
     const lv = parseInt(params.get("level") || "0", 10);
-    if (t) {
+    if (t === "levels") {
+      setScreen("levels");
+    } else if (t) {
       setTab(t);
       setScreen("tab");
     } else if (lv >= 1 && lv <= 6) {

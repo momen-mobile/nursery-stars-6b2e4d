@@ -1,0 +1,329 @@
+/* ================= شاشة تلفزيون / كبيرة =================
+   كل القواعد هنا تعمل فقط عند عرض 1280 بكسل أو أكثر،
+   فلا يتغيّر شكل الموبايل والتابلت إطلاقًا. */
+
+@media (min-width: 1280px) {
+  /* هامش أمان 5% من كل جهة لأن التلفزيونات تقصّ الحواف (overscan) */
+  .screen {
+    padding-inline: 5vw;
+    padding-block: 5vh;
+    gap: clamp(14px, 2.2vmin, 40px);
+  }
+
+  .title { font-size: clamp(56px, 5.4vmin, 120px); }
+  .h2 { font-size: clamp(34px, 3.4vmin, 76px); }
+  .h3 { font-size: clamp(24px, 2.4vmin, 46px); }
+  .hint { font-size: clamp(20px, 2vmin, 38px); }
+  .prompt { font-size: clamp(44px, 5vmin, 110px); color: var(--ink); }
+
+  /* كروت الرئيسية */
+  .home-grid {
+    max-width: min(90vw, 1800px);
+    grid-template-columns: repeat(auto-fit, minmax(clamp(240px, 20vmin, 380px), 1fr));
+    gap: clamp(16px, 2.4vmin, 40px);
+    margin-top: clamp(10px, 1.6vmin, 26px);
+  }
+  .home-tile {
+    padding: clamp(18px, 2.6vmin, 40px) clamp(12px, 1.8vmin, 28px);
+    border-radius: clamp(26px, 3vmin, 46px);
+    gap: clamp(8px, 1.2vmin, 18px);
+    border-width: 4px;
+    border-bottom-width: 9px;
+  }
+  .home-tile-icon {
+    width: clamp(80px, 9vmin, 150px);
+    height: clamp(80px, 9vmin, 150px);
+    border-radius: clamp(20px, 2.6vmin, 40px);
+  }
+  .home-tile-icon svg { width: 58%; height: 58%; }
+  .home-tile-title { font-size: clamp(26px, 2.8vmin, 52px); }
+  .home-tile-sub { font-size: clamp(18px, 1.9vmin, 34px); }
+
+  /* التمارين والاختيارات */
+  .options {
+    max-width: min(90vw, 1800px);
+    gap: clamp(18px, 2.6vmin, 44px);
+  }
+  .card {
+    min-height: clamp(170px, 30vmin, 420px);
+    border-width: clamp(6px, 0.9vmin, 14px);
+    border-radius: clamp(26px, 3.4vmin, 56px);
+  }
+  .emoji { font-size: clamp(90px, 13vmin, 240px); }
+  .glyph { font-size: clamp(80px, 12vmin, 220px); }
+  .card .ill-real {
+    width: clamp(150px, 24vmin, 340px);
+    height: clamp(150px, 24vmin, 340px);
+  }
+  .match-card .ill-real {
+    width: clamp(90px, 16vmin, 220px);
+    height: clamp(90px, 16vmin, 220px);
+  }
+  .opt-label { font-size: clamp(22px, 2.4vmin, 44px); padding: 0.6vmin 2.2vmin; }
+  .group { font-size: clamp(28px, 4vmin, 76px); }
+  .sayok { font-size: clamp(30px, 3.4vmin, 64px); }
+  .stars, .level-stars { font-size: clamp(24px, 2.6vmin, 46px); }
+  .level-name { font-size: clamp(26px, 2.8vmin, 52px); }
+  .level-hint { font-size: clamp(20px, 2.2vmin, 40px); }
+  .photo img {
+    width: clamp(260px, 30vmin, 480px);
+    height: clamp(260px, 30vmin, 480px);
+  }
+  .app.has-dock .photo img {
+    width: clamp(200px, 24vmin, 380px);
+    height: clamp(200px, 24vmin, 380px);
+  }
+  .reader-pic {
+    width: clamp(300px, 34vmin, 560px);
+    height: clamp(300px, 34vmin, 560px);
+    font-size: clamp(120px, 22vmin, 300px);
+  }
+  .story-line { font-size: clamp(22px, 2.4vmin, 44px); }
+  .food-emoji {
+    width: clamp(90px, 11vmin, 170px);
+    height: clamp(90px, 11vmin, 170px);
+    font-size: clamp(48px, 6vmin, 96px);
+  }
+  .tabicon { font-size: clamp(30px, 3.2vmin, 56px); }
+  .tablabel { font-size: clamp(18px, 2vmin, 34px); }
+  .habit-card {
+    font-size: clamp(22px, 2.4vmin, 42px);
+    min-height: clamp(90px, 11vmin, 170px);
+    padding: clamp(12px, 1.6vmin, 26px);
+    border-radius: clamp(18px, 2.2vmin, 34px);
+  }
+  .checklist-grid {
+    grid-template-columns: repeat(auto-fill, minmax(clamp(220px, 22vmin, 420px), 1fr));
+    gap: clamp(10px, 1.6vmin, 24px);
+  }
+
+  /* شاشة قراءة القصة: كارت أوسع وخط أكبر، وأزرار "اللي قبل / اللي بعد"
+     تفضل فوق شريط التنقّل بدل ما يتغطى عليها */
+  .reader { padding-bottom: clamp(96px, 12vh, 190px); }
+  .reader-card { max-width: min(68vw, 1080px); }
+  .reader-pic {
+    width: clamp(300px, 34vmin, 560px);
+    height: clamp(300px, 34vmin, 560px);
+    font-size: clamp(110px, 18vmin, 260px);
+  }
+  .reader .cta { font-size: clamp(22px, 2.4vmin, 44px); padding: clamp(10px, 1.6vmin, 24px) clamp(18px, 2.6vmin, 48px); }
+  .reader-top .icon { width: clamp(48px, 5vmin, 90px); height: clamp(48px, 5vmin, 90px); }
+  .modal-card { max-width: min(64vw, 1100px); }
+
+  /* شريط التنقّل */
+  .bottom-nav {
+    max-width: min(90vw, 1800px);
+    inset-inline: 5vw;
+    padding: clamp(8px, 1.2vmin, 18px);
+    border-radius: clamp(26px, 3vmin, 46px);
+    gap: clamp(6px, 1vmin, 14px);
+  }
+  .bnav-btn { padding: clamp(8px, 1.2vmin, 18px) 0; border-radius: clamp(16px, 2vmin, 30px); }
+  .bnav-icon svg { width: clamp(34px, 3.6vmin, 64px); height: clamp(34px, 3.6vmin, 64px); }
+  .bnav-label { font-size: clamp(18px, 2vmin, 34px); }
+
+  .shape { width: clamp(110px, 17vmin, 260px); height: clamp(110px, 17vmin, 260px); }
+  .size-stage { width: clamp(130px, 20vmin, 300px); height: clamp(130px, 20vmin, 300px); }
+  .scene { width: clamp(150px, 22vmin, 320px); height: clamp(140px, 21vmin, 300px); }
+  .board-item { font-size: clamp(56px, 9vmin, 140px); }
+  .board-item.big { font-size: clamp(100px, 18vmin, 260px); }
+  .puzzle-peek { width: clamp(120px, 14vmin, 220px); height: clamp(120px, 14vmin, 220px); }
+  .puzzle-board { width: min(70vw, 900px); }
+
+  /* حاويات التابات: ارفع السقف القديم المخصص للموبايل */
+  .tabpage { max-width: min(90vw, 1700px); }
+  .screen > .cards,
+  .screen > .meal,
+  .screen > .checklist-box,
+  .screen > .games-hub-grid,
+  .screen > .options,
+  .screen > div > .games-hub-grid { max-width: min(90vw, 1800px); width: 100%; }
+  .cards { grid-template-columns: repeat(auto-fill, minmax(clamp(300px, 24vmin, 460px), 1fr)); gap: clamp(12px, 1.8vmin, 28px); }
+  .quran-card { max-width: min(82vw, 1400px); }
+
+  /* الألعاب */
+  .games-hub-grid {
+    width: 100%;
+    max-width: min(90vw, 1800px);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(16px, 2.2vmin, 34px);
+  }
+  .game-hub-card {
+    padding: clamp(14px, 2vmin, 34px) clamp(12px, 1.6vmin, 26px);
+    gap: clamp(6px, 1vmin, 16px);
+    border-radius: clamp(24px, 3vmin, 44px);
+    border-top-width: 10px;
+  }
+  /* 7 كروت في شبكة 3 أعمدة: الكارت السابع لوحده، فبنوسّطه بدل ما يقع على الطرف */
+  .games-hub-grid > .game-hub-card:last-child:nth-child(3n + 1) { grid-column: 2 / span 1; }
+  .game-hub-icon {
+    width: clamp(70px, 8vmin, 150px);
+    height: clamp(70px, 8vmin, 150px);
+    border-radius: clamp(20px, 2.6vmin, 40px);
+  }
+  .game-hub-icon svg { width: 58%; height: 58%; }
+  .game-hub-title { font-size: clamp(24px, 2.6vmin, 48px); }
+  .game-hub-desc { font-size: clamp(18px, 1.9vmin, 34px); }
+
+  /* المنيو */
+  .meal { width: 100%; max-width: min(90vw, 1800px); }
+  .meal-items { grid-template-columns: repeat(auto-fill, minmax(clamp(180px, 16vmin, 300px), 1fr)); gap: clamp(10px, 1.6vmin, 26px); }
+  .food-name { font-size: clamp(18px, 2vmin, 34px); }
+  .meal-head { font-size: clamp(22px, 2.4vmin, 44px); }
+
+  /* القرآن */
+  .cards { width: 100%; max-width: min(90vw, 1800px); }
+  .surah-card {
+    padding: clamp(14px, 1.8vmin, 30px) clamp(16px, 2vmin, 34px);
+    border-radius: clamp(22px, 2.6vmin, 40px);
+    gap: clamp(10px, 1.4vmin, 24px);
+  }
+  .surah-num { width: clamp(44px, 5vmin, 84px); height: clamp(44px, 5vmin, 84px); font-size: clamp(20px, 2.2vmin, 40px); }
+  .surah-name { font-size: clamp(24px, 2.6vmin, 48px); }
+  .surah-icon { font-size: clamp(26px, 3vmin, 52px); }
+
+  /* الوظائف */
+  .jobs-grid { grid-template-columns: repeat(auto-fill, minmax(clamp(220px, 20vmin, 340px), 1fr)); gap: clamp(12px, 1.8vmin, 28px); }
+  .job-name { font-size: clamp(20px, 2.2vmin, 40px); }
+  .job-role { font-size: clamp(16px, 1.8vmin, 32px); }
+
+  .blob { filter: blur(40px); }
+}
+
+/* ============ بقعة اللون: تبان لو لونها أبيض ============ */
+.swatch {
+  box-shadow:
+    inset 0 -4px 10px rgba(0, 0, 0, 0.12),
+    0 0 0 2px rgba(74, 44, 16, 0.22),
+    0 2px 6px rgba(74, 44, 16, 0.16);
+}
+
+/* ============ مؤشّر التركيز (ريموت التلفزيون) ============ */
+:focus { outline: none; }
+
+:focus-visible,
+.tv-focus {
+  outline: 6px solid var(--brand-2);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 10px rgba(240, 160, 60, 0.32);
+}
+
+@media (min-width: 1280px) {
+  :focus-visible,
+  .tv-focus {
+    outline-width: 10px;
+    outline-offset: 8px;
+    box-shadow: 0 0 0 18px rgba(240, 160, 60, 0.32);
+  }
+}
+
+/* ================= تابلت: 600–1279 ================= */
+@media (min-width: 600px) and (max-width: 1279px) {
+  .home-grid {
+    max-width: min(94vw, 1000px);
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 16px;
+  }
+  .home-tile { padding: 18px 12px; border-radius: 26px; gap: 8px; }
+  .home-tile-icon { width: 72px; height: 72px; border-radius: 22px; }
+  .home-tile-title { font-size: 22px; }
+  .home-tile-sub { font-size: 15px; }
+
+  .title { font-size: clamp(40px, 5.4vmin, 72px); }
+  .h2 { font-size: clamp(26px, 3.6vmin, 46px); }
+  .prompt { font-size: clamp(28px, 4.4vmin, 56px); }
+
+  .card { min-height: clamp(120px, 22vmin, 260px); }
+  .emoji { font-size: clamp(64px, 11vmin, 150px); }
+  .glyph { font-size: clamp(58px, 10vmin, 130px); }
+  .card .ill-real { width: clamp(110px, 18vmin, 200px); height: clamp(110px, 18vmin, 200px); }
+  .shape { width: clamp(80px, 14vmin, 170px); height: clamp(80px, 14vmin, 170px); }
+  .swatch { width: clamp(64px, 11vmin, 130px); height: clamp(64px, 11vmin, 130px); }
+  .opt-label { font-size: clamp(16px, 2.4vmin, 26px); }
+
+  .tabpage { max-width: min(94vw, 1000px); }
+  .games-hub-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+  .game-hub-icon { width: 76px; height: 76px; border-radius: 24px; }
+  .game-hub-title { font-size: 20px; }
+  .game-hub-desc { font-size: 15px; }
+  .meal-items { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .food-name { font-size: 16px; }
+  .cards { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+  .surah-card { padding: 14px 18px; }
+  .surah-name { font-size: clamp(18px, 2.6vmin, 26px); }
+  .habit-card { font-size: 17px; padding: 14px; }
+  .checklist-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+  .bottom-nav { max-width: min(94vw, 1000px); }
+  .bnav-icon svg { width: 30px; height: 30px; }
+  .bnav-label { font-size: 15px; }
+  .photo img { width: clamp(190px, 26vmin, 300px); height: clamp(190px, 26vmin, 300px); }
+}
+
+/* ================= التلفزيون: تابان في عمودين =================
+   الجدول اليومي والمنيو بيطولوا أكتر من ارتفاع الشاشة في عمود واحد،
+   فهنا بنوزّع محتواهم على عمودين جانب بعض عشان يظهروا كاملين
+   على شاشة تلفزيون من غير أي سكرول. الموبايل والتابلت ما بيتأثروش. */
+@media (min-width: 1280px) {
+  .tabpage.menu-page,
+  .tabpage.daily-page {
+    display: block;
+    column-count: 2;
+    column-gap: clamp(16px, 2.4vmin, 48px);
+    max-width: min(92vw, 1900px);
+  }
+  .tabpage.menu-page > .tab-head-row,
+  .tabpage.daily-page > h2 {
+    column-span: all;
+    margin: 0 0 clamp(6px, 1vmin, 16px);
+    text-align: center;
+  }
+  .tabpage.menu-page > .meal,
+  .tabpage.daily-page > .meal,
+  .tabpage.daily-page > .cards,
+  .tabpage.daily-page > h3 {
+    break-inside: avoid;
+    margin-bottom: clamp(8px, 1.4vmin, 22px);
+  }
+  .tabpage.daily-page > h3 { break-after: avoid; }
+
+  /* العمود بقى أضيق، فنظبط عدد الكروت في الصف وحجمها */
+  .tabpage.daily-page .checklist-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .tabpage.daily-page .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .tabpage.daily-page .habit-card {
+    min-height: clamp(64px, 7vmin, 130px);
+    font-size: clamp(15px, 1.7vmin, 30px);
+    padding: clamp(6px, 0.9vmin, 16px);
+  }
+  .tabpage.daily-page .habit-icon .ill-real,
+  .tabpage.daily-page .cards .ill-real {
+    width: clamp(44px, 5.2vmin, 100px);
+    height: clamp(44px, 5.2vmin, 100px);
+  }
+  .tabpage.daily-page .story-card-pic {
+    width: clamp(52px, 6vmin, 110px);
+    height: clamp(52px, 6vmin, 110px);
+    font-size: clamp(28px, 4vmin, 60px);
+  }
+  .tabpage.daily-page .story-card,
+  .tabpage.daily-page .dua-card { padding: clamp(4px, 0.8vmin, 12px) clamp(4px, 0.7vmin, 10px); gap: 2px; }
+  .tabpage.daily-page .cards { gap: clamp(6px, 1vmin, 16px); }
+  .tabpage.daily-page .dua-text { -webkit-line-clamp: 2; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+  .tabpage.daily-page .story-card-title,
+  .tabpage.daily-page .dua-title { font-size: clamp(13px, 1.5vmin, 26px); }
+  .tabpage.daily-page .dua-text { font-size: clamp(11px, 1.3vmin, 22px); }
+
+  .tabpage.menu-page > .meal { padding: clamp(8px, 1.2vmin, 18px); gap: clamp(4px, 0.8vmin, 12px); }
+  .tabpage.menu-page .meal-items { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .tabpage.menu-page .food { padding: clamp(4px, 0.7vmin, 12px) 4px; }
+  .tabpage.menu-page .food-emoji {
+    width: clamp(56px, 6.2vmin, 116px);
+    height: clamp(56px, 6.2vmin, 116px);
+    font-size: clamp(28px, 3.6vmin, 62px);
+  }
+  .tabpage.menu-page .food .ill-real {
+    width: clamp(56px, 6.2vmin, 116px);
+    height: clamp(56px, 6.2vmin, 116px);
+  }
+  .tabpage.menu-page .food-name { font-size: clamp(14px, 1.5vmin, 26px); }
+  .tabpage.menu-page .meal-head { font-size: clamp(18px, 2vmin, 38px); }
+}

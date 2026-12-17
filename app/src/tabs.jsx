@@ -68,7 +68,7 @@ export function MenuTab() {
   };
 
   return (
-    <div className={"tabpage" + (plate.length > 0 ? " has-plate" : "")}>
+    <div className={"tabpage menu-page" + (plate.length > 0 ? " has-plate" : "")}>
       <div className="tab-head-row">
         <h2 className="h2">منيو {CONFIG.childName}</h2>
         <button
@@ -284,7 +284,7 @@ export function DailyTab() {
   const doneCount = DAILY_CHECKLIST.filter((h) => checked[h.id]).length;
 
   return (
-    <div className="tabpage">
+    <div className="tabpage daily-page">
       <h2 className="h2">حياة {CONFIG.childName} اليومية</h2>
 
       <section className="meal checklist-box">
