@@ -34,7 +34,6 @@ Pixabay asks that the source be credited, so each photo lists its contributor an
 | `assets/img/daily/wudu_5.jpg` | Gentle07 | https://pixabay.com/photos/wash-hands-2631777/ |
 | `assets/img/daily/wudu_6.jpg` | Gpop_nl | https://pixabay.com/photos/happy-7855832/ |
 | `assets/img/daily/salah_5.jpg` | IdeasLeader | https://pixabay.com/photos/muslim-4231248/ |
-| `assets/img/daily/salah_6.jpg` | Abdullah_Romman_ | https://pixabay.com/photos/muslim-9089845/ |
 | `assets/img/daily/study_dad_2.jpg` | tiyowprasetyo | https://pixabay.com/photos/father-son-99745/ |
 | `assets/img/daily/brush_teeth_3.jpg` | balouriarajesh | https://pixabay.com/photos/little-kid-4178224/ |
 | `assets/img/daily/eat_manners_1.jpg` | ivabalk | https://pixabay.com/photos/washing-hands-wash-hands-4940239/ |
@@ -73,13 +72,14 @@ Two photos in the salah story come from Wikimedia Commons, not Pixabay, and carr
 | File | Licence | Author | Source |
 | --- | --- | --- | --- |
 | `assets/img/daily/salah_2.jpg` | GNU Free Documentation License 1.2 only, http://www.gnu.org/licenses/old-licenses/fdl-1.2.html. The licence text is in this repository at `LICENSES/GFDL-1.2.txt`. The file here is the original cropped to a square and re-encoded; that modification is stated here as the licence requires. | Muhammad Mahdi Karim | https://commons.wikimedia.org/wiki/File:Takbir_of_prayer.jpg |
+| `assets/img/daily/salah_6.jpg` | CC BY 2.0, https://creativecommons.org/licenses/by/2.0/ (attribution required) | Matteo (Flickr, via Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Muslim_man_at_prayer.jpg |
 | `assets/img/daily/salah_4.jpg` | CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/ (attribution required, share-alike applies to this image) | Pharouqenr | https://commons.wikimedia.org/wiki/File:A_Muslim_worshipper_bows_in_ruk%C5%AB%CA%BF_during_prayer_in_the_holy_month_of_Ramadan.jpg |
 
 If `salah_4.jpg` is ever replaced, the CC BY-SA 4.0 obligation goes with it; the replacement must be re-credited or dropped.
 
 `salah_2.jpg` is GFDL 1.2 only, which is a copyleft licence: the licence text must travel with the image, which is why `LICENSES/GFDL-1.2.txt` is in the repository. If a takbir photo with a plain attribution licence turns up, replacing it would simplify the project's licensing.
 
-`salah_6.jpg` is not a photograph. It is an AI-generated watercolour illustration by Abdullah_Romman_ on Pixabay (https://pixabay.com/photos/muslim-9089845/), under the Pixabay Content License, which allows use without attribution; it is credited here anyway.
+`salah_6.jpg` was an AI-generated watercolour illustration; it has been replaced by a photograph of a man sitting in prayer so the story is photographs throughout. The illustration is no longer used anywhere in the app.
 
 The other photos in `assets/img/` predate this pass and came with the project; their sources are not recorded here.
 
