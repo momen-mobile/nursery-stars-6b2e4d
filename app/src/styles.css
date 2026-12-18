@@ -1838,3 +1838,62 @@ body {
   inset-inline-start: clamp(12px, 3vmin, 26px);
   inset-inline-end: auto;
 }
+
+/* مشغل الفيديو الداخلي */
+.player-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 130;
+  background: rgba(24, 15, 6, 0.86);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+.player-sheet {
+  position: relative;
+  width: min(100%, 1000px);
+  background: #140d06;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+.player-sheet.vertical { width: min(100%, 430px); }
+.player-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+.player-frame.vertical { aspect-ratio: 9 / 16; max-height: 80vh; }
+.player-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.player-close {
+  margin-inline-start: auto;
+  border: 0;
+  border-radius: 999px;
+  padding: 9px 16px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 800;
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+.player-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  color: #fff;
+  background: #140d06;
+}
+.player-title { font-weight: 800; font-size: 15px; line-height: 1.35; }
+.player-missing { padding: 40px 20px; color: #fff; text-align: center; font-weight: 700; }

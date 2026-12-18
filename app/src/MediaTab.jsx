@@ -1,22 +1,82 @@
-import React, { useRef, useState } from "react";
-import { motion } from "framer-motion";
-import { SOCIAL_SECTIONS, CLAY_SECTIONS, PLATFORMS, findByCode } from "./media.js";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { SOCIAL_SECTIONS, CLAY_SECTIONS, PLATFORMS } from "./media.js";
 import { sfx, unlockAudio } from "./audio.js";
 import { NavIcon } from "./NavIcons.jsx";
 import { FullScreenButton } from "./FullScreen.jsx";
 
-/* فتح اللينك في تاب جديد: كل لينكات فيسبوك وإنستجرام وتيك توك بتتفتح برة التطبيق */
-function openLink(url) {
-  try {
-    window.open(url, "_blank", "noopener,noreferrer");
-  } catch (e) {
-    location.href = url;
-  }
-}
-
 const clean = (v) => String(v || "").toUpperCase().replace(/[^0-9A-Z]/g, "").slice(0, 4);
 
-function CodeBox() {
+/* كل فيديو بيتفتح جوه التطبيق نفسه — مفيش أي حاجة بتطلع برة ولا بتفتح تطبيق يوتيوب */
+function ytId(url) {
+  const m = String(url).match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{6,})/);
+  return m ? m[1] : "";
+}
+
+function ttId(url) {
+  const m = String(url).match(/\/video\/(\d+)/);
+  return m ? m[1] : "";
+}
+
+function embedOf(item) {
+  if (!item) return "";
+  if (item.p === "yt") {
+    const id = ytId(item.u);
+    if (!id) return "";
+    return `https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1&playsinline=1&iv_load_policy=3`;
+  }
+  if (item.p === "tt") {
+    const id = ttId(item.u);
+    if (!id) return "";
+    return `https://www.tiktok.com/embed/v2/${id}`;
+  }
+  return "";
+}
+
+function Player({ item, onClose }) {
+  const src = embedOf(item);
+  const vertical = item && item.p === "tt";
+  return (
+    <motion.div
+      className="player-backdrop"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      onClick={onClose}
+    >
+      <motion.div
+        className={"player-sheet" + (vertical ? " vertical" : "")}
+        initial={{ scale: 0.94, y: 16 }}
+        animate={{ scale: 1, y: 0 }}
+        exit={{ scale: 0.96, y: 10 }}
+        onClick={(e) => e.stopPropagation()}
+      >
+        {src ? (
+          <div className={"player-frame" + (vertical ? " vertical" : "")}>
+            <iframe
+              src={src}
+              title={item.t || "فيديو"}
+              allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+              allowFullScreen
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
+          </div>
+        ) : (
+          <div className="player-missing">الفيديو ده مش راضي يفتح دلوقتي. جرّب كارت تاني.</div>
+        )}
+        <div className="player-bar">
+          {item && <span className="player-title">{item.t}</span>}
+          {item && <span className="code-chip">{item.c}</span>}
+          <button className="player-close" onClick={onClose} aria-label="قفل الفيديو">
+            ✕ قفل
+          </button>
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+}
+
+function CodeBox({ onOpen, lookup }) {
   const [code, setCode] = useState("");
   const [msg, setMsg] = useState("");
   const inputRef = useRef(null);
@@ -27,15 +87,15 @@ function CodeBox() {
       setMsg("اكتب أربع حروف");
       return;
     }
-    const hit = findByCode(value);
+    const hit = lookup.get(value);
     if (!hit) {
       setMsg("الكود ده مش موجود. بص على الكارت تاني واكتب الأربع حروف اللي عليه.");
       return;
     }
     setMsg("");
     sfx.tap();
-    openLink(hit.u);
     setCode("");
+    onOpen(hit);
     if (inputRef.current) inputRef.current.focus();
   };
 
@@ -80,20 +140,18 @@ function CodeBox() {
         </motion.button>
       </div>
       <p className={"code-hint" + (msg ? " code-err" : "")}>
-        {msg || "الكود مكتوب على كل كارت. اكتبه هنا ويفتح على التلفزيون."}
+        {msg || "الكود مكتوب على كل كارت. اكتبه هنا ويفتح جوه التطبيق."}
       </p>
     </div>
   );
 }
 
-function Card({ item, index }) {
+function Card({ item, index, onPlay }) {
   const pf = PLATFORMS[item.p] || { label: item.p };
   return (
-    <motion.a
+    <motion.button
+      type="button"
       className="media-card"
-      href={item.u}
-      target="_blank"
-      rel="noopener noreferrer"
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: Math.min(0.03 * index, 0.4), type: "spring", stiffness: 420, damping: 26 }}
@@ -101,6 +159,7 @@ function Card({ item, index }) {
       onClick={() => {
         unlockAudio();
         sfx.tap();
+        onPlay(item);
       }}
     >
       <span className="media-top">
@@ -111,13 +170,42 @@ function Card({ item, index }) {
       <span className="media-desc">{item.d}</span>
       <span className="media-needs">{item.n}</span>
       <span className="media-acct">{item.a}</span>
-    </motion.a>
+    </motion.button>
   );
 }
 
 export default function MediaTab({ kind, onExit }) {
   const clay = kind === "clay";
-  const sections = clay ? CLAY_SECTIONS : SOCIAL_SECTIONS;
+  // يوتيوب بس: هو الوحيد اللي بيتشغّل جوه التطبيق. تيك توك بيفتح شاشة «Watch now»
+  // بتطلع برة التطبيق، فمش بنعرضه.
+  const sections = useMemo(() => {
+    const src = clay ? CLAY_SECTIONS : SOCIAL_SECTIONS;
+    return src
+      .map((s) => ({
+        ...s,
+        topics: s.topics
+          .map((tp) => ({ ...tp, items: tp.items.filter((it) => it.p === "yt") }))
+          .filter((tp) => tp.items.length > 0),
+      }))
+      .filter((s) => s.topics.length > 0);
+  }, [clay]);
+
+  const lookup = useMemo(() => {
+    const m = new Map();
+    sections.forEach((s) => s.topics.forEach((tp) => tp.items.forEach((it) => m.set(it.c, it))));
+    return m;
+  }, [sections]);
+
+  // لينك مباشر لفيديو معين: ?tab=social&code=5TVM
+  useEffect(() => {
+    try {
+      const c = new URLSearchParams(location.search).get("code");
+      if (!c) return;
+      const hit = lookup.get(clean(c));
+      if (hit) setPlaying(hit);
+    } catch (e) {}
+  }, [lookup]);
+  const [playing, setPlaying] = useState(null);
 
   return (
     <motion.section className="screen tabpage-wrap screen-in" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
@@ -140,10 +228,10 @@ export default function MediaTab({ kind, onExit }) {
         <p className="hint">
           {clay
             ? "فيديوهات صلصال عربي — فوم أو صلصال عادي أو طين. افتح الفيديو وجرّبه بإيدك مع تميم."
-            : "فيديوهات أنشطة مونتيسوري وحسية وحركية من حسابات عربية. الكارت بيفتح الفيديو برة التطبيق."}
+            : "فيديوهات أنشطة مونتيسوري وحسية وحركية من حسابات عربية. الفيديو بيفتح جوه التطبيق."}
         </p>
 
-        <CodeBox />
+        <CodeBox onOpen={setPlaying} lookup={lookup} />
 
         {sections.map((s) => (
           <section key={s.id} className="media-section">
@@ -152,33 +240,12 @@ export default function MediaTab({ kind, onExit }) {
               <p className="hint">{s.blurb}</p>
             </div>
 
-            {s.tags.length > 0 && (
-              <div className="tag-row">
-                {s.tags.map((t) => (
-                  <a
-                    key={t.p + t.tag}
-                    className={"tag-chip tag-" + t.p}
-                    href={t.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => {
-                      unlockAudio();
-                      sfx.tap();
-                    }}
-                  >
-                    <span className="tag-pf">{(PLATFORMS[t.p] || {}).label || t.p}</span>
-                    <span className="tag-name">#{t.tag}</span>
-                  </a>
-                ))}
-              </div>
-            )}
-
             {s.topics.map((tp) => (
               <div key={tp.k} className="media-topic">
                 <h4 className="media-topic-title">{tp.k}</h4>
                 <div className="media-grid">
                   {tp.items.map((it, i) => (
-                    <Card key={it.c} item={it} index={i} />
+                    <Card key={it.c} item={it} index={i} onPlay={setPlaying} />
                   ))}
                 </div>
               </div>
@@ -187,10 +254,14 @@ export default function MediaTab({ kind, onExit }) {
         ))}
 
         <p className="hint media-foot">
-          الأكواد دي ثابتة، واللينكات ممكن تقف لو صاحب الفيديو مسحه. لو لينك وقف، استخدم أزرار الهاشتاج فوق — دي
-          بتفتح بحث المنصة نفسه وبتجيب فيديوهات جديدة على طول.
+          الأكواد دي ثابتة. كل الفيديوهات بتتفتح جوه التطبيق ومش بتطلعك برة. لو كارت مش راضي يفتح، صاحب الفيديو
+          يكون مسحه — استخدم كارت تاني في نفس الموضوع.
         </p>
       </div>
+
+      <AnimatePresence>
+        {playing && <Player item={playing} onClose={() => setPlaying(null)} />}
+      </AnimatePresence>
     </motion.section>
   );
 }
