@@ -13,6 +13,7 @@ import Ill, { VisualModeContext } from "./Ill.jsx";
 import ParentModal from "./ParentModal.jsx";
 import { FullScreenButton } from "./FullScreen.jsx";
 import { loadSettings, saveSettings, recordStat } from "./settings.js";
+import { t, setLang } from "./i18n.js";
 
 const STORE = "tamim-stars-v2";
 const loadStars = () => {
@@ -82,12 +83,12 @@ const pop = {
 function TopBar({ onHome, onRepeat, showRepeat, title }) {
   return (
     <div className="topbar">
-      <motion.button className="icon" whileTap={{ scale: 0.9 }} onClick={onHome} aria-label="رجوع">
+      <motion.button className="icon" whileTap={{ scale: 0.9 }} onClick={onHome} aria-label={t("رجوع")}>
         <NavIcon name="back" size={22} />
       </motion.button>
       {title ? <span className="topbar-title">{title}</span> : null}
       {showRepeat ? (
-        <motion.button className="icon" whileTap={{ scale: 0.9 }} onClick={onRepeat} aria-label="اسمع تاني">
+        <motion.button className="icon" whileTap={{ scale: 0.9 }} onClick={onRepeat} aria-label={t("اسمع تاني")}>
           <NavIcon name="speaker" size={24} />
         </motion.button>
       ) : (
@@ -101,7 +102,7 @@ function Stars({ n }) {
   if (n <= 0) return null;
   const shown = Math.min(n, 12);
   return (
-    <div className="stars" aria-label={`${n} نجمة`}>
+    <div className="stars" aria-label={t("{x} نجمة", { x: n })}>
       {"⭐".repeat(shown)}
       {n > shown ? <span className="stars-more"> +{n - shown}</span> : null}
     </div>
@@ -399,6 +400,16 @@ export default function App() {
     setSfxEnabled(settings.sfxEnabled);
   }, [settings.sfxEnabled]);
 
+  // نفس فتحة الاختبار اللي كانت موجودة (window.__app)، بقت بتشوف السؤال الحالي واللغة
+  useEffect(() => {
+    window.__app = { clipsInfo, audioState, q, screen, language: settings.language };
+  }, [q, screen, settings.language]);
+
+  // اللغة: بتتظبط على الصفحة نفسها (dir/lang) وبتسري على الشجرة كلها
+  useEffect(() => {
+    setLang(settings.language);
+  }, [settings.language]);
+
   const updateSettings = (next) => {
     setSettings(next);
     saveSettings(next);
@@ -496,9 +507,9 @@ export default function App() {
     } catch (e) {}
     setScreen("win");
     if (topic) {
-      say("praise_5", `شاطر يا ${CONFIG.childName}! خلصت تمرين ${topic.label}`);
+      say("praise_5", t("شاطر يا {x}! خلصت تمرين {y}", { x: t(CONFIG.childName), y: t(topic.label) }));
     } else {
-      say("levelend_" + level, `شاطر يا ${CONFIG.childName}! خلصت ${LEVEL_NAMES[level]}`);
+      say("levelend_" + level, t("شاطر يا {x}! خلصت {y}", { x: t(CONFIG.childName), y: t(LEVEL_NAMES[level]) }));
     }
     sfx.win();
   }, [level, stars, topic]);
@@ -589,13 +600,13 @@ export default function App() {
                   sfx.tap();
                   setParentOpen(true);
                 }}
-                aria-label="ركن ولي الأمر"
-                title="ركن ولي الأمر"
+                aria-label={t("ركن ولي الأمر")}
+                title={t("ركن ولي الأمر")}
               >
                 <NavIcon name="settings" size={24} />
               </button>
               <FullScreenButton />
-              <h1 className="title">يلا نتعلم</h1>
+              <h1 className="title">{t("يلا نتعلم")}</h1>
               <motion.button
                 className="photo"
                 whileTap={{ scale: 0.96 }}
@@ -604,7 +615,7 @@ export default function App() {
                   say("greet", CONFIG.greeting);
                   setScreen("levels");
                 }}
-                aria-label="صورة"
+                aria-label={t("صورة")}
               >
                 <img
                   src={photoSrc}
@@ -624,7 +635,7 @@ export default function App() {
                   setScreen("levels");
                 }}
               >
-                {CONFIG.greeting}
+                {t(CONFIG.greeting)}
               </motion.button>
               <Stars n={totalStars} />
               <div className="home-grid">
@@ -651,8 +662,8 @@ export default function App() {
                     }}
                   >
                     <span className="home-tile-icon"><NavIcon name={c.icon} size={34} /></span>
-                    <span className="home-tile-title">{c.label}</span>
-                    <span className="home-tile-sub">{c.sub}</span>
+                    <span className="home-tile-title">{t(c.label)}</span>
+                    <span className="home-tile-sub">{t(c.sub)}</span>
                   </motion.button>
                 ))}
               </div>
@@ -678,7 +689,7 @@ export default function App() {
                     setLevelsView("levels");
                   }}
                 >
-                  المستويات (١–٦)
+                  {t("المستويات (١–٦)")}
                 </button>
                 <button
                   role="tab"
@@ -689,7 +700,7 @@ export default function App() {
                     setLevelsView("topics");
                   }}
                 >
-                  تمرين حسب الموضوع
+                  {t("تمرين حسب الموضوع")}
                 </button>
               </div>
 
@@ -715,34 +726,34 @@ export default function App() {
                         <span className="level-hint">{LEVEL_HINTS[n]}</span>
                       </span>
                       <span className="level-stars">
-                        {stars[n] ? "⭐".repeat(Math.min(stars[n], 5)) : "لسه"}
+                        {stars[n] ? "⭐".repeat(Math.min(stars[n], 5)) : t("لسه")}
                       </span>
                     </motion.button>
                   ))}
                 </div>
               ) : (
                 <div className="topics-grid">
-                  {TOPIC_MODES.map((t, i) => (
+                  {TOPIC_MODES.map((tp, i) => (
                     <motion.button
-                      key={t.id}
+                      key={tp.id}
                       custom={i}
                       variants={pop}
                       initial="hidden"
                       animate="show"
                       whileTap={{ scale: 0.95 }}
                       className="topic-card"
-                      style={{ "--topic-color": t.color }}
+                      style={{ "--topic-color": tp.color }}
                       onClick={() => {
                         sfx.tap();
-                        startTopic(t);
+                        startTopic(tp);
                       }}
                     >
                       <span className="topic-pic">
-                        <Ill e={t.icon} img={t.img} />
+                        <Ill e={tp.icon} img={tp.img} />
                       </span>
-                      <span className="topic-label">{t.label}</span>
-                      {stars[`topic_${t.id}`] ? (
-                        <span className="topic-stars">{"⭐".repeat(Math.min(stars[`topic_${t.id}`], 5))}</span>
+                      <span className="topic-label">{t(tp.label)}</span>
+                      {stars[`topic_${tp.id}`] ? (
+                        <span className="topic-stars">{"⭐".repeat(Math.min(stars[`topic_${tp.id}`], 5))}</span>
                       ) : null}
                     </motion.button>
                   ))}
@@ -759,7 +770,7 @@ export default function App() {
                   stopAll();
                   setScreen("levels");
                 }}
-                title={topic ? topic.label : LEVEL_NAMES[level]}
+                title={t(topic ? topic.label : LEVEL_NAMES[level])}
                 showRepeat
                 onRepeat={() => {
                   if (q.storyKeys) playSequence(q.storyKeys, () => say(q.key, q.prompt));
@@ -794,7 +805,7 @@ export default function App() {
                     <span key={i} className="story-line">{l}</span>
                   ))}
                   <motion.button className="story-btn" whileTap={{ scale: 0.95 }} onClick={() => playSequence(q.storyKeys)}>
-                    🔊 اسمع القصة
+                    {t("🔊 اسمع القصة")}
                   </motion.button>
                 </div>
               )}
@@ -859,14 +870,17 @@ export default function App() {
                 transition={{ type: "spring", stiffness: 320, damping: 22 }}
               >
                 <div className="win-star"><Ill e="⭐" forceIcon /></div>
-                <h2 className="h2">شاطر يا {CONFIG.childName}!</h2>
+                <h2 className="h2">{t("شاطر يا {x}!", { x: t(CONFIG.childName) })}</h2>
                 <p className="win-sub">
-                  خلصت {topic ? `تمرين ${topic.label}` : LEVEL_NAMES[level]} وخدت نجمة. عندك {totalStars} نجمة
+                  {t("خلصت {x} وخدت نجمة. عندك {n} نجمة", {
+                    x: topic ? t("تمرين {x}", { x: t(topic.label) }) : t(LEVEL_NAMES[level]),
+                    n: totalStars,
+                  })}
                 </p>
                 <div className="win-actions">
                   {!topic && level < 6 && (
                     <motion.button className="cta" whileTap={{ scale: 0.95 }} onClick={() => startLevel(level + 1)}>
-                      المستوى اللي بعده
+                      {t("المستوى اللي بعده")}
                     </motion.button>
                   )}
                   <motion.button
@@ -874,10 +888,10 @@ export default function App() {
                     whileTap={{ scale: 0.95 }}
                     onClick={() => (topic ? startTopic(topic) : startLevel(level))}
                   >
-                    تاني
+                    {t("تاني")}
                   </motion.button>
                   <motion.button className="cta ghost-cta" whileTap={{ scale: 0.95 }} onClick={() => setScreen("levels")}>
-                    {topic ? "المواضيع" : "المستويات"}
+                    {t(topic ? "المواضيع" : "المستويات")}
                   </motion.button>
                 </div>
               </motion.div>

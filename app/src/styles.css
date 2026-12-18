@@ -1852,20 +1852,25 @@ body {
 }
 .player-sheet {
   position: relative;
-  width: min(100%, 1000px);
+  /* الارتفاع كمان: في الموبايل بالعرض (لاندسكيب) الإطار 16:9 بيبقى أطول من الشاشة */
+  width: min(100%, 1000px, calc((100vh - 96px) * 16 / 9));
+  width: min(100%, 1000px, calc((100dvh - 96px) * 16 / 9));
   background: #140d06;
   border-radius: 20px;
   overflow: hidden;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
 }
-.player-sheet.vertical { width: min(100%, 430px); }
+.player-sheet.vertical {
+  width: min(100%, 430px, calc((100vh - 96px) * 9 / 16));
+  width: min(100%, 430px, calc((100dvh - 96px) * 9 / 16));
+}
 .player-frame {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
   background: #000;
 }
-.player-frame.vertical { aspect-ratio: 9 / 16; max-height: 80vh; }
+.player-frame.vertical { aspect-ratio: 9 / 16; max-height: min(80vh, calc(100dvh - 96px)); }
 .player-frame iframe {
   position: absolute;
   inset: 0;
@@ -1897,3 +1902,66 @@ body {
 }
 .player-title { font-weight: 800; font-size: 15px; line-height: 1.35; }
 .player-missing { padding: 40px 20px; color: #fff; text-align: center; font-weight: 700; }
+
+/* ===== اختيار اللغة في ركن ولي الأمر ===== */
+.lang-pick {
+  display: flex;
+  gap: 10px;
+  margin: 6px 0 4px;
+}
+.lang-btn {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 8px;
+  border-radius: 16px;
+  border: 2.5px solid var(--card-line);
+  background: #fff;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.lang-btn.on {
+  border-color: #f0a03c;
+  background: #fff3e0;
+  box-shadow: 0 0 0 3px #ffe0b2 inset;
+}
+.lang-mark {
+  display: inline-grid;
+  place-items: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: #f6e7cf;
+  font-size: 14px;
+  font-weight: 800;
+}
+.lang-btn.on .lang-mark {
+  background: #f0a03c;
+  color: #fff;
+}
+.lang-name {
+  white-space: nowrap;
+}
+
+/* ===== الإنجليزي: سهم الرجوع يتقلب، وأسماء التابات تبقى أصغر شوية ===== */
+[dir="ltr"] .nav-back { transform: scaleX(-1); }
+
+[dir="ltr"] .bnav-label {
+  font-size: clamp(9px, 2.05vmin, 12px);
+  letter-spacing: -0.2px;
+}
+
+/* الإنجليزي أطول من العربي: شوية مساحة زيادة للتابات على الموبايل */
+[dir="ltr"] .bottom-nav {
+  inset-inline: 6px;
+  gap: 2px;
+}
+
+/* صفوف شبكة الرئيسية تبدأ من فوق بدل ما تتمطط على طول الشاشة */
+.home-grid { align-content: start; }

@@ -5,6 +5,7 @@ import {
   NUM_WORDS, EN_COLORS, EN_NUMBERS, EN_OBJECTS, FACES, USE_OBJECTS, PERSONAL,
   SAY_IT, PREPOSITIONS, STORIES, MATCH_ASKS, MATCH_DONE, JOBS, WEATHER_ITEMS, BODY_PARTS,
 } from "./content.js";
+import { t as tr, isEn } from "./i18n.js";
 
 function rnd(n) {
   return Math.floor(Math.random() * n);
@@ -55,13 +56,13 @@ function indexOfId(list, id) {
     var t = pick(COLORS);
     var others = sampleExcept(COLORS, n - 1, [t]);
     var opts = [t].concat(others).map(function (c) {
-      return { id: "c-" + c.id, kind: "swatch", hex: c.hex, label: c.name };
+      return { id: "c-" + c.id, kind: "swatch", hex: c.hex, label: tr(c.name) };
     });
     return {
       type: "color",
       key: "q_color_" + t.id,
-      prompt: "دوس على اللون " + t.name,
-      speak: "دوس على اللون " + t.name,
+      prompt: tr("دوس على اللون {x}", { x: tr(t.name) }),
+      speak: tr("دوس على اللون {x}", { x: tr(t.name) }),
       answerId: "c-" + t.id,
       options: opts,
     };
@@ -72,13 +73,13 @@ function indexOfId(list, id) {
     var t = pick(SHAPES);
     var others = sampleExcept(SHAPES, n - 1, [t]);
     var opts = [t].concat(others).map(function (s) {
-      return { id: "sh-" + s.id, kind: "shape", shape: s.id, label: s.name };
+      return { id: "sh-" + s.id, kind: "shape", shape: s.id, label: tr(s.name) };
     });
     return {
       type: "shape",
       key: "q_shape_" + t.id,
-      prompt: "دوس على ال" + t.name,
-      speak: "دوس على ال" + t.name,
+      prompt: tr("دوس على ال{x}", { x: tr(t.name) }),
+      speak: tr("دوس على ال{x}", { x: tr(t.name) }),
       answerId: "sh-" + t.id,
       options: opts,
     };
@@ -89,13 +90,13 @@ function indexOfId(list, id) {
     var a = pick(ANIMALS);
     var others = sampleExcept(ANIMALS, n - 1, [a]);
     var opts = [a].concat(others).map(function (x) {
-      return { id: "an-" + x.id, kind: "emoji", emoji: x.emoji, label: x.name };
+      return { id: "an-" + x.id, kind: "emoji", emoji: x.emoji, label: tr(x.name) };
     });
     return {
       type: "animalSound",
       key: "q_asound_" + a.id,
-      prompt: 'مين اللي بيقول "' + a.sound + '"؟',
-      speak: "مين اللي بيقول " + a.sound,
+      prompt: tr('مين اللي بيقول "{x}"؟', { x: tr(a.sound) }),
+      speak: tr('مين اللي بيقول "{x}"؟', { x: tr(a.sound) }),
       answerId: "an-" + a.id,
       options: opts,
     };
@@ -106,13 +107,13 @@ function indexOfId(list, id) {
     var a = pick(ANIMALS);
     var others = sampleExcept(ANIMALS, n - 1, [a]);
     var opts = [a].concat(others).map(function (x) {
-      return { id: "an-" + x.id, kind: "emoji", emoji: x.emoji, label: x.name };
+      return { id: "an-" + x.id, kind: "emoji", emoji: x.emoji, label: tr(x.name) };
     });
     return {
       type: "animalName",
       key: "q_aname_" + a.id,
-      prompt: "فين " + a.name + "؟",
-      speak: "فين " + a.name,
+      prompt: tr("فين {x}؟", { x: tr(a.name) }),
+      speak: tr("فين {x}؟", { x: tr(a.name) }),
       answerId: "an-" + a.id,
       options: opts,
     };
@@ -123,13 +124,13 @@ function indexOfId(list, id) {
     var t = pick(SAME_POOL);
     var others = sampleExcept(SAME_POOL, n - 1, [t]);
     var opts = [t].concat(others).map(function (x, i) {
-      return { id: "sm-" + i, kind: "emoji", emoji: x.emoji, label: x.name };
+      return { id: "sm-" + i, kind: "emoji", emoji: x.emoji, label: tr(x.name) };
     });
     return {
       type: "same",
       key: "q_same",
-      prompt: "دوس على الحاجة اللي زي دي",
-      speak: "دوس على الحاجة اللي زي دي",
+      prompt: tr("دوس على الحاجة اللي زي دي"),
+      speak: tr("دوس على الحاجة اللي زي دي"),
       answerId: "sm-0",
       options: opts,
       board: { kind: "items", emoji: t.emoji, n: 1, big: true },
@@ -146,14 +147,14 @@ function indexOfId(list, id) {
     var inside = sampleExcept(cat.items, n - 1, []);
     var outsider = pick(otherCat.items);
     var opts = inside.map(function (x, i) {
-      return { id: "od-" + i, kind: "emoji", emoji: x.emoji, label: x.name };
+      return { id: "od-" + i, kind: "emoji", emoji: x.emoji, label: tr(x.name) };
     });
-    opts.push({ id: "od-out", kind: "emoji", emoji: outsider.emoji, label: outsider.name });
+    opts.push({ id: "od-out", kind: "emoji", emoji: outsider.emoji, label: tr(outsider.name) });
     return {
       type: "oddOne",
       key: "q_odd",
-      prompt: "مين اللي مش زي التانيين؟",
-      speak: "مين اللي مش زي التانيين",
+      prompt: tr("مين اللي مش زي التانيين؟"),
+      speak: tr("مين اللي مش زي التانيين؟"),
       answerId: "od-out",
       options: opts,
     };
@@ -171,13 +172,13 @@ function indexOfId(list, id) {
         return x.b;
       });
     var opts = [p.b].concat(distract).map(function (x, i) {
-      return { id: "rl-" + i, kind: "emoji", emoji: x.emoji, label: x.name };
+      return { id: "rl-" + i, kind: "emoji", emoji: x.emoji, label: tr(x.name) };
     });
     return {
       type: "related",
       key: "q_related_" + pad2(RELATED.indexOf(p) + 1),
-      prompt: "إيه اللي بيروح مع " + p.a.name + "؟",
-      speak: "إيه اللي بيروح مع " + p.a.name,
+      prompt: tr("إيه اللي بيروح مع {x}؟", { x: tr(p.a.name) }),
+      speak: tr("إيه اللي بيروح مع {x}؟", { x: tr(p.a.name) }),
       answerId: "rl-0",
       options: opts,
       board: { kind: "items", emoji: p.a.emoji, n: 1, big: true },
@@ -187,25 +188,25 @@ function indexOfId(list, id) {
   function genOpposite(level) {
     if (Math.random() < 0.22) {
       var askHot = Math.random() < 0.5;
-      var hot = { id: "op-hot", kind: "emoji", emoji: HOT_COLD.a.emoji, label: HOT_COLD.a.label };
-      var cold = { id: "op-cold", kind: "emoji", emoji: HOT_COLD.b.emoji, label: HOT_COLD.b.label };
+      var hot = { id: "op-hot", kind: "emoji", emoji: HOT_COLD.a.emoji, label: tr(HOT_COLD.a.label) };
+      var cold = { id: "op-cold", kind: "emoji", emoji: HOT_COLD.b.emoji, label: tr(HOT_COLD.b.label) };
       return {
         type: "opposite",
         key: askHot ? "q_hot" : "q_cold",
-        prompt: "مين " + (askHot ? "السخن" : "البارد") + "؟",
-        speak: "مين " + (askHot ? "السخن" : "البارد"),
+        prompt: tr("مين {x}؟", { x: tr(askHot ? "السخن" : "البارد") }),
+        speak: tr("مين {x}؟", { x: tr(askHot ? "السخن" : "البارد") }),
         answerId: askHot ? "op-hot" : "op-cold",
         options: [hot, cold],
       };
     }
     var p = pick(OPPOSITE_PAIRS);
-    var a = { id: "op-a", kind: "size", w: p.a.w, h: p.a.h, color: p.a.color, label: p.a.label };
-    var b = { id: "op-b", kind: "size", w: p.b.w, h: p.b.h, color: p.b.color, label: p.b.label };
+    var a = { id: "op-a", kind: "size", w: p.a.w, h: p.a.h, color: p.a.color, label: tr(p.a.label) };
+    var b = { id: "op-b", kind: "size", w: p.b.w, h: p.b.h, color: p.b.color, label: tr(p.b.label) };
     return {
       type: "opposite",
       key: "q_opp_" + p.id,
-      prompt: "مين " + p.ask + "؟",
-      speak: "مين " + p.ask,
+      prompt: tr("مين {x}؟", { x: tr(p.ask) }),
+      speak: tr("مين {x}؟", { x: tr(p.ask) }),
       answerId: p.a.label === p.ask ? "op-a" : "op-b",
       options: [a, b],
     };
@@ -222,8 +223,8 @@ function indexOfId(list, id) {
     return {
       type: "count",
       key: "q_count_" + pad2(COUNT_ITEMS.indexOf(item) + 1),
-      prompt: "كام " + item.one + "؟",
-      speak: "كام " + item.one,
+      prompt: tr("كام {x}؟", { x: tr(item.one), pl: item.enPl }),
+      speak: tr("كام {x}؟", { x: tr(item.one), pl: item.enPl }),
       answerId: "n-" + n,
       options: opts,
       board: { kind: "items", emoji: item.emoji, n: n },
@@ -240,8 +241,8 @@ function indexOfId(list, id) {
     return {
       type: "numberName",
       key: "q_num_" + n,
-      prompt: "دوس على رقم " + NUM_WORDS[n],
-      speak: "دوس على رقم " + NUM_WORDS[n],
+      prompt: tr("دوس على رقم {x}", { x: tr(NUM_WORDS[n]) }),
+      speak: tr("دوس على رقم {x}", { x: tr(NUM_WORDS[n]) }),
       answerId: "nn-" + n,
       options: opts,
     };
@@ -253,13 +254,13 @@ function indexOfId(list, id) {
     var t = pick(pool);
     var others = sampleExcept(pool, CONFIG.levels[level].options - 1, [t]);
     var opts = [t].concat(others).map(function (x, i) {
-      return { id: "ar-" + i, kind: "glyph", text: x.l, label: x.n };
+      return { id: "ar-" + i, kind: "glyph", text: x.l, label: tr(x.n) };
     });
     return {
       type: "arabicLetter",
       key: "q_arletter_" + pad2(ARABIC_LETTERS.indexOf(t) + 1),
-      prompt: "فين حرف " + t.n + "؟",
-      speak: "فين حرف " + t.n,
+      prompt: tr("فين حرف {x}؟", { x: tr(t.n) }),
+      speak: tr("فين حرف {x}؟", { x: tr(t.n) }),
       answerId: "ar-0",
       options: opts,
     };
@@ -271,13 +272,13 @@ function indexOfId(list, id) {
     var t = pick(pool);
     var others = sampleExcept(pool, CONFIG.levels[level].options - 1, [t]);
     var opts = [t].concat(others).map(function (x, i) {
-      return { id: "en-" + i, kind: "glyph", text: x.l, latin: true, label: x.n };
+      return { id: "en-" + i, kind: "glyph", text: x.l, latin: true, label: isEn() ? x.l : x.n };
     });
     return {
       type: "englishLetter",
       key: "q_enletter_" + String(t.l).toLowerCase(),
-      prompt: "دوس على حرف " + t.l,
-      speak: "فين حرف " + t.n,
+      prompt: tr("دوس على حرف {x}", { x: t.l }),
+      speak: tr("فين حرف {x}؟", { x: tr(t.n) }),
       answerId: "en-0",
       options: opts,
     };
@@ -297,13 +298,13 @@ function indexOfId(list, id) {
       return x.l === w.l;
     })[0];
     var opts = [target].concat(others).map(function (x, i) {
-      return { id: "fl-" + i, kind: "glyph", text: x.l, label: x.n };
+      return { id: "fl-" + i, kind: "glyph", text: x.l, label: tr(x.n) };
     });
     return {
       type: "firstLetter",
       key: "q_firstletter_" + pad2(FIRST_LETTER_WORDS.indexOf(w) + 1),
-      prompt: "إيه أول حرف في كلمة " + w.w + "؟",
-      speak: "إيه أول حرف في كلمة " + w.w,
+      prompt: tr("إيه أول حرف في كلمة {x}؟", { x: w.w }),
+      speak: tr("إيه أول حرف في كلمة {x}؟", { x: w.w }),
       answerId: "fl-0",
       options: opts,
     };
@@ -321,8 +322,8 @@ function indexOfId(list, id) {
     return {
       type: "moreLess",
       key: askMore ? "q_more" : "q_less",
-      prompt: askMore ? "مين فيهم أكتر؟" : "مين فيهم أقل؟",
-      speak: askMore ? "مين فيهم أكتر" : "مين فيهم أقل",
+      prompt: askMore ? tr("مين فيهم أكتر؟") : tr("مين فيهم أقل؟"),
+      speak: askMore ? tr("مين فيهم أكتر؟") : tr("مين فيهم أقل؟"),
       answerId: answerId,
       options: [
         { id: "A", kind: "group", emoji: item.emoji, n: a, label: String(a) },
@@ -336,7 +337,7 @@ function indexOfId(list, id) {
     var t = pick(EN_COLORS);
     var others = sampleExcept(EN_COLORS, n - 1, [t]);
     var opts = [t].concat(others).map(function (c) {
-      return { id: "ec-" + c.id, kind: "swatch", hex: c.hex, label: c.name };
+      return { id: "ec-" + c.id, kind: "swatch", hex: c.hex, label: tr(c.name) };
     });
     return {
       type: "enColor",
@@ -352,7 +353,7 @@ function indexOfId(list, id) {
     var a = pick(ANIMALS);
     var others = sampleExcept(ANIMALS, n - 1, [a]);
     var opts = [a].concat(others).map(function (x) {
-      return { id: "ea-" + x.id, kind: "emoji", emoji: x.emoji, label: x.name };
+      return { id: "ea-" + x.id, kind: "emoji", emoji: x.emoji, label: tr(x.name) };
     });
     return {
       type: "enAnimal",
@@ -368,7 +369,7 @@ function indexOfId(list, id) {
     var t = pick(EN_OBJECTS);
     var others = sampleExcept(EN_OBJECTS, n - 1, [t]);
     var opts = [t].concat(others).map(function (x) {
-      return { id: "eo-" + x.id, kind: "emoji", emoji: x.emoji, label: x.name };
+      return { id: "eo-" + x.id, kind: "emoji", emoji: x.emoji, label: tr(x.name) };
     });
     return {
       type: "enObject",
@@ -418,12 +419,12 @@ function indexOfId(list, id) {
     var t = pick(FACES);
     var others = sampleExcept(FACES, n - 1, [t]);
     var opts = [t].concat(others).map(function (f) {
-      return { id: "fc-" + f.id, kind: "emoji", emoji: f.emoji, label: f.name };
+      return { id: "fc-" + f.id, kind: "emoji", emoji: f.emoji, label: tr(f.name) };
     });
     return {
       type: "face",
       key: "q_face_" + t.id,
-      prompt: "مين " + t.name + "؟",
+      prompt: tr("مين {x}؟", { x: tr(t.name) }),
       answerId: "fc-" + t.id,
       options: opts,
     };
@@ -440,13 +441,13 @@ function indexOfId(list, id) {
           })
         );
     var opts = [
-      { id: "yn-yes", kind: "emoji", emoji: "✅", label: "أيوه" },
-      { id: "yn-no", kind: "emoji", emoji: "❌", label: "لأ" },
+      { id: "yn-yes", kind: "emoji", emoji: "✅", label: tr("أيوه") },
+      { id: "yn-no", kind: "emoji", emoji: "❌", label: tr("لأ") },
     ];
     return {
       type: "yesNo",
       key: "q_yn_" + pad2(SAME_POOL.indexOf(a) + 1),
-      prompt: "ده " + a.name + "؟",
+      prompt: tr("ده {x}؟", { x: tr(a.name) }),
       answerId: same ? "yn-yes" : "yn-no",
       options: opts,
       board: { kind: "items", emoji: shown.emoji, n: 1, big: true },
@@ -458,12 +459,12 @@ function indexOfId(list, id) {
     var t = pick(USE_OBJECTS);
     var others = sampleExcept(USE_OBJECTS, n - 1, [t]);
     var opts = [t].concat(others).map(function (x) {
-      return { id: "us-" + x.id, kind: "emoji", emoji: x.emoji, label: x.name };
+      return { id: "us-" + x.id, kind: "emoji", emoji: x.emoji, label: tr(x.name) };
     });
     return {
       type: "use",
       key: "q_use_" + t.id,
-      prompt: "إيه اللي " + t.use + "؟",
+      prompt: tr("إيه اللي {x}؟", { x: tr(t.use) }),
       answerId: "us-" + t.id,
       options: opts,
     };
@@ -481,12 +482,12 @@ function indexOfId(list, id) {
         return pick(c.items);
       });
     var opts = [inside].concat(distract).map(function (x, i) {
-      return { id: "ct-" + i, kind: "emoji", emoji: x.emoji, label: x.name };
+      return { id: "ct-" + i, kind: "emoji", emoji: x.emoji, label: tr(x.name) };
     });
     return {
       type: "category",
       key: "q_cat_" + cat.id,
-      prompt: "دوس على حاجة من " + cat.label,
+      prompt: tr("دوس على حاجة من {x}", { x: tr(cat.label) }),
       answerId: "ct-0",
       options: opts,
     };
@@ -496,12 +497,12 @@ function indexOfId(list, id) {
     var t = pick(PREPOSITIONS);
     var others = sampleExcept(PREPOSITIONS, CONFIG.levels[level].options - 1, [t]);
     var opts = [t].concat(others).map(function (p) {
-      return { id: "pp-" + p.id, kind: "scene", pos: p.id, label: p.name };
+      return { id: "pp-" + p.id, kind: "scene", pos: p.id, label: tr(p.name) };
     });
     return {
       type: "preposition",
       key: "q_prep_" + t.id,
-      prompt: "فين الكورة اللي " + t.name + "؟",
+      prompt: tr("فين الكورة اللي {x}؟", { x: tr(t.name) }),
       answerId: "pp-" + t.id,
       options: opts,
     };
@@ -517,10 +518,12 @@ function indexOfId(list, id) {
         "story_" + st.id + "_2",
         "story_" + st.id + "_3",
       ],
-      prompt: st.question,
+      prompt: tr(st.question),
       answerId: st.answerId,
-      options: st.options.slice(),
-      board: { kind: "story", lines: st.lines, storyId: st.id },
+      options: st.options.map(function (o) {
+        return o.label ? { ...o, label: tr(o.label) } : o;
+      }),
+      board: { kind: "story", lines: st.lines.map(function (l) { return tr(l); }), storyId: st.id },
     };
   }
 
@@ -529,9 +532,9 @@ function indexOfId(list, id) {
     return {
       type: "sayIt",
       key: it.key,
-      prompt: it.prompt,
+      prompt: tr(it.prompt),
       answerId: "say-ok",
-      options: [{ id: "say-ok", kind: "sayok", label: "قلتها" }],
+      options: [{ id: "say-ok", kind: "sayok", label: tr("قلتها") }],
       board: { kind: "say", emoji: "🗣️" },
     };
   }
@@ -541,9 +544,14 @@ function indexOfId(list, id) {
     return {
       type: "personal",
       key: p.key,
-      prompt: p.prompt,
+      prompt: tr(p.prompt),
       answerId: p.answerId,
-      options: p.options.slice(),
+      options: p.options.map(function (o) {
+        var c = { ...o };
+        if (c.label) c.label = tr(c.label);
+        if (c.text) c.text = tr(c.text);
+        return c;
+      }),
     };
   }
 
@@ -552,7 +560,7 @@ function indexOfId(list, id) {
       type: type,
       match: true,
       key: askKey,
-      prompt: askText,
+      prompt: tr(askText),
       pairs: pairs,
       answerId: "",
       options: [],
@@ -566,8 +574,8 @@ function indexOfId(list, id) {
       .map(function (it, i) {
         return {
           id: "m" + i,
-          left: { kind: "emoji", emoji: it.emoji, label: it.name },
-          right: { kind: "emoji", emoji: it.emoji, label: it.name },
+          left: { kind: "emoji", emoji: it.emoji, label: tr(it.name) },
+          right: { kind: "emoji", emoji: it.emoji, label: tr(it.name) },
         };
       });
     return matchRound("matchSame", "match_same", MATCH_ASKS.same, pairs);
@@ -583,8 +591,8 @@ function indexOfId(list, id) {
       .map(function (it, i) {
         return {
           id: "m" + i,
-          left: { kind: "emoji", emoji: it.emoji, label: it.name },
-          right: { kind: "emoji", emoji: it.emoji, label: it.name, shadow: true },
+          left: { kind: "emoji", emoji: it.emoji, label: tr(it.name) },
+          right: { kind: "emoji", emoji: it.emoji, label: tr(it.name), shadow: true },
         };
       });
     return matchRound("matchShadow", "match_shadow", MATCH_ASKS.shadow, pairs);
@@ -597,8 +605,8 @@ function indexOfId(list, id) {
       .map(function (p, i) {
         return {
           id: "m" + i,
-          left: { kind: "emoji", emoji: p.a.emoji, label: p.a.name },
-          right: { kind: "emoji", emoji: p.b.emoji, label: p.b.name },
+          left: { kind: "emoji", emoji: p.a.emoji, label: tr(p.a.name) },
+          right: { kind: "emoji", emoji: p.b.emoji, label: tr(p.b.name) },
         };
       });
     return matchRound("matchRelated", "match_related", MATCH_ASKS.related, pairs);
@@ -611,8 +619,8 @@ function indexOfId(list, id) {
       .map(function (w, i) {
         return {
           id: "m" + i,
-          left: { kind: "glyph", text: w.l, label: w.w },
-          right: { kind: "emoji", emoji: w.e, label: w.w },
+          left: { kind: "glyph", text: w.l, label: tr(w.w) },
+          right: { kind: "emoji", emoji: w.e, label: tr(w.w) },
           speakKey: "name_w" + pad2(FIRST_LETTER_WORDS.indexOf(w) + 1),
           speakText: w.w,
         };
@@ -647,13 +655,13 @@ function indexOfId(list, id) {
     var j = pick(JOBS);
     var others = sampleExcept(JOBS, n - 1, [j]);
     var opts = [j].concat(others).map(function (x) {
-      return { id: "jb-" + x.id, kind: "emoji", emoji: x.fallbackEmoji, img: x.img, label: x.name };
+      return { id: "jb-" + x.id, kind: "emoji", emoji: x.fallbackEmoji, img: x.img, label: tr(x.name) };
     });
     return {
       type: "jobName",
       key: "q_job_" + j.id,
-      prompt: "فين " + j.name + "؟",
-      speak: "فين " + j.name,
+      prompt: tr("فين {x}؟", { x: tr(j.name) }),
+      speak: tr("فين {x}؟", { x: tr(j.name) }),
       answerId: "jb-" + j.id,
       options: opts,
     };
@@ -664,13 +672,13 @@ function indexOfId(list, id) {
     var j = pick(JOBS);
     var others = sampleExcept(JOBS, n - 1, [j]);
     var opts = [j].concat(others).map(function (x) {
-      return { id: "jr-" + x.id, kind: "emoji", emoji: x.fallbackEmoji, img: x.img, label: x.name };
+      return { id: "jr-" + x.id, kind: "emoji", emoji: x.fallbackEmoji, img: x.img, label: tr(x.name) };
     });
     return {
       type: "jobRole",
       key: "q_jobrole_" + j.id,
-      prompt: "مين اللي " + j.role + "؟",
-      speak: "مين اللي " + j.role,
+      prompt: tr("مين اللي {x}؟", { x: tr(j.role) }),
+      speak: tr("مين اللي {x}؟", { x: tr(j.role) }),
       answerId: "jr-" + j.id,
       options: opts,
     };
@@ -681,13 +689,13 @@ function indexOfId(list, id) {
     var w = pick(WEATHER_ITEMS);
     var others = sampleExcept(WEATHER_ITEMS, n - 1, [w]);
     var opts = [w].concat(others).map(function (x) {
-      return { id: "wt-" + x.id, kind: "emoji", emoji: x.emoji, img: x.img, label: x.name };
+      return { id: "wt-" + x.id, kind: "emoji", emoji: x.emoji, img: x.img, label: tr(x.name) };
     });
     return {
       type: "weather",
       key: "q_weather_" + w.id,
-      prompt: "فين " + w.name + "؟",
-      speak: "فين " + w.name,
+      prompt: tr("فين {x}؟", { x: tr(w.name) }),
+      speak: tr("فين {x}؟", { x: tr(w.name) }),
       answerId: "wt-" + w.id,
       options: opts,
     };
@@ -698,13 +706,13 @@ function indexOfId(list, id) {
     var b = pick(BODY_PARTS);
     var others = sampleExcept(BODY_PARTS, n - 1, [b]);
     var opts = [b].concat(others).map(function (x) {
-      return { id: "bp-" + x.id, kind: "emoji", emoji: x.emoji, label: x.name };
+      return { id: "bp-" + x.id, kind: "emoji", emoji: x.emoji, label: tr(x.name) };
     });
     return {
       type: "bodyPart",
       key: "q_body_" + b.id,
-      prompt: "إيه اللي " + b.use + "؟",
-      speak: "إيه اللي " + b.use,
+      prompt: tr("إيه اللي {x}؟", { x: tr(b.use) }),
+      speak: tr("إيه اللي {x}؟", { x: tr(b.use) }),
       answerId: "bp-" + b.id,
       options: opts,
     };

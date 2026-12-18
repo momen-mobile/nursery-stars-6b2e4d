@@ -4,6 +4,7 @@ import { CONFIG } from "./content.js";
 import { SKILL_GROUPS, loadStats, clearStats } from "./settings.js";
 import { ENV_STORE, ENV_SETUP, ENV_QUESTIONS, PRACTICAL_ACTIVITIES } from "./practical.js";
 import Ill from "./Ill.jsx";
+import { t } from "./i18n.js";
 
 const today = () => new Date().toISOString().slice(0, 10);
 function loadEnv() {
@@ -77,16 +78,16 @@ function EnvPanel() {
 
   return (
     <section className="parent-sec">
-      <h3 className="h3">بيئة تميم</h3>
+      <h3 className="h3">{t("بيئة تميم")}</h3>
       <p className="hint">
-        البيئة اللي بيجهّزها الكبير. الأنشطة نفسها في «شغل بإيدك»، وأربعة لستة بس على الرف في المرة.
+        {t("البيئة اللي بيجهّزها الكبير. الأنشطة نفسها في «شغل بإيدك»، وأربعة لستة بس على الرف في المرة.")}
       </p>
 
       <div className="env-block">
-        <h4 className="env-h">تجهيز البيت — {ready} من {ENV_SETUP.length} جاهز</h4>
+        <h4 className="env-h">{t("تجهيز البيت — {a} من {b} جاهز", { a: ready, b: ENV_SETUP.length })}</h4>
         {ENV_SETUP.map((item) => (
           <label key={item.id} className="toggle-row">
-            <span>{item.label}</span>
+            <span>{t(item.label)}</span>
             <input
               type="checkbox"
               checked={!!setup[item.id]}
@@ -101,37 +102,37 @@ function EnvPanel() {
       </div>
 
       <div className="env-block">
-        <h4 className="env-h">الأنشطة اللي على الرف الأسبوع ده</h4>
+        <h4 className="env-h">{t("الأنشطة اللي على الرف الأسبوع ده")}</h4>
         {outList.length ? (
           <ul className="env-list">
             {outList.map((a) => (
               <li key={a.id}>
-                <span className="env-ico"><Ill e={a.emoji} forceIcon /></span> {a.name}
+                <span className="env-ico"><Ill e={a.emoji} forceIcon /></span> {t(a.name)}
               </li>
             ))}
           </ul>
         ) : (
-          <p className="hint">لسه ما اخترناش. تلاتة بس، والندرة هي اللي بتخلي الرف يجذب.</p>
+          <p className="hint">{t("لسه ما اخترناش. تلاتة بس، والندرة هي اللي بتخلي الرف يجذب.")}</p>
         )}
         <p className="hint">
           {rotation
             ? since === 0
-              ? "آخر تدوير النهاردة."
-              : `آخر تدوير من ${since} يوم.`
-            : "مفيش تدوير لسه."}
-          {stale ? " الأسبوع خلص، دوّر الأنشطة." : ""}
+              ? t("آخر تدوير النهاردة.")
+              : t("آخر تدوير من {n} يوم.", { n: since })
+            : t("مفيش تدوير لسه.")}
+          {stale ? t(" الأسبوع خلص، دوّر الأنشطة.") : ""}
         </p>
         <button className={"mini-btn" + (stale ? " env-nudge" : "")} onClick={rotate}>
-          دوّر الأنشطة (تلاتة يخرجوا وتلاتة يدخلوا)
+          {t("دوّر الأنشطة (تلاتة يخرجوا وتلاتة يدخلوا)")}
         </button>
       </div>
 
       <div className="env-block">
-        <h4 className="env-h">ملاحظة الأسبوع</h4>
-        <p className="hint">تلات أسئلة بس. سطر واحد في كل واحد كفاية.</p>
+        <h4 className="env-h">{t("ملاحظة الأسبوع")}</h4>
+        <p className="hint">{t("تلات أسئلة بس. سطر واحد في كل واحد كفاية.")}</p>
         {ENV_QUESTIONS.map((q) => (
           <label key={q.id} className="env-q">
-            <span>{q.label}</span>
+            <span>{t(q.label)}</span>
             <textarea
               className="env-input"
               rows={2}
@@ -142,14 +143,14 @@ function EnvPanel() {
         ))}
         {older.length > 0 && (
           <details className="env-old">
-            <summary>ملاحظات أسبوع سابق</summary>
+            <summary>{t("ملاحظات أسبوع سابق")}</summary>
             {older.map((n) => (
               <div key={n.week} className="env-old-row">
                 <b>{n.week}</b>
                 {ENV_QUESTIONS.map((q) =>
                   n[q.id] ? (
                     <span key={q.id}>
-                      {q.label} {n[q.id]}
+                      {t(q.label)} {n[q.id]}
                     </span>
                   ) : null
                 )}
@@ -245,13 +246,13 @@ export default function ParentModal({ settings, onUpdateSettings, totalStars, on
         onClick={(e) => e.stopPropagation()}
       >
         <div className="modal-head">
-          <h2 className="h2">ركن ولي الأمر</h2>
-          <button className="icon small-icon" onClick={onClose} aria-label="إغلاق">✕</button>
+          <h2 className="h2">{t("ركن ولي الأمر")}</h2>
+          <button className="icon small-icon" onClick={onClose} aria-label={t("إغلاق")}>✕</button>
         </div>
 
         {!unlocked ? (
           <form className="parent-gate" onSubmit={checkGate}>
-            <p className="hint">للكبار فقط — اكتب ناتج المسألة للدخول:</p>
+            <p className="hint">{t("للكبار فقط — اكتب ناتج المسألة للدخول:")}</p>
             <div className="gate-math">
               {challenge.a} + {challenge.b} = ؟
             </div>
@@ -264,19 +265,19 @@ export default function ParentModal({ settings, onUpdateSettings, totalStars, on
                 setAnswer(e.target.value);
                 setErr(false);
               }}
-              placeholder="اكتب الرقم هنا"
+              placeholder={t("اكتب الرقم هنا")}
               autoFocus
             />
-            <button type="submit" className="cta">دخول</button>
+            <button type="submit" className="cta">{t("دخول")}</button>
           </form>
         ) : (
           <div className="parent-body">
             <section className="parent-sec">
-              <h3 className="h3">تقدم {CONFIG.childName} (⭐ {totalStars} نجمة)</h3>
+              <h3 className="h3">{t("تقدم {x} (⭐ {n} نجمة)", { x: t(CONFIG.childName), n: totalStars })}</h3>
               <div className="skill-list">
                 {skillSummary.map((s) => (
                   <div key={s.id} className="skill-row">
-                    <span className="skill-name">{s.label}</span>
+                    <span className="skill-name">{t(s.label)}</span>
                     <div className="skill-bar">
                       <span
                         className="skill-fill"
@@ -295,8 +296,36 @@ export default function ParentModal({ settings, onUpdateSettings, totalStars, on
             <EnvPanel />
 
             <section className="parent-sec">
-              <h3 className="h3">الإعدادات</h3>              <label className="toggle-row">
-                <span>صور واقعية بدل الرسومات</span>
+              <h3 className="h3">{t("اللغة")}</h3>
+              <p className="hint">{t("لغة التطبيق")}</p>
+              <div className="lang-pick" role="group" aria-label={t("لغة التطبيق")}>
+                {[
+                  { id: "ar", label: "عربي", mark: "AR" },
+                  { id: "en", label: "إنجليزي", mark: "EN" },
+                ].map((o) => (
+                  <button
+                    key={o.id}
+                    className={"lang-btn" + ((settings.language || "ar") === o.id ? " on" : "")}
+                    aria-pressed={(settings.language || "ar") === o.id}
+                    onClick={() => {
+                      if ((settings.language || "ar") === o.id) return;
+                      onUpdateSettings({ ...settings, language: o.id });
+                    }}
+                  >
+                    <span className="lang-mark">{o.mark}</span>
+                    <span className="lang-name">{t(o.label)}</span>
+                  </button>
+                ))}
+              </div>
+              <p className="hint">
+                {t("الصوت المسجّل عربي. الصوت الإنجليزي بيتسجل دلوقتي، ولحد ما يخلص التطبيق بيستخدم صوت الجهاز.")}
+              </p>
+            </section>
+
+            <section className="parent-sec">
+              <h3 className="h3">{t("الإعدادات")}</h3>
+              <label className="toggle-row">
+                <span>{t("صور واقعية بدل الرسومات")}</span>
                 <input
                   type="checkbox"
                   checked={settings.realisticImages}
@@ -304,7 +333,7 @@ export default function ParentModal({ settings, onUpdateSettings, totalStars, on
                 />
               </label>
               <label className="toggle-row">
-                <span>المؤثرات الصوتية (تصفيق ونغمات)</span>
+                <span>{t("المؤثرات الصوتية (تصفيق ونغمات)")}</span>
                 <input
                   type="checkbox"
                   checked={settings.sfxEnabled}
@@ -312,7 +341,7 @@ export default function ParentModal({ settings, onUpdateSettings, totalStars, on
                 />
               </label>
               <label className="toggle-row">
-                <span>إظهار اسم الصورة بعد الإجابة الصح</span>
+                <span>{t("إظهار اسم الصورة بعد الإجابة الصح")}</span>
                 <input
                   type="checkbox"
                   checked={settings.showLabelsAfterAnswer}
@@ -322,10 +351,10 @@ export default function ParentModal({ settings, onUpdateSettings, totalStars, on
             </section>
 
             <section className="parent-sec">
-              <h3 className="h3">صورة {CONFIG.childName}</h3>
+              <h3 className="h3">{t("صورة {x}", { x: t(CONFIG.childName) })}</h3>
               <div className="photo-actions">
                 <label className="mini-btn">
-                  تغيير الصورة من الجهاز
+                  {t("تغيير الصورة من الجهاز")}
                   <input type="file" accept="image/*" hidden onChange={handlePhotoUpload} />
                 </label>
                 {settings.customPhoto && (
@@ -333,7 +362,7 @@ export default function ParentModal({ settings, onUpdateSettings, totalStars, on
                     className="mini-btn danger"
                     onClick={() => onUpdateSettings({ ...settings, customPhoto: "" })}
                   >
-                    رجوع للصورة الأصلية
+                    {t("رجوع للصورة الأصلية")}
                   </button>
                 )}
               </div>
@@ -342,7 +371,7 @@ export default function ParentModal({ settings, onUpdateSettings, totalStars, on
             <section className="parent-sec">
               {!confirmReset ? (
                 <button className="mini-btn danger" onClick={() => setConfirmReset(true)}>
-                  إعادة ضبط النجوم والإحصائيات
+                  {t("إعادة ضبط النجوم والإحصائيات")}
                 </button>
               ) : (
                 <div className="photo-actions">
@@ -355,10 +384,10 @@ export default function ParentModal({ settings, onUpdateSettings, totalStars, on
                       setConfirmReset(false);
                     }}
                   >
-                    تأكيد المسح
+                    {t("تأكيد المسح")}
                   </button>
                   <button className="mini-btn" onClick={() => setConfirmReset(false)}>
-                    إلغاء
+                    {t("إلغاء")}
                   </button>
                 </div>
               )}

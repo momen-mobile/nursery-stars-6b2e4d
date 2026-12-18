@@ -4,6 +4,7 @@ import { ANIMALS, COLORS, CONFIG, JOBS, NUM_WORDS, PRAISE } from "./content.js";
 import { say, sfx, stopAll, unlockAudio } from "./audio.js";
 import { NavIcon } from "./NavIcons.jsx";
 import Ill from "./Ill.jsx";
+import { t } from "./i18n.js";
 
 const PUZZLE_PICS = [
   { id: "lion", name: "الأسد", src: "./assets/img/animals/lion.jpg" },
@@ -79,32 +80,32 @@ function PuzzleGame({ onBack }) {
       setSolved(true);
       sfx.win();
       const line = PRAISE[Math.floor(Math.random() * PRAISE.length)];
-      say("praise_1", `${line}! ركّبت صورة ${pic.name}`);
+      say("praise_1", t("{line}! ركّبت صورة {x}", { line: t(line), x: t(pic.name) }));
     }
   };
 
   return (
     <div className="tabpage game-sub">
       <div className="reader-top">
-        <button className="icon" onClick={onBack} aria-label="رجوع"><NavIcon name="back" size={22} /></button>
-        <h2 className="h2">لعبة البازل — {pic.name}</h2>
-        <button className="icon" onClick={() => setPeek((v) => !v)} aria-label="شوف الصورة" title="شوف الصورة">👁️</button>
+        <button className="icon" onClick={onBack} aria-label={t("رجوع")}><NavIcon name="back" size={22} /></button>
+        <h2 className="h2">{t("لعبة البازل — {x}", { x: t(pic.name) })}</h2>
+        <button className="icon" onClick={() => setPeek((v) => !v)} aria-label={t("شوف الصورة")} title={t("شوف الصورة")}>👁️</button>
       </div>
 
       <div className="puzzle-bar">
-        <button className={"mode-pill" + (grid === 2 ? " on" : "")} onClick={() => reset(2, picIdx)}>سهل (٤ قطع)</button>
-        <button className={"mode-pill" + (grid === 3 ? " on" : "")} onClick={() => reset(3, picIdx)}>بطل (٩ قطع)</button>
-        <button className="mode-pill" onClick={() => reset(grid, (picIdx + 1) % PUZZLE_PICS.length)}>🔄 صورة تانية</button>
+        <button className={"mode-pill" + (grid === 2 ? " on" : "")} onClick={() => reset(2, picIdx)}>{t("سهل (٤ قطع)")}</button>
+        <button className={"mode-pill" + (grid === 3 ? " on" : "")} onClick={() => reset(3, picIdx)}>{t("بطل (٩ قطع)")}</button>
+        <button className="mode-pill" onClick={() => reset(grid, (picIdx + 1) % PUZZLE_PICS.length)}>{t("🔄 صورة تانية")}</button>
       </div>
 
       {peek && (
         <div className="puzzle-peek">
-          <img src={pic.src} alt={pic.name} />
+          <img src={pic.src} alt={t(pic.name)} />
         </div>
       )}
 
       <p className="hint" style={{ textAlign: "center" }}>
-        {solved ? `برافو يا ${CONFIG.childName}! خلّصت الصورة 🎉` : "دوس على قطعتين عشان تبدّل مكانهم وتركّب الصورة"}
+        {solved ? t("برافو يا {x}! خلّصت الصورة 🎉", { x: t(CONFIG.childName) }) : t("دوس على قطعتين عشان تبدّل مكانهم وتركّب الصورة")}
       </p>
 
       <div className="puzzle-board" style={{ gridTemplateColumns: `repeat(${grid}, 1fr)` }}>
@@ -126,7 +127,7 @@ function PuzzleGame({ onBack }) {
                 backgroundPosition: `${bgPosX}% ${bgPosY}%`,
               }}
               onClick={() => tapTile(idx)}
-              aria-label={`قطعة ${idx + 1}`}
+              aria-label={t("قطعة {x}", { x: idx + 1 })}
             />
           );
         })}
@@ -139,7 +140,7 @@ function PuzzleGame({ onBack }) {
           animate={{ scale: 1, opacity: 1 }}
           onClick={() => reset(grid, (picIdx + 1) % PUZZLE_PICS.length)}
         >
-          الصورة اللي بعدها ➡️
+          {t("الصورة اللي بعدها ➡️")}
         </motion.button>
       )}
     </div>
@@ -193,7 +194,7 @@ function MemoryGame({ onBack }) {
           setWon(true);
           setTimeout(() => {
             sfx.win();
-            say("praise_5", `شاطر يا ${CONFIG.childName}! لقيت كل الكروت`);
+            say("praise_5", t("شاطر يا {x}! لقيت كل الكروت", { x: t(CONFIG.childName) }));
           }, 450);
         }
       } else {
@@ -205,16 +206,16 @@ function MemoryGame({ onBack }) {
   return (
     <div className="tabpage game-sub">
       <div className="reader-top">
-        <button className="icon" onClick={onBack} aria-label="رجوع"><NavIcon name="back" size={22} /></button>
-        <h2 className="h2">لعبة الذاكرة</h2>
+        <button className="icon" onClick={onBack} aria-label={t("رجوع")}><NavIcon name="back" size={22} /></button>
+        <h2 className="h2">{t("لعبة الذاكرة")}</h2>
         <span className="icon ghost" />
       </div>
       <div className="puzzle-bar">
-        <button className={"mode-pill" + (pairCount === 3 ? " on" : "")} onClick={() => setup(3)}>سهل (٦ كروت)</button>
-        <button className={"mode-pill" + (pairCount === 6 ? " on" : "")} onClick={() => setup(6)}>بطل (١٢ كارت)</button>
+        <button className={"mode-pill" + (pairCount === 3 ? " on" : "")} onClick={() => setup(3)}>{t("سهل (٦ كروت)")}</button>
+        <button className={"mode-pill" + (pairCount === 6 ? " on" : "")} onClick={() => setup(6)}>{t("بطل (١٢ كارت)")}</button>
       </div>
       <p className="hint" style={{ textAlign: "center" }}>
-        {won ? `برافو يا ${CONFIG.childName}! ذاكرتك قوية ⭐` : "اقلب الكروت ولاقي كل اتنين شبه بعض"}
+        {won ? t("برافو يا {x}! ذاكرتك قوية ⭐", { x: t(CONFIG.childName) }) : t("اقلب الكروت ولاقي كل اتنين شبه بعض")}
       </p>
       <div className={"mem-grid " + (pairCount === 6 ? "g4" : "g3")}>
         {cards.map((c, idx) => {
@@ -232,7 +233,7 @@ function MemoryGame({ onBack }) {
         })}
       </div>
       {won && (
-        <button className="cta" onClick={() => setup(pairCount)}>العب تاني 🔁</button>
+        <button className="cta" onClick={() => setup(pairCount)}>{t("العب تاني 🔁")}</button>
       )}
     </div>
   );
@@ -247,12 +248,12 @@ function BalloonPopGame({ onBack }) {
 
   const nextRound = () => {
     const nums = shuffleArr([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]).slice(0, 6);
-    const t = nums[Math.floor(Math.random() * nums.length)];
+    const want = nums[Math.floor(Math.random() * nums.length)];
     const cols = ["#ff6b6b", "#4cc9f0", "#ffd166", "#6bd6a0", "#b98ef0", "#ff9f43"];
-    setTarget(t);
-    setBalloons(nums.map((n, i) => ({ id: `${t}-${n}-${i}`, n, color: cols[i % cols.length] })));
+    setTarget(want);
+    setBalloons(nums.map((n, i) => ({ id: `${want}-${n}-${i}`, n, color: cols[i % cols.length] })));
     setPoppedId(null);
-    say("q_num_" + t, `دوس على رقم ${NUM_WORDS[t]}`);
+    say("q_num_" + want, t("دوس على رقم {x}", { x: t(NUM_WORDS[want]) }));
   };
 
   useEffect(() => {
@@ -275,13 +276,13 @@ function BalloonPopGame({ onBack }) {
   return (
     <div className="tabpage game-sub">
       <div className="reader-top">
-        <button className="icon" onClick={onBack} aria-label="رجوع"><NavIcon name="back" size={22} /></button>
-        <h2 className="h2">فرقع البالونة (⭐ {score})</h2>
-        <button className="icon" onClick={() => say("q_num_" + target, `دوس على رقم ${NUM_WORDS[target]}`)} aria-label="اسمع تاني">
+        <button className="icon" onClick={onBack} aria-label={t("رجوع")}><NavIcon name="back" size={22} /></button>
+        <h2 className="h2">{t("فرقع البالونة (⭐ {x})", { x: score })}</h2>
+        <button className="icon" onClick={() => say("q_num_" + target, t("دوس على رقم {x}", { x: t(NUM_WORDS[target]) }))} aria-label={t("اسمع تاني")}>
           <NavIcon name="speaker" size={24} />
         </button>
       </div>
-      <p className="prompt">فرقع البالونة اللي عليها رقم {NUM_WORDS[target]}!</p>
+      <p className="prompt">{t("فرقع البالونة اللي عليها رقم {x}!", { x: t(NUM_WORDS[target]) })}</p>
       <div className="balloon-stage">
         {balloons.map((b, i) => (
           <motion.button
@@ -368,9 +369,9 @@ function DrawingGame({ onBack }) {
   return (
     <div className="tabpage game-sub">
       <div className="reader-top">
-        <button className="icon" onClick={onBack} aria-label="رجوع"><NavIcon name="back" size={22} /></button>
-        <h2 className="h2">سبورة الرسم والتلوين</h2>
-        <button className="mini-btn danger" onClick={clearBoard}>مسح 🧹</button>
+        <button className="icon" onClick={onBack} aria-label={t("رجوع")}><NavIcon name="back" size={22} /></button>
+        <h2 className="h2">{t("سبورة الرسم والتلوين")}</h2>
+        <button className="mini-btn danger" onClick={clearBoard}>{t("مسح 🧹")}</button>
       </div>
       <div className="draw-tools">
         <div className="draw-colors">
@@ -383,7 +384,7 @@ function DrawingGame({ onBack }) {
                 sfx.tap();
                 setColor(c);
               }}
-              aria-label="لون"
+              aria-label={t("لون")}
             />
           ))}
         </div>
@@ -394,7 +395,7 @@ function DrawingGame({ onBack }) {
               className={"mode-pill" + (size === s ? " on" : "")}
               onClick={() => setSize(s)}
             >
-              {s === 8 ? "رفيع" : s === 16 ? "وسط" : "تخين"}
+              {t(s === 8 ? "رفيع" : s === 16 ? "وسط" : "تخين")}
             </button>
           ))}
         </div>
@@ -448,8 +449,8 @@ function PianoGame({ onBack }) {
   return (
     <div className="tabpage game-sub">
       <div className="reader-top">
-        <button className="icon" onClick={onBack} aria-label="رجوع"><NavIcon name="back" size={22} /></button>
-        <h2 className="h2">بيانو وأصوات الحيوانات</h2>
+        <button className="icon" onClick={onBack} aria-label={t("رجوع")}><NavIcon name="back" size={22} /></button>
+        <h2 className="h2">{t("بيانو وأصوات الحيوانات")}</h2>
         <span className="icon ghost" />
       </div>
       <div className="piano-keys">
@@ -461,11 +462,11 @@ function PianoGame({ onBack }) {
             whileTap={{ scale: 0.92, y: 4 }}
             onPointerDown={() => playNote(n.freq)}
           >
-            <span>{n.name}</span>
+            <span>{t(n.name)}</span>
           </motion.button>
         ))}
       </div>
-      <h3 className="h3">اسمع الحيوانات</h3>
+      <h3 className="h3">{t("اسمع الحيوانات")}</h3>
       <div className="soundboard-grid">
         {ANIMALS.slice(0, 12).map((a) => (
           <motion.button
@@ -474,12 +475,12 @@ function PianoGame({ onBack }) {
             whileTap={{ scale: 0.94 }}
             onClick={() => {
               unlockAudio();
-              say("q_asound_" + a.id, `${a.name} بتقول ${a.sound}`);
+              say("q_asound_" + a.id, t("{x} بتقول {y}", { x: t(a.name), y: t(a.sound) }));
             }}
           >
             <span className="sound-pic"><Ill e={a.emoji} /></span>
-            <span className="sound-name">{a.name}</span>
-            <span className="sound-sub">{a.sound}</span>
+            <span className="sound-name">{t(a.name)}</span>
+            <span className="sound-sub">{t(a.sound)}</span>
           </motion.button>
         ))}
       </div>
@@ -511,11 +512,11 @@ function SizeSortGame({ onBack }) {
       setPicked(next);
       if (next.length === 4) {
         sfx.win();
-        say("praise_3", `شاطر يا ${CONFIG.childName}! رتّبتهم من الصغير للكبير`);
+        say("praise_3", t("شاطر يا {x}! رتّبتهم من الصغير للكبير", { x: t(CONFIG.childName) }));
       }
     } else {
       sfx.wrong();
-      say("corr_2", "اختار الأصغر الأول يا تميم");
+      say("corr_2", t("اختار الأصغر الأول يا تميم"));
     }
   };
 
@@ -528,11 +529,11 @@ function SizeSortGame({ onBack }) {
   return (
     <div className="tabpage game-sub">
       <div className="reader-top">
-        <button className="icon" onClick={onBack} aria-label="رجوع"><NavIcon name="back" size={22} /></button>
-        <h2 className="h2">رتّب من الصغير للكبير</h2>
+        <button className="icon" onClick={onBack} aria-label={t("رجوع")}><NavIcon name="back" size={22} /></button>
+        <h2 className="h2">{t("رتّب من الصغير للكبير")}</h2>
         <span className="icon ghost" />
       </div>
-      <p className="prompt">{done ? `برافو يا ${CONFIG.childName}! ⭐` : `دوس على أصغر واحد الأول`}</p>
+      <p className="prompt">{done ? t("برافو يا {x}! ⭐", { x: t(CONFIG.childName) }) : t("دوس على أصغر واحد الأول")}</p>
       <div className="sort-row">
         {order.map((sz) => {
           const isPicked = picked.includes(sz);
@@ -552,7 +553,7 @@ function SizeSortGame({ onBack }) {
           );
         })}
       </div>
-      {done && <button className="cta" onClick={nextRound}>جولة تانية ➡️</button>}
+      {done && <button className="cta" onClick={nextRound}>{t("جولة تانية ➡️")}</button>}
     </div>
   );
 }
@@ -563,11 +564,11 @@ function JobsExplorer({ onBack }) {
   return (
     <div className="tabpage game-sub">
       <div className="reader-top">
-        <button className="icon" onClick={onBack} aria-label="رجوع"><NavIcon name="back" size={22} /></button>
-        <h2 className="h2">الوظائف والمهن</h2>
+        <button className="icon" onClick={onBack} aria-label={t("رجوع")}><NavIcon name="back" size={22} /></button>
+        <h2 className="h2">{t("الوظائف والمهن")}</h2>
         <span className="icon ghost" />
       </div>
-      <p className="hint" style={{ textAlign: "center" }}>دوس على أي مهنة عشان تسمع بيعمل إيه</p>
+      <p className="hint" style={{ textAlign: "center" }}>{t("دوس على أي مهنة عشان تسمع بيعمل إيه")}</p>
       <div className="jobs-grid">
         {JOBS.map((j) => (
           <motion.button
@@ -577,12 +578,12 @@ function JobsExplorer({ onBack }) {
             onClick={() => {
               sfx.tap();
               setActive(j.id);
-              say("job_info_" + j.id, `${j.name}، ${j.role}`);
+              say("job_info_" + j.id, t("{x}، {y}", { x: t(j.name), y: t(j.role) }));
             }}
           >
             <span className="job-pic"><Ill e={j.fallbackEmoji} img={j.img} /></span>
-            <span className="job-name">{j.name}</span>
-            <span className="job-role">{j.role}</span>
+            <span className="job-name">{t(j.name)}</span>
+            <span className="job-role">{t(j.role)}</span>
           </motion.button>
         ))}
       </div>
@@ -620,8 +621,8 @@ export default function GamesTab() {
 
   return (
     <div className="tabpage">
-      <h2 className="h2">ألعاب {CONFIG.childName}</h2>
-      <p className="hint">اختار اللعبة اللي تحب تلعبها دلوقتي</p>
+      <h2 className="h2">{t("ألعاب {x}", { x: t(CONFIG.childName) })}</h2>
+      <p className="hint">{t("اختار اللعبة اللي تحب تلعبها دلوقتي")}</p>
       <div className="games-hub-grid">
         {games.map((g, i) => (
           <motion.button
@@ -639,8 +640,8 @@ export default function GamesTab() {
             }}
           >
             <span className="game-hub-icon"><NavIcon name={g.icon} size={42} /></span>
-            <span className="game-hub-title">{g.title}</span>
-            <span className="game-hub-desc">{g.desc}</span>
+            <span className="game-hub-title">{t(g.title)}</span>
+            <span className="game-hub-desc">{t(g.desc)}</span>
           </motion.button>
         ))}
       </div>

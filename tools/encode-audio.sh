@@ -9,10 +9,19 @@ set -euo pipefail
 DIR="${1:-/downloads/audio-wav}"
 MODE="${2:-names}"
 OUT="assets/audio"
+PLAN="tools/audio-plan.tsv"
+
+# --en: الباقة الإنجليزية في مجلد لوحده، وخطتها هي tools/audio-plan-en.tsv
+if [ "$MODE" = "--en" ]; then
+  OUT="assets/audio/en"
+  PLAN="tools/audio-plan-en.tsv"
+  MODE="names"
+fi
 mkdir -p "$OUT"
 
-mapfile -t KEYS < <(cut -f1 tools/audio-plan.tsv | sed '/^$/d')
-echo "plan entries: ${#KEYS[@]}"
+# في الخطة الإنجليزية بنستبعد المفاتيح اللي مكتوب لها skip (بتفضل بمقطعها العربي)
+mapfile -t KEYS < <(awk -F'\t' '$3 != "skip" { print $1 }' "$PLAN" | sed '/^$/d')
+echo "plan: $PLAN · entries: ${#KEYS[@]} · out: $OUT"
 
 if [ "$MODE" = "--order" ]; then
   # map by time order: the Nth wav produced is the Nth plan entry

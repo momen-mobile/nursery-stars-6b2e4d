@@ -207,7 +207,7 @@ export function NavIcon({ name, size = 28 }) {
       );
     case "back":
       return (
-        <svg {...props}>
+        <svg {...props} className="nav-svg nav-back">
           <path d="M19 12L31 24L19 36" stroke="#4A2C10" strokeWidth="4.2" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       );

@@ -4,6 +4,7 @@ import { KNOW_TOPICS, KNOW_FACES, KNOW_SITUATIONS, KNOW_SENSES, KNOW_WEATHER } f
 import { say, sfx, unlockAudio, playSequence } from "./audio.js";
 import Ill from "./Ill.jsx";
 import { NavIcon } from "./NavIcons.jsx";
+import { t as tr, tOrEn, isEn } from "./i18n.js";
 
 const STORE = "tamim-know-v1";
 
@@ -31,6 +32,8 @@ const ar = (n) =>
     .split("")
     .map((c) => (AR_DIGITS[+c] === undefined ? c : AR_DIGITS[+c]))
     .join("");
+/* الأرقام في الكلام: عربي-هندي في العربي، عادي في الإنجليزي */
+const num = (n) => (isEn() ? String(n) : ar(n));
 
 /* أيام الفعل من غير تكرار. حالة قديمة كان فيها {at} بس بتتحول ليوم واحد */
 function actionDays(a) {
@@ -142,12 +145,12 @@ export function KnowledgeScreen({ onExit }) {
   return (
     <motion.section className="screen tabpage-wrap screen-in" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
       <div className="reader-top">
-        <button className="icon" onClick={() => { sfx.tap(); onExit(); }} aria-label="رجوع"><NavIcon name="back" size={22} /></button>
-        <h2 className="h2">معرفة</h2>
+        <button className="icon" onClick={() => { sfx.tap(); onExit(); }} aria-label={tr("رجوع")}><NavIcon name="back" size={22} /></button>
+        <h2 className="h2">{tr("معرفة")}</h2>
         <span className="icon ghost" />
       </div>
       <div className="tabpage know-page">
-        <p className="hint">موضوعات منهج الحضانة. كل موضوع تلات خطوات، وآخره حاجة يعملها تميم بره الشاشة.</p>
+        <p className="hint">{tr("موضوعات منهج الحضانة. كل موضوع تلات خطوات، وآخره حاجة يعملها تميم بره الشاشة.")}</p>
         <div className="know-grid">
           {KNOW_TOPICS.map((t) => {
             const st = topicState(store, t);
@@ -161,23 +164,29 @@ export function KnowledgeScreen({ onExit }) {
                 onClick={() => openTopic(t)}
               >
                 <span className="know-ico"><NavIcon name={t.iconName} size={44} /></span>
-                <span className="know-name">{t.name}</span>
+                <span className="know-name">{tr(t.name)}</span>
                 <span className="know-dots">
                   {t.steps.map((s) => (
                     <i key={s.id} className={st.steps[s.id] && st.steps[s.id].done ? "on" : ""} />
                   ))}
                 </span>
                 <span className="know-state">
-                  {t.soon ? "لسه بنجهزها" : st.mastered ? "اتقنه" : st.doneCount ? `خطوة ${st.doneCount} من ${t.steps.length}` : "لسه ما بدأش"}
+                  {t.soon
+                    ? tr("لسه بنجهزها")
+                    : st.mastered
+                    ? tr("اتقنه")
+                    : st.doneCount
+                    ? tr("خطوة {a} من {b}", { a: num(st.doneCount), b: num(t.steps.length) })
+                    : tr("لسه ما بدأش")}
                 </span>
-                {t.photosPending && <span className="know-pending">{t.photosPending}</span>}
+                {t.photosPending && <span className="know-pending">{tr(t.photosPending)}</span>}
               </motion.button>
             );
           })}
         </div>
         <div className="know-links">
-          <button className="cta ghost-cta" onClick={() => { sfx.tap(); setView({ name: "plan" }); }}>خطة عشر دقايق</button>
-          <button className="cta ghost-cta" onClick={() => { sfx.tap(); setView({ name: "report" }); }}>تقرير ولي الأمر</button>
+          <button className="cta ghost-cta" onClick={() => { sfx.tap(); setView({ name: "plan" }); }}>{tr("خطة عشر دقايق")}</button>
+          <button className="cta ghost-cta" onClick={() => { sfx.tap(); setView({ name: "report" }); }}>{tr("تقرير ولي الأمر")}</button>
         </div>
       </div>
     </motion.section>
@@ -190,12 +199,12 @@ function TopicView({ topic, state, onBack, onOpenStep, onAction }) {
     return (
       <motion.section className="screen tabpage-wrap screen-in" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
         <div className="reader-top">
-          <button className="icon" onClick={() => { sfx.tap(); onBack(); }} aria-label="رجوع"><NavIcon name="back" size={22} /></button>
-          <h2 className="h2">{topic.name}</h2>
+          <button className="icon" onClick={() => { sfx.tap(); onBack(); }} aria-label={tr("رجوع")}><NavIcon name="back" size={22} /></button>
+          <h2 className="h2">{tr(topic.name)}</h2>
           <span className="icon ghost" />
         </div>
         <div className="tabpage know-page">
-          <p className="hint">الموضوع ده لسه بنجهزه. هتلاقيه هنا أول ما يخلص.</p>
+          <p className="hint">{tr("الموضوع ده لسه بنجهزه. هتلاقيه هنا أول ما يخلص.")}</p>
         </div>
       </motion.section>
     );
@@ -203,25 +212,25 @@ function TopicView({ topic, state, onBack, onOpenStep, onAction }) {
   return (
     <motion.section className="screen tabpage-wrap screen-in" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
       <div className="reader-top">
-        <button className="icon" onClick={() => { sfx.tap(); onBack(); }} aria-label="رجوع"><NavIcon name="back" size={22} /></button>
-        <h2 className="h2">{topic.name}</h2>
+        <button className="icon" onClick={() => { sfx.tap(); onBack(); }} aria-label={tr("رجوع")}><NavIcon name="back" size={22} /></button>
+        <h2 className="h2">{tr(topic.name)}</h2>
         <span className="icon ghost" />
       </div>
       <div className="tabpage know-page">
-        <p className="hint">{topic.goal}</p>
+        <p className="hint">{tr(topic.goal)}</p>
         <button
           className={"know-action-top" + (state.actionDone ? " done" : "")}
           onClick={() => { unlockAudio(); sfx.tap(); onAction(); }}
         >
-          <span className="know-action-title">{topic.action.title}</span>
-          <span className="know-action-sub">{topic.action.sub}</span>
+          <span className="know-action-title">{tr(topic.action.title)}</span>
+          <span className="know-action-sub">{tr(topic.action.sub)}</span>
           <span className="know-action-top-cta">
             {state.days.length
-              ? `اتعمل ${ar(state.days.length)} من ${ar(ACTION_DAYS)} أيام`
-              : "ابدأ بالفعل ده الأول"}
+              ? tr("اتعمل {a} من {b} أيام", { a: num(state.days.length), b: num(ACTION_DAYS) })
+              : tr("ابدأ بالفعل ده الأول")}
           </span>
         </button>
-        <p className="hint">ده الفعل الحقيقي. اعمله معاه الأول، والخطوات بعد كده لو حبيت.</p>
+        <p className="hint">{tr("ده الفعل الحقيقي. اعمله معاه الأول، والخطوات بعد كده لو حبيت.")}</p>
         {topic.steps.map((s, i) => {
           const done = state.steps[s.id] && state.steps[s.id].done;
           const isNext = nextStep && nextStep.id === s.id;
@@ -235,8 +244,8 @@ function TopicView({ topic, state, onBack, onOpenStep, onAction }) {
             >
               <span className="n">{done ? "✓" : i + 1}</span>
               <span className="know-step-text">
-                <span className="t">{s.title}</span>
-                <span className="s">{s.sub}</span>
+                <span className="t">{tr(s.title)}</span>
+                <span className="s">{tr(s.sub)}</span>
               </span>
             </motion.button>
           );
@@ -246,12 +255,12 @@ function TopicView({ topic, state, onBack, onOpenStep, onAction }) {
           disabled={!state.allSteps}
           onClick={() => { unlockAudio(); sfx.tap(); onAction(); }}
         >
-          <span className="know-action-title">{topic.action.title}</span>
-          <span className="know-action-sub">{topic.action.sub}</span>
-          <span className="know-action-cta">{state.action ? `عملناها ${state.action.at}` : "افتح"}</span>
+          <span className="know-action-title">{tr(topic.action.title)}</span>
+          <span className="know-action-sub">{tr(topic.action.sub)}</span>
+          <span className="know-action-cta">{state.action ? tr("عملناها {d}", { d: state.action.at }) : tr("افتح")}</span>
         </button>
-        <p className="hint">علامة الإتقان: {topic.mastery}</p>
-        {state.mastered && <p className="know-mastered">الموضوع ده اتقنه ✓</p>}
+        <p className="hint">{tr("علامة الإتقان: {x}", { x: tr(topic.mastery) })}</p>
+        {state.mastered && <p className="know-mastered">{tr("الموضوع ده اتقنه ✓")}</p>}
       </div>
     </motion.section>
   );
@@ -289,12 +298,12 @@ function StepView({ topic, step, onBack, onPass }) {
     return (
       <motion.section className="screen tabpage-wrap screen-in" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
         <div className="reader-top">
-          <button className="icon" onClick={() => { sfx.tap(); onBack(); }} aria-label="رجوع"><NavIcon name="back" size={22} /></button>
-          <h2 className="h2">{step.title}</h2>
+          <button className="icon" onClick={() => { sfx.tap(); onBack(); }} aria-label={tr("رجوع")}><NavIcon name="back" size={22} /></button>
+          <h2 className="h2">{tr(step.title)}</h2>
           <span className="icon ghost" />
         </div>
         <div className="tabpage know-page">
-          <p className="hint">{step.sub}. {step.hint || "دوس على كل صورة، وتميم يسميها."}</p>
+          <p className="hint">{tr(step.sub)}. {tr(step.hint || "دوس على كل صورة، وتميم يسميها.")}</p>
           <div className="know-faces">
             {faces.map((f) => (
               <button
@@ -311,12 +320,12 @@ function StepView({ topic, step, onBack, onPass }) {
                 <span className="know-face-pic">
                   <Ill e={f.emoji} img={"img" in f ? f.img : `faces/${f.id}`} eager />
                 </span>
-                <span className="know-face-name">{f.name}</span>
+                <span className="know-face-name">{tOrEn(f.name, f.en)}</span>
                 {f.en ? <span className="know-face-en" dir="ltr">{f.en}</span> : null}
               </button>
             ))}
           </div>
-          <button className="cta" disabled={!all} onClick={onPass}>خلصنا الخطوة</button>
+          <button className="cta" disabled={!all} onClick={onPass}>{tr("خلصنا الخطوة")}</button>
         </div>
       </motion.section>
     );
@@ -337,13 +346,13 @@ function StepView({ topic, step, onBack, onPass }) {
     return (
       <motion.section className="screen tabpage-wrap screen-in" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
         <div className="reader-top">
-          <button className="icon" onClick={() => { sfx.tap(); onBack(); }} aria-label="رجوع"><NavIcon name="back" size={22} /></button>
-          <h2 className="h2">{step.title}</h2>
+          <button className="icon" onClick={() => { sfx.tap(); onBack(); }} aria-label={tr("رجوع")}><NavIcon name="back" size={22} /></button>
+          <h2 className="h2">{tr(step.title)}</h2>
           <span className="icon ghost" />
         </div>
         <div className="tabpage know-page">
-          <p className="hint">{step.hint || "قول له الاسم مرة، وهو يشاور على الصورة الصح. مش لازم ينطق."}</p>
-          <p className="know-point-ask">وريني: {pointTarget.name}</p>
+          <p className="hint">{tr(step.hint || "قول له الاسم مرة، وهو يشاور على الصورة الصح. مش لازم ينطق.")}</p>
+          <p className="know-point-ask">{tr("وريني: {x}", { x: tOrEn(pointTarget.name, pointTarget.en) })}</p>
           <div className="know-faces know-point-faces">
             {options.map((f) => (
               <button
@@ -365,8 +374,8 @@ function StepView({ topic, step, onBack, onPass }) {
               </button>
             ))}
           </div>
-          <p className="hint">اتسجل {correct} من {need}</p>
-          <button className="cta" disabled={!enough} onClick={onPass}>خلصنا الخطوة</button>
+          <p className="hint">{tr("اتسجل {a} من {b}", { a: num(correct), b: num(need) })}</p>
+          <button className="cta" disabled={!enough} onClick={onPass}>{tr("خلصنا الخطوة")}</button>
         </div>
       </motion.section>
     );
@@ -378,12 +387,12 @@ function StepView({ topic, step, onBack, onPass }) {
     return (
       <motion.section className="screen tabpage-wrap screen-in" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
         <div className="reader-top">
-          <button className="icon" onClick={() => { sfx.tap(); onBack(); }} aria-label="رجوع"><NavIcon name="back" size={22} /></button>
-          <h2 className="h2">{step.title}</h2>
+          <button className="icon" onClick={() => { sfx.tap(); onBack(); }} aria-label={tr("رجوع")}><NavIcon name="back" size={22} /></button>
+          <h2 className="h2">{tr(step.title)}</h2>
           <span className="icon ghost" />
         </div>
         <div className="tabpage know-page">
-          <p className="hint">{step.hint || step.sub}</p>
+          <p className="hint">{tr(step.hint || step.sub)}</p>
           <div className="know-chips">
             {faces.map((f) => (
               <button
@@ -395,12 +404,12 @@ function StepView({ topic, step, onBack, onPass }) {
                   setSeen((s) => ({ ...s, [f.id]: true }));
                 }}
               >
-                {f.name}
+                {tOrEn(f.name, f.en)}
               </button>
             ))}
           </div>
-          <p className="hint">اتسمى {named} من {Math.min(4, faces.length)}</p>
-          <button className="cta" disabled={!enough} onClick={onPass}>خلصنا الخطوة</button>
+          <p className="hint">{tr("اتسمى {a} من {b}", { a: num(named), b: num(Math.min(4, faces.length)) })}</p>
+          <button className="cta" disabled={!enough} onClick={onPass}>{tr("خلصنا الخطوة")}</button>
         </div>
       </motion.section>
     );
@@ -411,16 +420,16 @@ function StepView({ topic, step, onBack, onPass }) {
     return (
       <motion.section className="screen tabpage-wrap screen-in" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
         <div className="reader-top">
-          <button className="icon" onClick={() => { sfx.tap(); onBack(); }} aria-label="رجوع"><NavIcon name="back" size={22} /></button>
-          <h2 className="h2">{step.title}</h2>
+          <button className="icon" onClick={() => { sfx.tap(); onBack(); }} aria-label={tr("رجوع")}><NavIcon name="back" size={22} /></button>
+          <h2 className="h2">{tr(step.title)}</h2>
           <span className="icon ghost" />
         </div>
         <div className="tabpage know-page">
-          <p className="hint">{step.sub}</p>
+          <p className="hint">{tr(step.sub)}</p>
           <div className="know-situation">
-            <span className="know-situation-text">{sit.text}</span>
+            <span className="know-situation-text">{tr(sit.text)}</span>
           </div>
-          <p className="hint">{step.ask || "اسأله: إنت حاسس بإيه؟"} وبعدين دوس على اللي قاله.</p>
+          <p className="hint">{tr((step.ask || "اسأله: إنت حاسس بإيه؟") + " وبعدين دوس على اللي قاله.")}</p>
           <div className="know-chips">
             {faces.map((f) => (
               <button
@@ -435,11 +444,11 @@ function StepView({ topic, step, onBack, onPass }) {
                   if (n >= 3) onPass();
                 }}
               >
-                {f.name}
+                {tr(f.name)}
               </button>
             ))}
           </div>
-          <p className="hint">اتسجل {correct} من ٣</p>
+          <p className="hint">{tr("اتسجل {a} من ٣", { a: num(correct) })}</p>
         </div>
       </motion.section>
     );
@@ -452,12 +461,12 @@ function StepView({ topic, step, onBack, onPass }) {
       return (
         <motion.section className="screen tabpage-wrap screen-in" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
           <div className="reader-top">
-            <button className="icon" onClick={() => { sfx.tap(); onBack(); }} aria-label="رجوع"><NavIcon name="back" size={22} /></button>
-            <h2 className="h2">{step.title}</h2>
+            <button className="icon" onClick={() => { sfx.tap(); onBack(); }} aria-label={tr("رجوع")}><NavIcon name="back" size={22} /></button>
+            <h2 className="h2">{tr(step.title)}</h2>
             <span className="icon ghost" />
           </div>
           <div className="tabpage know-page">
-            <p className="hint">الخطوة دي لسه بتتجهز.</p>
+            <p className="hint">{tr("الخطوة دي لسه بتتجهز.")}</p>
           </div>
         </motion.section>
       );
@@ -466,14 +475,14 @@ function StepView({ topic, step, onBack, onPass }) {
     return (
       <motion.section className="screen tabpage-wrap screen-in" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
         <div className="reader-top">
-          <button className="icon" onClick={() => { sfx.tap(); onBack(); }} aria-label="رجوع"><NavIcon name="back" size={22} /></button>
-          <h2 className="h2">{step.title}</h2>
+          <button className="icon" onClick={() => { sfx.tap(); onBack(); }} aria-label={tr("رجوع")}><NavIcon name="back" size={22} /></button>
+          <h2 className="h2">{tr(step.title)}</h2>
           <span className="icon ghost" />
         </div>
         <div className="tabpage know-page">
-          <p className="hint">{step.ask || "بأي حاسة تعرف ده؟"}</p>
+          <p className="hint">{tr(step.ask || "بأي حاسة تعرف ده؟")}</p>
           <div className="know-big-face"><Ill e={obj.emoji} img={obj.img} eager /></div>
-          <p className="hint">الحاجة دي: {obj.name}</p>
+          <p className="hint">{tr("الحاجة دي: {x}", { x: tr(obj.name) })}</p>
           <div className="know-chips">
             {senses.map((s) => (
               <button
@@ -493,11 +502,11 @@ function StepView({ topic, step, onBack, onPass }) {
                   }
                 }}
               >
-                {s.name}
+                {tr(s.name)}
               </button>
             ))}
           </div>
-          <p className="hint">اتسجل {correct} من {need}</p>
+          <p className="hint">{tr("اتسجل {a} من {b}", { a: num(correct), b: num(need) })}</p>
         </div>
       </motion.section>
     );
@@ -509,8 +518,8 @@ function StepView({ topic, step, onBack, onPass }) {
       return (
         <motion.section className="screen tabpage-wrap screen-in" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
           <div className="reader-top">
-            <button className="icon" onClick={() => { sfx.tap(); onBack(); }} aria-label="رجوع"><NavIcon name="back" size={22} /></button>
-            <h2 className="h2">{step.title}</h2>
+            <button className="icon" onClick={() => { sfx.tap(); onBack(); }} aria-label={tr("رجوع")}><NavIcon name="back" size={22} /></button>
+            <h2 className="h2">{tr(step.title)}</h2>
             <span className="icon ghost" />
           </div>
           <div className="tabpage know-page">
@@ -527,16 +536,16 @@ function StepView({ topic, step, onBack, onPass }) {
     return (
       <motion.section className="screen tabpage-wrap screen-in" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
         <div className="reader-top">
-          <button className="icon" onClick={() => { sfx.tap(); onBack(); }} aria-label="رجوع"><NavIcon name="back" size={22} /></button>
-          <h2 className="h2">{step.title}</h2>
+          <button className="icon" onClick={() => { sfx.tap(); onBack(); }} aria-label={tr("رجوع")}><NavIcon name="back" size={22} /></button>
+          <h2 className="h2">{tr(step.title)}</h2>
           <span className="icon ghost" />
         </div>
         <div className="tabpage know-page know-dress">
-          <p className="hint">{outfit.ask}</p>
+          <p className="hint">{tr(outfit.ask)}</p>
           <div className="know-big-face">
             {weather ? <Ill e={weather.emoji} img={weather.img} eager /> : null}
           </div>
-          <p className="hint">الجو: {outfit.weatherName}</p>
+          <p className="hint">{tr("الجو: {x}", { x: tr(outfit.weatherName) })}</p>
           <div className="know-faces">
             {options.map((c) => (
               <button
@@ -557,11 +566,11 @@ function StepView({ topic, step, onBack, onPass }) {
                 }}
               >
                 <span className="know-face-pic"><Ill e={c.emoji} img={c.img} eager /></span>
-                <span className="know-face-name">{c.name}</span>
+                <span className="know-face-name">{tr(c.name)}</span>
               </button>
             ))}
           </div>
-          <p className="hint">اتسجل {correct} من {need}</p>
+          <p className="hint">{tr("اتسجل {a} من {b}", { a: num(correct), b: num(need) })}</p>
         </div>
       </motion.section>
     );
@@ -576,12 +585,12 @@ function StepView({ topic, step, onBack, onPass }) {
   return (
     <motion.section className="screen tabpage-wrap screen-in" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
       <div className="reader-top">
-        <button className="icon" onClick={() => { sfx.tap(); onBack(); }} aria-label="رجوع"><NavIcon name="back" size={22} /></button>
-        <h2 className="h2">{step.title}</h2>
+        <button className="icon" onClick={() => { sfx.tap(); onBack(); }} aria-label={tr("رجوع")}><NavIcon name="back" size={22} /></button>
+        <h2 className="h2">{tr(step.title)}</h2>
         <span className="icon ghost" />
       </div>
       <div className="tabpage know-page">
-        <p className="hint">{step.prompt || "شوف الوش. إيه اللي حاسس؟"}</p>
+        <p className="hint">{tr(step.prompt || "شوف الوش. إيه اللي حاسس؟")}</p>
         <div className="know-big-face"><Ill e={target.emoji} img={target.img || `faces/${target.id}`} eager /></div>
         <div className="know-chips">
           {options.map((f) => (
@@ -601,11 +610,11 @@ function StepView({ topic, step, onBack, onPass }) {
                 }
               }}
             >
-              {f.name}
+              {tr(f.name)}
             </button>
           ))}
         </div>
-        <p className="hint">اتسجل {correct} من {faces.length}</p>
+        <p className="hint">{tr("اتسجل {a} من {b}", { a: num(correct), b: num(faces.length) })}</p>
       </div>
     </motion.section>
   );
@@ -618,27 +627,27 @@ function ActionView({ topic, days, onBack, onDone }) {
   return (
     <motion.section className="screen tabpage-wrap screen-in" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
       <div className="reader-top">
-        <button className="icon" onClick={() => { sfx.tap(); onBack(); }} aria-label="رجوع"><NavIcon name="back" size={22} /></button>
-        <h2 className="h2">{topic.action.title}</h2>
+        <button className="icon" onClick={() => { sfx.tap(); onBack(); }} aria-label={tr("رجوع")}><NavIcon name="back" size={22} /></button>
+        <h2 className="h2">{tr(topic.action.title)}</h2>
         <span className="icon ghost" />
       </div>
       <div className="tabpage know-page">
-        <p className="hint">{topic.action.long}</p>
+        <p className="hint">{tr(topic.action.long)}</p>
         <ul className="know-steps-list">
           {topic.action.how.map((h, i) => (
-            <li key={i}>{h}</li>
+            <li key={i}>{tr(h)}</li>
           ))}
         </ul>
-        {list.length > 0 && <p className="hint">الأيام: {list.join(" · ")}</p>}
-        <p className="know-action-progress">اتعمل {ar(list.length)} من {ar(ACTION_DAYS)} أيام</p>
+        {list.length > 0 && <p className="hint">{tr("الأيام: {x}", { x: list.join(" · ") })}</p>}
+        <p className="know-action-progress">{tr("اتعمل {a} من {b} أيام", { a: num(list.length), b: num(ACTION_DAYS) })}</p>
         {complete ? (
-          <p className="know-mastered">بقى عادة ✓ اتعمل في {ar(list.length)} أيام</p>
+          <p className="know-mastered">{tr("بقى عادة ✓ اتعمل في {a} أيام", { a: num(list.length) })}</p>
         ) : doneToday ? (
-          <button className="cta" disabled>اتسجل النهاردة</button>
+          <button className="cta" disabled>{tr("اتسجل النهاردة")}</button>
         ) : (
-          <button className="cta" onClick={onDone}>{list.length ? "سجّل يوم كمان" : topic.action.cta}</button>
+          <button className="cta" onClick={onDone}>{list.length ? tr("سجّل يوم كمان") : tr(topic.action.cta)}</button>
         )}
-        <p className="hint">الإتقان ما بيتحسبش من ضغط الشاشة. بيتحسب من الفعل ده لما يتعمل في تلات أيام مختلفة.</p>
+        <p className="hint">{tr("الإتقان ما بيتحسبش من ضغط الشاشة. بيتحسب من الفعل ده لما يتعمل في تلات أيام مختلفة.")}</p>
       </div>
     </motion.section>
   );
@@ -648,8 +657,8 @@ function ReportView({ store, onBack }) {
   return (
     <motion.section className="screen tabpage-wrap screen-in" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
       <div className="reader-top">
-        <button className="icon" onClick={() => { sfx.tap(); onBack(); }} aria-label="رجوع"><NavIcon name="back" size={22} /></button>
-        <h2 className="h2">تقرير ولي الأمر</h2>
+        <button className="icon" onClick={() => { sfx.tap(); onBack(); }} aria-label={tr("رجوع")}><NavIcon name="back" size={22} /></button>
+        <h2 className="h2">{tr("تقرير ولي الأمر")}</h2>
         <span className="icon ghost" />
       </div>
       <div className="tabpage know-page">
@@ -657,17 +666,23 @@ function ReportView({ store, onBack }) {
           const st = topicState(store, t);
           return (
             <div className="know-report-row" key={t.id}>
-              <span className="know-report-name"><span className="know-report-ico"><NavIcon name={t.iconName} size={22} /></span> {t.name}</span>
+              <span className="know-report-name"><span className="know-report-ico"><NavIcon name={t.iconName} size={22} /></span> {tr(t.name)}</span>
               <span className="know-report-state">
-                {t.soon ? "لسه بنجهزها" : st.mastered ? "متقن" : st.doneCount ? `خطوة ${st.doneCount} من ${t.steps.length}` : "ما بدأش"}
-                {t.soon ? "" : st.action ? ` · الفعل ${st.action.at}` : " · الفعل لسه"}
-                {t.soon ? "" : st.last ? ` · آخر مرة ${st.last}` : ""}
+                {t.soon
+                  ? tr("لسه بنجهزها")
+                  : st.mastered
+                  ? tr("متقن")
+                  : st.doneCount
+                  ? tr("خطوة {a} من {b}", { a: num(st.doneCount), b: num(t.steps.length) })
+                  : tr("ما بدأش")}
+                {t.soon ? "" : st.action ? tr(" · الفعل {d}", { d: st.action.at }) : tr(" · الفعل لسه")}
+                {t.soon ? "" : st.last ? tr(" · آخر مرة {d}", { d: st.last }) : ""}
               </span>
-              {t.photosPending && <span className="know-pending">{t.photosPending}</span>}
+              {t.photosPending && <span className="know-pending">{tr(t.photosPending)}</span>}
             </div>
           );
         })}
-        <p className="hint">الحالة بتتغير لما تعملوا الخطوات والفعل، مش لما تميم يدوس على الشاشة لوحده.</p>
+        <p className="hint">{tr("الحالة بتتغير لما تعملوا الخطوات والفعل، مش لما تميم يدوس على الشاشة لوحده.")}</p>
       </div>
     </motion.section>
   );
@@ -687,19 +702,19 @@ function PlanView({ store, onBack, onOpen }) {
   return (
     <motion.section className="screen tabpage-wrap screen-in" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
       <div className="reader-top">
-        <button className="icon" onClick={() => { sfx.tap(); onBack(); }} aria-label="رجوع"><NavIcon name="back" size={22} /></button>
-        <h2 className="h2">خطة عشر دقايق</h2>
+        <button className="icon" onClick={() => { sfx.tap(); onBack(); }} aria-label={tr("رجوع")}><NavIcon name="back" size={22} /></button>
+        <h2 className="h2">{tr("خطة عشر دقايق")}</h2>
         <span className="icon ghost" />
       </div>
       <div className="tabpage know-page">
-        <p className="hint">تلات حاجات بس، بالترتيب. مراجعة، وخطوة جديدة، وفعل بره الشاشة.</p>
-        {items.length === 0 && <p className="hint">مفيش حاجة ناقصة في الموضوعات اللي بنيناها.</p>}
+        <p className="hint">{tr("تلات حاجات بس، بالترتيب. مراجعة، وخطوة جديدة، وفعل بره الشاشة.")}</p>
+        {items.length === 0 && <p className="hint">{tr("مفيش حاجة ناقصة في الموضوعات اللي بنيناها.")}</p>}
         {items.map((it, i) => (
           <button key={i} className="know-step next" onClick={() => { sfx.tap(); onOpen(it.topic); }}>
             <span className="n">{i + 1}</span>
             <span className="know-step-text">
-              <span className="t">{it.topic.name} — {it.kind === "action" ? it.topic.action.title : it.step.title}</span>
-              <span className="s">{it.kind === "action" ? "فعل بره الشاشة" : it.step.sub}</span>
+              <span className="t">{tr("{topic} — {item}", { topic: tr(it.topic.name), item: tr(it.kind === "action" ? it.topic.action.title : it.step.title) })}</span>
+              <span className="s">{tr(it.kind === "action" ? "فعل بره الشاشة" : it.step.sub)}</span>
             </span>
           </button>
         ))}

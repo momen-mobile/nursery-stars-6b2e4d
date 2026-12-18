@@ -5,6 +5,7 @@ import { say, playSequence, stopAll, sfx, unlockAudio } from "./audio.js";
 import QURAN_TEXT from "./quranText.json";
 import Ill from "./Ill.jsx";
 import { NavIcon } from "./NavIcons.jsx";
+import { t } from "./i18n.js";
 
 const pop = {
   hidden: { opacity: 1, y: 10, scale: 0.98 },
@@ -33,22 +34,22 @@ export function BottomNav({ active, onPick }) {
     { id: "clay", label: "صلصال", icon: "clay" },
   ];
   return (
-    <nav className="bottom-nav" aria-label="التنقل الرئيسي">
-      {tabs.map((t) => {
-        const isOn = active === t.id;
+    <nav className="bottom-nav" aria-label={t("التنقل الرئيسي")}>
+      {tabs.map((tb) => {
+        const isOn = active === tb.id;
         return (
           <motion.button
-            key={t.id}
+            key={tb.id}
             className={"bnav-btn" + (isOn ? " on" : "")}
             whileTap={{ scale: 0.9 }}
             onClick={() => {
               sfx.tap();
               unlockAudio();
-              onPick(t.id);
+              onPick(tb.id);
             }}
           >
-            <span className="bnav-icon"><NavIcon name={t.icon} size={26} /></span>
-            <span className="bnav-label">{t.label}</span>
+            <span className="bnav-icon"><NavIcon name={tb.icon} size={26} /></span>
+            <span className="bnav-label">{t(tb.label)}</span>
           </motion.button>
         );
       })}
@@ -72,7 +73,7 @@ export function MenuTab() {
   return (
     <div className={"tabpage menu-page" + (plate.length > 0 ? " has-plate" : "")}>
       <div className="tab-head-row">
-        <h2 className="h2">منيو {CONFIG.childName}</h2>
+        <h2 className="h2">{t("منيو {x}", { x: t(CONFIG.childName) })}</h2>
         <button
           className={"mode-pill" + (pickMode ? " on" : "")}
           onClick={() => {
@@ -80,7 +81,7 @@ export function MenuTab() {
             setPickMode((v) => !v);
           }}
         >
-          {pickMode ? "🍽️ وضع اختيار الأكل: شغّال" : "🍽️ اختار أكلتك النهاردة"}
+          {t(pickMode ? "🍽️ وضع اختيار الأكل: شغّال" : "🍽️ اختار أكلتك النهاردة")}
         </button>
       </div>
 
@@ -101,7 +102,7 @@ export function MenuTab() {
             }}
           >
             <span className="meal-emoji"><Ill e={meal.emoji} forceIcon /></span>
-            <span>{meal.name}</span>
+            <span>{t(meal.name)}</span>
           </button>
           <div className="meal-items">
             {meal.items.map((it) => {
@@ -122,7 +123,7 @@ export function MenuTab() {
                 >
                   {inPlate && <span className="food-check" aria-hidden="true">✓</span>}
                   <span className="food-emoji"><Ill e={it.emoji} img={`food/${it.id}`} /></span>
-                  <span className="food-name">{it.name}</span>
+                  <span className="food-name">{t(it.name)}</span>
                 </motion.button>
               );
             })}
@@ -139,8 +140,8 @@ export function MenuTab() {
             exit={{ y: 80, opacity: 0 }}
           >
             <div className="plate-info">
-              <span className="plate-title">طبق {CONFIG.childName} ({plate.length}):</span>
-              <span className="plate-list">{plate.map((p) => p.name).join(" • ")}</span>
+              <span className="plate-title">{t("طبق {x} ({n}):", { x: t(CONFIG.childName), n: plate.length })}</span>
+              <span className="plate-list">{plate.map((p) => t(p.name)).join(" • ")}</span>
             </div>
             <button
               className="mini-btn danger"
@@ -149,7 +150,7 @@ export function MenuTab() {
                 setPlate([]);
               }}
             >
-              مسح
+              {t("مسح")}
             </button>
           </motion.div>
         )}
@@ -183,11 +184,11 @@ function StoryReader({ story, onBack }) {
   return (
     <div className="tabpage reader">
       <div className="reader-top">
-        <button className="icon" onClick={goBack} aria-label="رجوع"><NavIcon name="back" size={22} /></button>
-        <h2 className="h2">{story.title}</h2>
+        <button className="icon" onClick={goBack} aria-label={t("رجوع")}><NavIcon name="back" size={22} /></button>
+        <h2 className="h2">{t(story.title)}</h2>
         <button
           className="icon"
-          aria-label="اسمع تاني"
+          aria-label={t("اسمع تاني")}
           onClick={() => say(`daily_${story.id}_${page + 1}`, line.t)}
         >
           <NavIcon name="speaker" size={24} />
@@ -206,7 +207,7 @@ function StoryReader({ story, onBack }) {
             img={`daily/${story.id}_${page + 1}`}
           />
         </div>
-        <p className="reader-text">{line.t}</p>
+        <p className="reader-text">{t(line.t)}</p>
       </motion.div>
       <div className="reader-actions">
         <button
@@ -217,9 +218,9 @@ function StoryReader({ story, onBack }) {
             setPage((p) => Math.max(0, p - 1));
           }}
         >
-          اللي قبل
+          {t("اللي قبل")}
         </button>
-        <span className="reader-dots" aria-label={`صفحة ${page + 1} من ${story.lines.length}`}>
+        <span className="reader-dots" aria-label={t("صفحة {a} من {b}", { a: page + 1, b: story.lines.length })}>
           {story.lines.map((_, i) => (
             <span key={i} className={"rdot" + (i === page ? " on" : "")} />
           ))}
@@ -232,11 +233,11 @@ function StoryReader({ story, onBack }) {
               setPage((p) => Math.min(story.lines.length - 1, p + 1));
             }}
           >
-            اللي بعد
+            {t("اللي بعد")}
           </button>
         ) : (
           <button className="cta" onClick={goBack}>
-            خلصت
+            {t("خلصت")}
           </button>
         )}
       </div>
@@ -271,7 +272,7 @@ export function DailyTab() {
       const doneCount = Object.values(next).filter(Boolean).length;
       if (doneCount === DAILY_CHECKLIST.length) {
         sfx.win();
-        say("praise_5", `شاطر يا ${CONFIG.childName}! خلصت كل عادات اليوم`);
+        say("praise_5", t("شاطر يا {x}! خلصت كل عادات اليوم", { x: t(CONFIG.childName) }));
       } else {
         say("check_" + h.id, h.title);
       }
@@ -286,11 +287,11 @@ export function DailyTab() {
 
   return (
     <div className="tabpage daily-page">
-      <h2 className="h2">حياة {CONFIG.childName} اليومية</h2>
+      <h2 className="h2">{t("حياة {x} اليومية", { x: t(CONFIG.childName) })}</h2>
 
       <section className="meal checklist-box">
         <div className="tab-head-row">
-          <h3 className="h3">جدول يومي النهاردة ({doneCount} / {DAILY_CHECKLIST.length} ⭐)</h3>
+          <h3 className="h3">{t("جدول يومي النهاردة ({a} / {b} ⭐)", { a: doneCount, b: DAILY_CHECKLIST.length })}</h3>
         </div>
         <div className="checklist-grid">
           {DAILY_CHECKLIST.map((h) => {
@@ -313,7 +314,7 @@ export function DailyTab() {
                 onClick={() => toggleHabit(h)}
               >
                 <span className="habit-icon"><Ill e={h.emoji} img={habitImgMap[h.id]} /></span>
-                <span className="habit-title">{h.title}</span>
+                <span className="habit-title">{t(h.title)}</span>
                 <span className="habit-badge">{isDone ? "⭐" : "○"}</span>
               </motion.button>
             );
@@ -321,7 +322,7 @@ export function DailyTab() {
         </div>
       </section>
 
-      <h3 className="h3">قصص وعادات اليوم (الوضوء، الصلاة، الترتيب، والمذاكرة)</h3>
+      <h3 className="h3">{t("قصص وعادات اليوم (الوضوء، الصلاة، الترتيب، والمذاكرة)")}</h3>
       <div className="cards">
         {DAILY_STORIES.map((st, i) => (
           <motion.button
@@ -340,12 +341,12 @@ export function DailyTab() {
             <span className="story-card-pic">
               <Ill e={st.lines[0].e} img={`daily/${st.id}`} />
             </span>
-            <span className="story-card-title">{st.title}</span>
+            <span className="story-card-title">{t(st.title)}</span>
           </motion.button>
         ))}
       </div>
 
-      <h3 className="h3">أدعية اليوم</h3>
+      <h3 className="h3">{t("أدعية اليوم")}</h3>
       <div className="cards">
         {DUAS.map((d) => (
           <motion.button
@@ -360,7 +361,7 @@ export function DailyTab() {
             }}
           >
             <span className="story-card-pic"><Ill e={d.e} img={`duas/${d.id}`} /></span>
-            <span className="dua-title">{d.title}</span>
+            <span className="dua-title">{t(d.title)}</span>
             <span className="dua-text">{d.text}</span>
           </motion.button>
         ))}
@@ -498,7 +499,7 @@ export function QuranTab() {
     return (
       <div className="tabpage reader">
         <div className="reader-top">
-          <button className="icon" onClick={() => { pause(); setOpen(null); }} aria-label="رجوع"><NavIcon name="back" size={22} /></button>
+          <button className="icon" onClick={() => { pause(); setOpen(null); }} aria-label={t("رجوع")}><NavIcon name="back" size={22} /></button>
           <h2 className="h2">{open.name}</h2>
           <span className="icon ghost" />
         </div>
@@ -507,7 +508,7 @@ export function QuranTab() {
             <p key={i} className="ayah">{ay}</p>
           ))}
           {!open.yt && open.comp && (
-            <p className="hint quran-video-note">السورة جوه الفيديو ده</p>
+            <p className="hint quran-video-note">{t("السورة جوه الفيديو ده")}</p>
           )}
           {videoId && (
             <div className="quran-video">
@@ -526,10 +527,10 @@ export function QuranTab() {
           <>
             <div className="quran-controls">
               <motion.button className="cta" whileTap={{ scale: 0.95 }} onClick={playing ? pause : play}>
-                {playing ? "⏸ وقف" : "▶ اسمع"}
+                {t(playing ? "⏸ وقف" : "▶ اسمع")}
               </motion.button>
               <motion.button className="cta ghost-cta" whileTap={{ scale: 0.95 }} onClick={replay}>
-                🔁 من الأول
+                {t("🔁 من الأول")}
               </motion.button>
               <motion.button
                 className={"cta ghost-cta" + (loop ? " loop-on" : "")}
@@ -539,11 +540,11 @@ export function QuranTab() {
                   setLoop((v) => !v);
                 }}
               >
-                {loop ? "♾️ التكرار شغّال" : "♾️ كرّر السورة"}
+                {t(loop ? "♾️ التكرار شغّال" : "♾️ كرّر السورة")}
               </motion.button>
             </div>
             <div className="progress-wrap">
-              <div className="progress interactive" onClick={seek} role="slider" aria-label="تقدم التلاوة" aria-valuenow={Math.round(progress * 100)}>
+              <div className="progress interactive" onClick={seek} role="slider" aria-label={t("تقدم التلاوة")} aria-valuenow={Math.round(progress * 100)}>
                 <span style={{ width: `${Math.round(progress * 100)}%` }} />
               </div>
               {timeInfo.dur > 0 && (
@@ -552,8 +553,8 @@ export function QuranTab() {
                 </span>
               )}
             </div>
-            {missing[open.n] && <p className="hint">التلاوة لسه مش موجودة على الجهاز</p>}
-            {!missing[open.n] && blocked[open.n] && <p className="hint">الصوت مش شغال دلوقتي، دوس على اسمع تاني</p>}
+            {missing[open.n] && <p className="hint">{t("التلاوة لسه مش موجودة على الجهاز")}</p>}
+            {!missing[open.n] && blocked[open.n] && <p className="hint">{t("الصوت مش شغال دلوقتي، دوس على اسمع تاني")}</p>}
           </>
         )}
       </div>
@@ -562,8 +563,8 @@ export function QuranTab() {
 
   return (
     <div className="tabpage">
-      <h2 className="h2">القرآن الكريم</h2>
-      <p className="hint">تلاوة من قناة داوود للأطفال</p>
+      <h2 className="h2">{t("القرآن الكريم")}</h2>
+      <p className="hint">{t("تلاوة من قناة داوود للأطفال")}</p>
       <div className="cards">
         {QURAN_SURAHS.map((s, i) => (
           <motion.button
@@ -579,7 +580,7 @@ export function QuranTab() {
             <span className="surah-num">{s.n}</span>
             <span className="surah-name">{s.name}</span>
             <span className="surah-icon">▶</span>
-            {missing[s.n] && <span className="surah-missing">التلاوة لسه بتتحمل</span>}
+            {missing[s.n] && <span className="surah-missing">{t("التلاوة لسه بتتحمل")}</span>}
           </motion.button>
         ))}
       </div>

@@ -1,9 +1,16 @@
-/* محرّك الصوت: مقاطع mp3 جوّه التطبيق، وكلام الجهاز كخطة بديلة */
-import { AUDIO, AUDIO_ALIAS, AUDIO_DIR } from "./audioManifest.js";
+/* محرّك الصوت: مقاطع mp3 جوّه التطبيق، وكلام الجهاز كخطة بديلة.
+   كل لغة ليها باقتها: العربي في assets/audio/ والإنجليزي في assets/audio/en/.
+   لو مقطع اللغة مش موجود (أو الباقة لسه ما نزلتش) بننطق بكلام الجهاز بنفس اللغة. */
+import { AUDIO, AUDIO_EN, AUDIO_ALIAS, AUDIO_DIR, AUDIO_DIR_EN } from "./audioManifest.js";
+import { isEn } from "./i18n.js";
 
-let clipsReady = false;
-let available = 0;
+const PACKS = { ar: AUDIO, en: AUDIO_EN };
+const DIRS = { ar: AUDIO_DIR, en: AUDIO_DIR_EN };
+const ready = { ar: false, en: false };
+const counts = { ar: 0, en: 0 };
 const cache = new Map();
+
+const lang = () => (isEn() ? "en" : "ar");
 const played = {};
 let current = null;
 let seqToken = 0;
@@ -16,42 +23,58 @@ function push(entry) {
 }
 
 export async function probeClips() {
-  try {
-    const r = await fetch(`${AUDIO_DIR}index.json`, { cache: "no-cache" });
-    if (!r.ok) throw new Error(`http ${r.status}`);
-    const list = await r.json();
-    clipsReady = true;
-    available = Array.isArray(list) ? list.length : list.count || 0;
-    push({ event: "clips-ready", count: available });
-  } catch (e) {
-    clipsReady = false;
-    push({ event: "clips-missing" });
-  }
-  return clipsReady;
+  await Promise.all(
+    ["ar", "en"].map(async (l) => {
+      try {
+        const r = await fetch(`${DIRS[l]}index.json`, { cache: "no-cache" });
+        if (!r.ok) throw new Error(`http ${r.status}`);
+        const list = await r.json();
+        ready[l] = true;
+        counts[l] = Array.isArray(list) ? list.length : list.count || 0;
+      } catch (e) {
+        ready[l] = false;
+        counts[l] = 0;
+      }
+      push({ event: ready[l] ? "clips-ready" : "clips-missing", lang: l, count: counts[l] });
+    })
+  );
+  return ready[lang()];
 }
 
 export const clipsInfo = () => ({
-  ready: clipsReady,
-  available,
+  ready: ready[lang()],
+  available: counts[lang()],
+  lang: lang(),
+  readyByLang: { ...ready },
   played: { ...played },
   log: log.slice(-40),
 });
 
-function element(key, entry) {
-  let a = cache.get(key);
+function element(key, entry, l) {
+  const ck = l + ":" + key;
+  let a = cache.get(ck);
   if (!a) {
     a = new Audio();
     a.preload = "auto";
-    a.src = `${AUDIO_DIR}${entry.f}`;
+    a.src = `${DIRS[l]}${entry.f}`;
     a.addEventListener("playing", () => push({ event: "playing", key }));
     a.addEventListener("ended", () => {
       played[key] = (played[key] || 0) + 1;
       push({ event: "ended", key, dur: Math.round((a.duration || 0) * 100) / 100 });
     });
-    a.addEventListener("error", () => push({ event: "error", key }));
-    cache.set(key, a);
+    a.addEventListener("error", () => push({ event: "error", key, lang: l }));
+    cache.set(ck, a);
   }
   return a;
+}
+
+/* مقطع المفتاح في اللغة الحالية. العربي أساس، والإنجليزي لو موجود،
+   والمفاتيح العربي بحتًا (الأدعية وكلمات درس أول حرف) بتفضل بمقطعها العربي. */
+function pick(key) {
+  const l = lang();
+  if (l === "en" && PACKS.en[key]) return { l: "en", entry: PACKS.en[key] };
+  if (PACKS.ar[key]) return { l: "ar", entry: PACKS.ar[key] };
+  return null;
 }
 
 function start(a, key, text, onFail) {
@@ -65,7 +88,7 @@ function start(a, key, text, onFail) {
   try {
     a.currentTime = 0;
   } catch (e) {}
-  push({ event: "request", key, file: AUDIO[key] && AUDIO[key].f });
+  push({ event: "request", key, file: (PACKS[lang()][key] || AUDIO[key] || {}).f });
   const p = a.play();
   if (p && p.catch) {
     p.catch((err) => {
@@ -81,32 +104,43 @@ function start(a, key, text, onFail) {
 const synth = typeof window !== "undefined" ? window.speechSynthesis : null;
 const canSpeak = !!(synth && window.SpeechSynthesisUtterance);
 let voice = null;
+const voices = { ar: null, en: null };
 function refreshVoice() {
   if (!canSpeak) return;
   const list = synth.getVoices() || [];
-  let any = null;
-  let eg = null;
+  let arAny = null;
+  let arEg = null;
+  let enAny = null;
+  let enGb = null;
   for (const v of list) {
-    const lang = (v.lang || "").toLowerCase();
-    if (lang.indexOf("ar") === 0) {
-      if (!any) any = v;
-      if (lang.indexOf("ar-eg") === 0) eg = v;
+    const l = (v.lang || "").toLowerCase();
+    if (l.indexOf("ar") === 0) {
+      if (!arAny) arAny = v;
+      if (l.indexOf("ar-eg") === 0) arEg = v;
+    } else if (l.indexOf("en") === 0) {
+      if (!enAny) enAny = v;
+      if (l.indexOf("en-gb") === 0) enGb = v;
     }
   }
-  if (any) voice = eg || any;
+  voices.ar = arEg || arAny;
+  voices.en = enGb || enAny;
+  voice = voices[lang()];
 }
 if (canSpeak) {
   refreshVoice();
   synth.onvoiceschanged = refreshVoice;
 }
 
-export function speak(text) {
+export function speak(text, forceLang) {
   if (!canSpeak || !text) return;
   refreshVoice();
+  // النص العربي بيتنطق بصوت عربي حتى لو الواجهة إنجليزي
+  const l = forceLang || (/[\u0600-\u06FF]/.test(text) ? "ar" : lang());
+  const v = voices[l];
   try {
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = voice ? voice.lang : "ar-EG";
-    if (voice) u.voice = voice;
+    u.lang = v ? v.lang : l === "en" ? "en-GB" : "ar-EG";
+    if (v) u.voice = v;
     u.rate = 0.92;
     u.pitch = 1.05;
     synth.cancel();
@@ -129,10 +163,10 @@ function resolveKey(key) {
 
 export function say(key, fallbackText) {
   key = resolveKey(key);
-  const entry = AUDIO[key];
-  const text = (entry && entry.t) || fallbackText || "";
-  if (clipsReady && entry) {
-    start(element(key, entry), key, text, () => speak(text));
+  const hit = pick(key);
+  const text = (hit && hit.entry.t) || fallbackText || "";
+  if (hit && ready[hit.l]) {
+    start(element(key, hit.entry, hit.l), key, text, () => speak(text));
     return;
   }
   speak(text);
@@ -153,13 +187,14 @@ export function playSequence(keys, done) {
       return;
     }
     const key = keys[i++];
-    const entry = AUDIO[key];
-    if (!clipsReady || !entry) {
-      if (entry) speak(entry.t);
-      setTimeout(step, entry ? 2400 : 400);
+    const hit = pick(key);
+    if (!hit || !ready[hit.l]) {
+      if (hit) speak(hit.entry.t);
+      setTimeout(step, hit ? 2400 : 400);
       return;
     }
-    const a = element(key, entry);
+    const entry = hit.entry;
+    const a = element(key, entry, hit.l);
     let fired = false;
     const adv = () => {
       if (fired) return;

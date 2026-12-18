@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { t } from "./i18n.js";
 
 const Expand = () => (
   <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -59,8 +60,8 @@ export function FullScreenButton({ className = "parent-btn fs-btn" }) {
       className={className}
       whileTap={{ scale: 0.9 }}
       onClick={toggle}
-      aria-label={on ? "خروج من ملء الشاشة" : "ملء الشاشة"}
-      title={on ? "خروج من ملء الشاشة" : "ملء الشاشة"}
+      aria-label={t(on ? "خروج من ملء الشاشة" : "ملء الشاشة")}
+      title={t(on ? "خروج من ملء الشاشة" : "ملء الشاشة")}
     >
       {on ? <Collapse /> : <Expand />}
     </motion.button>

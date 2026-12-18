@@ -3,6 +3,7 @@ const SETTINGS_KEY = "tamim-settings-v1";
 const STATS_KEY = "tamim-stats-v1";
 
 const DEFAULT_SETTINGS = {
+  language: "ar",
   realisticImages: true,
   sfxEnabled: true,
   showLabelsAfterAnswer: true,

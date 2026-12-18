@@ -4,6 +4,7 @@ import { PRACTICAL_ACTIVITIES, HANDS_STORE, ENV_STORE } from "./practical.js";
 import { sfx, unlockAudio } from "./audio.js";
 import { NavIcon } from "./NavIcons.jsx";
 import Ill from "./Ill.jsx";
+import { t as tr } from "./i18n.js";
 
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -60,36 +61,36 @@ export default function HandsScreen({ onExit }) {
     return (
       <motion.section className="screen tabpage-wrap screen-in" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
         <div className="reader-top">
-          <button className="icon" onClick={() => { sfx.tap(); setOpenId(null); }} aria-label="رجوع">
+          <button className="icon" onClick={() => { sfx.tap(); setOpenId(null); }} aria-label={tr("رجوع")}>
             <NavIcon name="back" size={22} />
           </button>
-          <h2 className="h2">{activity.name}</h2>
+          <h2 className="h2">{tr(activity.name)}</h2>
           <span className="icon ghost" />
         </div>
         <div className="tabpage know-page hands-page">
-          <p className="hint">{activity.intro}</p>
+          <p className="hint">{tr(activity.intro)}</p>
 
           <div className="hands-block">
-            <h3 className="h3">هات من البيت إيه</h3>
+            <h3 className="h3">{tr("هات من البيت إيه")}</h3>
             <ul className="know-steps-list">
-              {activity.tools.map((t, i) => (
-                <li key={i}>{t}</li>
+              {activity.tools.map((tool, i) => (
+                <li key={i}>{tr(tool)}</li>
               ))}
             </ul>
           </div>
 
           <div className="hands-block">
-            <h3 className="h3">إنت تعمل إيه قدامه</h3>
+            <h3 className="h3">{tr("إنت تعمل إيه قدامه")}</h3>
             <ol className="know-steps-list">
-              {activity.steps.map((s, i) => (
-                <li key={i}>{s}</li>
+              {activity.steps.map((st, i) => (
+                <li key={i}>{tr(st)}</li>
               ))}
             </ol>
           </div>
 
           <div className="hands-block hands-error">
-            <h3 className="h3">هو يعرف إنه غلط إزاي</h3>
-            <p className="hands-error-text">{activity.error}</p>
+            <h3 className="h3">{tr("هو يعرف إنه غلط إزاي")}</h3>
+            <p className="hands-error-text">{tr(activity.error)}</p>
           </div>
 
           <div className="hands-done">
@@ -101,12 +102,16 @@ export default function HandsScreen({ onExit }) {
                 markDone(activity.id);
               }}
             >
-              {doneToday ? "عملناها النهاردة" : "عملناها"}
+              {tr(doneToday ? "عملناها النهاردة" : "عملناها")}
             </button>
             <p className="hint">
               {days.length
-                ? `اتعمل ${days.length} ${days.length === 1 ? "مرة" : "مرات"} · آخر مرة ${days[days.length - 1]}`
-                : "لسه ما عملناهاش"}
+                ? tr("اتعمل {n} {unit} · آخر مرة {d}", {
+                    n: days.length,
+                    unit: tr(days.length === 1 ? "مرة" : "مرات"),
+                    d: days[days.length - 1],
+                  })
+                : tr("لسه ما عملناهاش")}
             </p>
           </div>
         </div>
@@ -117,22 +122,26 @@ export default function HandsScreen({ onExit }) {
   return (
     <motion.section className="screen tabpage-wrap screen-in" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
       <div className="reader-top">
-        <button className="icon" onClick={() => { sfx.tap(); onExit(); }} aria-label="رجوع">
+        <button className="icon" onClick={() => { sfx.tap(); onExit(); }} aria-label={tr("رجوع")}>
           <NavIcon name="back" size={22} />
         </button>
-        <h2 className="h2">شغل بإيدك</h2>
+        <h2 className="h2">{tr("شغل بإيدك")}</h2>
         <span className="icon ghost" />
       </div>
       <div className="tabpage know-page hands-page">
         <p className="hint">
-          اتناشر نشاط حقيقي من الحياة العملية. كل واحد فيهم الغلط فيه بيبان لوحده، من غير ما حد يقول «غلط».
+          {tr("اتناشر نشاط حقيقي من الحياة العملية. كل واحد فيهم الغلط فيه بيبان لوحده، من غير ما حد يقول «غلط».")}
         </p>
         {onShelf.length > 0 && (
           <p className="hands-shelf">
-            على الرف الأسبوع ده: {onShelf.map((id) => {
-              const a = PRACTICAL_ACTIVITIES.find((x) => x.id === id);
-              return a ? a.name : "";
-            }).join(" · ")}
+            {tr("على الرف الأسبوع ده: {x}", {
+              x: onShelf
+                .map((id) => {
+                  const a = PRACTICAL_ACTIVITIES.find((x) => x.id === id);
+                  return a ? tr(a.name) : "";
+                })
+                .join(" · "),
+            })}
           </p>
         )}
         <div className="hands-grid">
@@ -154,16 +163,18 @@ export default function HandsScreen({ onExit }) {
                 }}
               >
                 <span className="hands-emoji" aria-hidden="true"><Ill e={a.emoji} forceIcon /></span>
-                <span className="hands-name">{a.name}</span>
+                <span className="hands-name">{tr(a.name)}</span>
                 <span className="hands-state">
-                  {days.length ? `${days.length} مرة · آخر مرة ${days[days.length - 1]}` : "لسه ما عملناهاش"}
+                  {days.length
+                    ? tr("{n} مرة · آخر مرة {d}", { n: days.length, d: days[days.length - 1] })
+                    : tr("لسه ما عملناهاش")}
                 </span>
               </motion.button>
             );
           })}
         </div>
         <p className="hint">
-          البنود دي بتتجهز في البيت: رف في مستوى إيده، ومن ٤ لـ٦ أنشطة بس عليه. باقي التجهيز في ركن ولي الأمر.
+          {tr("البنود دي بتتجهز في البيت: رف في مستوى إيده، ومن ٤ لـ٦ أنشطة بس عليه. باقي التجهيز في ركن ولي الأمر.")}
         </p>
       </div>
     </motion.section>

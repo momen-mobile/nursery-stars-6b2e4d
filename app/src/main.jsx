@@ -4,6 +4,11 @@ import App from "./App.jsx";
 import "./styles.css";
 import "./tv.css";
 import { installRemoteNav } from "./tv.js";
+import { setLang } from "./i18n.js";
+import { loadSettings } from "./settings.js";
+
+// اللغة قبل أول رسم للصفحة، عشان الاتجاه ما يتقلبش بعد ما التطبيق يفتح
+setLang(loadSettings().language);
 
 createRoot(document.getElementById("root")).render(<App />);
 
