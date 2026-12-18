@@ -29,6 +29,8 @@ export function BottomNav({ active, onPick }) {
     { id: "daily", label: "يومية", icon: "daily" },
     { id: "menu", label: "منيو", icon: "menu" },
     { id: "quran", label: "قرآن", icon: "quran" },
+    { id: "social", label: "سوشيال", icon: "media" },
+    { id: "clay", label: "صلصال", icon: "clay" },
   ];
   return (
     <nav className="bottom-nav" aria-label="التنقل الرئيسي">

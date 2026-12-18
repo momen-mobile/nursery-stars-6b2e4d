@@ -7,6 +7,7 @@ import { BottomNav, MenuTab, DailyTab, QuranTab } from "./tabs.jsx";
 import { KnowledgeScreen } from "./knowledge.jsx";
 import HandsScreen from "./hands.jsx";
 import GamesTab from "./GamesTab.jsx";
+import MediaTab from "./MediaTab.jsx";
 import { NavIcon } from "./NavIcons.jsx";
 import Ill, { VisualModeContext } from "./Ill.jsx";
 import ParentModal from "./ParentModal.jsx";
@@ -841,6 +842,8 @@ export default function App() {
               {tab === "daily" && <DailyTab />}
               {tab === "quran" && <QuranTab />}
               {tab === "games" && <GamesTab />}
+              {tab === "social" && <MediaTab kind="social" onExit={() => setScreen("home")} />}
+              {tab === "clay" && <MediaTab kind="clay" onExit={() => setScreen("home")} />}
             </motion.section>
           )}
 

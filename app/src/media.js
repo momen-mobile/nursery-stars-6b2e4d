@@ -1,0 +1,301 @@
+// بيانات تبويبَي «سوشيال ميديا» و«صلصال».
+// كل لينك اتأكدنا منه قبل ما يدخل الملف، وكل كارت ليه كود أربع حروف ثابت
+// (مشتق من نص اللينك نفسه، ومن غير 0/O و1/I عشان يتقرا ويتكتب على ريموت التلفزيون).
+
+export const PLATFORMS = {
+  yt: { label: "يوتيوب", short: "YT" },
+  tt: { label: "تيك توك", short: "TT" },
+  ig: { label: "إنستجرام", short: "IG" },
+  fb: { label: "فيسبوك", short: "FB" },
+};
+
+export const SOCIAL_SECTIONS = [
+  {
+    id: "practical",
+    title: "الحياة العملية",
+    blurb: "أنشطة الطفل يعملها بإيده لوحده: صب، نقل، فرز، لبس. الغلط فيها بيبان لوحده من غير ما حد يقول «غلط».",
+    tags: [
+      { p: "tt", tag: "انشطة_منتسوري", url: "https://www.tiktok.com/tag/انشطة_منتسوري" },
+      { p: "tt", tag: "الحياة_العملية", url: "https://www.tiktok.com/tag/الحياة_العملية" },
+      { p: "ig", tag: "انشطة_منتسوري", url: "https://www.instagram.com/explore/tags/انشطة_منتسوري/" },
+      { p: "fb", tag: "انشطة_منتسوري", url: "https://www.facebook.com/hashtag/انشطة_منتسوري" },
+      { p: "yt", tag: "نشاط صب الماء للاطفال", url: "https://www.youtube.com/results?search_query=نشاط+صب+الماء+للاطفال" },
+    ],
+    topics: [
+      { k: "صب الماء", items: [
+        { c: "5TVM", p: "yt", u: "https://www.youtube.com/watch?v=bWaPEiOLYT0", t: "سكب الماء ١", d: "درس سكب الماء من إبريق لكوب، خطوة بخطوة بأسلوب مونتيسوري.", n: "إبريق ماء + كوب + صينية", a: "My Works Montessori" },
+        { c: "Y725", p: "yt", u: "https://www.youtube.com/watch?v=ukGcDGRhEPU", t: "سكب الماء ٢", d: "الجزء التاني: سكب من إبريق لأكتر من كوب، وتنشيف اللي يتكب.", n: "إبريق + أكواب + سفرة", a: "My Works Montessori" },
+        { c: "GEQS", p: "yt", u: "https://www.youtube.com/watch?v=Tbyv7zpE8EU", t: "صب الماء وأهدافه", d: "شرح نشاط صب الماء وهدفه، وأنشطة مياه تانية تعملها.", n: "إبريق + طبق + مية", a: "إبداع التدريس" },
+        { c: "XRVG", p: "yt", u: "https://www.youtube.com/watch?v=8OVCRRXuL6c", t: "صب السوائل | مونتيسوري ١٠١", d: "حلقة قصيرة بأدوات البيت: إزاي تبدأ صب السوائل مع طفلك.", n: "كوبين + إبريق من مطبخك", a: "Enab Baladi" },
+        { c: "E89M", p: "yt", u: "https://www.youtube.com/watch?v=86nQSJ-BENY", t: "صب في ثلاث أوعية", d: "سكب من إبريق لثلاث أوعية بأحجام مختلفة، تمرين تحكم في اليد.", n: "إبريق + ٣ أوعية", a: "Hania's Montessori World" },
+      ] },
+      { k: "نقل", items: [
+        { c: "LXSK", p: "yt", u: "https://www.youtube.com/watch?v=Ho5OMpz8s9w", t: "النقل بالملعقة وبالإيد", d: "نقل حبوب جافة بالملعقة وبعدها بالإيد، من ركن الحياة العملية.", n: "ملعقة + بولة + حبوب", a: "مريم شفيق - شمس المونتيسوري" },
+        { c: "8WAN", p: "yt", u: "https://www.youtube.com/watch?v=6JyeiYRNDRs", t: "تمرين النقل بالملعقة", d: "عرض تمرين النقل بالملعقة من مدربة مونتيسوري معتمدة.", n: "ملعقة + وعاءين", a: "قناة مونتيسوري GMK&MTI" },
+        { c: "KAG7", p: "yt", u: "https://www.youtube.com/watch?v=1tyfqT3RGtY", t: "نقل بالملقط وبعدها فرز", d: "نقل حبوب بالملقط وبعدين فرزها، تمرين دقة الصوابع.", n: "ملقط + حبوب بلونين", a: "مريم شفيق - شمس المونتيسوري" },
+        { c: "F48B", p: "yt", u: "https://www.youtube.com/watch?v=TQEC4ONmKP0", t: "النقل بالملقط", d: "تمرين النقل بالملقط خطوة بخطوة.", n: "ملقط + كرات", a: "قناة مونتيسوري GMK&MTI" },
+        { c: "KVMQ", p: "yt", u: "https://www.youtube.com/watch?v=VMOQxSWdq9A", t: "نقل كرات صوف بملقط", d: "نقل كرات صوف بملقط طعام، نشاط تجهزه في دقايق.", n: "ملقط مطبخ + كرات صوف", a: "Arabic Montessori" },
+        { c: "VSQ9", p: "yt", u: "https://www.youtube.com/watch?v=wKp-_8VeKYM", t: "استخدام الملعقة", d: "شرح نشاط الملعقة وهدفه في استقلال الطفل.", n: "ملعقة + وعاءين", a: "Wonderful World of Montessori" },
+        { c: "96QD", p: "yt", u: "https://www.youtube.com/watch?v=FqDveYADo0M", t: "النقل الجاف بالملعقة", d: "نشاط نقل جاف بالملعقة من قناة طرق التربية الحديثة.", n: "ملعقة + بولة + حبوب", a: "قناة طرق التربية الحديثة" },
+      ] },
+      { k: "فرز", items: [
+        { c: "49NV", p: "yt", u: "https://www.youtube.com/watch?v=puSFlxdtns4", t: "فرز الأشكال", d: "فرز الأشكال الخشبية وربط كل شكل باسمه.", n: "فارز أشكال خشب", a: "عالم كلماتي" },
+        { c: "3K67", p: "yt", u: "https://www.youtube.com/watch?v=pJ44n4gL9Z4", t: "أنشطة الفرز والتطابق", d: "أفكار فرز وتصنيف تزوّد انتباه الطفل وإدراكه.", n: "أزرار أو أشكال + أطباق", a: "استاذة سناء" },
+        { c: "G7AU", p: "yt", u: "https://www.youtube.com/watch?v=xF2sm2ZZ0NE", t: "فرز أزرار الأشكال", d: "فرز أزرار بأشكال مختلفة: دقة حركة وإدراك بصري.", n: "أزرار بأشكال + علبة", a: "childcareland" },
+        { c: "VZNH", p: "yt", u: "https://www.youtube.com/watch?v=6beaURbLGkw", t: "اعمل فارز أشكال بنفسك", d: "تصنيع فارز أشكال مونتيسوري من خامات بسيطة.", n: "كرتون + أشكال + مقص", a: "Craft Chutney" },
+      ] },
+      { k: "لبس وإطارات", items: [
+        { c: "AYFM", p: "yt", u: "https://www.youtube.com/watch?v=rEcvsRu3z48", t: "إطارات الملابس", d: "شرح إطار السوستة والأزرار وهدفه وإزاي تعمله في البيت.", n: "إطار خشب + سوستة أو زرار", a: "مريم شفيق - شمس المونتيسوري" },
+        { c: "QSVL", p: "yt", u: "https://www.youtube.com/watch?v=f9_MVFF8HV8", t: "نشاط ربط الحذاء", d: "تعليم ربط الحذاء خطوة بخطوة كرعاية ذاتية.", n: "جزمة بحلقات", a: "دكتورة ماما" },
+        { c: "MX9Q", p: "yt", u: "https://www.youtube.com/watch?v=qLXazWwR7Nw", t: "ارتداء وخلع + أزرار", d: "مهارة اللبس والخلع وقفل الأزرار في تمرين واحد.", n: "قميص بأزرار", a: "ايميل الشعبة" },
+        { c: "2TJB", p: "yt", u: "https://www.youtube.com/watch?v=SW5uEc7tqno", t: "تعليم ربط الحذاء", d: "طريقة تعليم ربط الحذاء بالخطوات من غير عصبية.", n: "جزمة", a: "أ. بشائر الشريف" },
+      ] },
+      { k: "قص وتلميع", items: [
+        { c: "UNK2", p: "yt", u: "https://www.youtube.com/watch?v=w77okWacuKo", t: "مهارة القص", d: "قص بالمقص لتقوية عضلات الإيد قبل الكتابة.", n: "مقص أطفال + ورق", a: "Activity Time" },
+        { c: "ZYEB", p: "yt", u: "https://www.youtube.com/watch?v=PWooCAjowHM", t: "قص وتشكيل بالورق", d: "نشاط ورقي بسيط للقص والتشكيل.", n: "ورق + مقص + صمغ", a: "دروس هاند ميد" },
+        { c: "KXRZ", p: "yt", u: "https://www.youtube.com/watch?v=nKh2hCUEluY", t: "تلميع الأحذية", d: "درس تلميع حذاء: دهان، فرشاة، وتلميع لحد اللمعان.", n: "جزمة + فرشاة + ملمّع", a: "Little Morokot" },
+        { c: "XS6W", p: "yt", u: "https://www.youtube.com/watch?v=lkJXhF-rlz0", t: "تلميع النحاس", d: "تلميع نحاس بقطنة وليمون: تركيز وتنسيق يد وعين.", n: "قطعة نحاس + ليمون + قطن", a: "My First Montessori" },
+      ] },
+      { k: "قوة اليد", items: [
+        { c: "Z2ZH", p: "tt", u: "https://www.tiktok.com/@daliamontessori.c/video/7601568036604103956", t: "تقوية مسكة القلم", d: "نشاط حياة عملية بيقوّي عضلات الصوابع قبل ما يمسك القلم.", n: "مشابك أو ملقط + كرات", a: "dalia montessori" },
+        { c: "LRGS", p: "tt", u: "https://www.tiktok.com/@bloomakids/video/7625959290523733255", t: "تحدي اليد والتركيز", d: "نشاط مونتيسوري بيخلي الطفل يتحدى نفسه ويزوّد تركيزه العميق.", n: "أدوات بسيطة من البيت", a: "bloomakids" },
+      ] },
+      { k: "أفكار مجمعة", items: [
+        { c: "RTMB", p: "yt", u: "https://www.youtube.com/watch?v=sBHY5bi3GoE", t: "أنشطة ١٢–١٨ شهر", d: "أنشطة حياة عملية مناسبة من سنة لسنة ونص.", n: "أدوات المطبخ والبيت", a: "Hazie and Motherhood" },
+        { c: "3JEQ", p: "yt", u: "https://www.youtube.com/watch?v=ZTOHyaAtnmk", t: "١٠ أنشطة ١٨–٢٤ شهر", d: "عشر مهام منزلية الطفل يقدر يعملها بنفسه.", n: "أدوات البيت", a: "Hazie and Motherhood" },
+        { c: "343J", p: "yt", u: "https://www.youtube.com/watch?v=Fmagl6p5sLo", t: "ركن الحياة العملية بالتفصيل", d: "شرح شامل لأقسام الحياة العملية وأدوات كل قسم.", n: "لا حاجة — فيديو شرح", a: "مريم شفيق - شمس المونتيسوري" },
+        { c: "6RHT", p: "yt", u: "https://www.youtube.com/watch?v=PPmc6taWo5A", t: "٦٠ فكرة لعب هادف", d: "ستين فكرة لعب هادف لعمر ١٦–١٨ شهر.", n: "خامات البيت", a: "Maria and Montessori" },
+        { c: "WRUS", p: "yt", u: "https://www.youtube.com/watch?v=hCT7pr6R544", t: "لعبة متاهة خشبية", d: "لعبة متاهة بتنمي التفكير وحل المشكلات عند الطفل.", n: "لعبة متاهة", a: "اللؤلؤ المنثور" },
+      ] },
+    ],
+  },
+  {
+    id: "sensory",
+    title: "حسّي",
+    blurb: "أطباق وأدوات بتشغّل الحواس: لمس، سمع، بصر. أهم تبويب في المونتيسوري قبل أي حاجة تانية.",
+    tags: [
+      { p: "tt", tag: "انشطة_حسية", url: "https://www.tiktok.com/tag/انشطة_حسية" },
+      { p: "ig", tag: "انشطة_حسية", url: "https://www.instagram.com/explore/tags/انشطة_حسية/" },
+      { p: "yt", tag: "انشطة حسية للاطفال", url: "https://www.youtube.com/results?search_query=انشطة+حسية+للاطفال" },
+    ],
+    topics: [
+      { k: "أطباق وأدوات", items: [
+        { c: "H3T4", p: "yt", u: "https://www.youtube.com/watch?v=7e7QzOVKl-Y", t: "١٠ أنشطة حسية للرضع", d: "عشر أفكار حسية من خامات البيت للرضع.", n: "أطباق + خامات أكل آمنة", a: "The Hidden Gem" },
+        { c: "34ZU", p: "yt", u: "https://www.youtube.com/watch?v=OkA78Ulneso", t: "١٠ أنشطة حسية للصغار", d: "نفس الفكرة لعمر أكبر شوية وبخطوات أبسط.", n: "أطباق + خامات البيت", a: "The Hidden Gem" },
+        { c: "ET7P", p: "yt", u: "https://www.youtube.com/watch?v=HM9t0sPK9Yc", t: "أنشطة ٦–٩ أشهر", d: "أنشطة مونتيسوري للزحف واللمس من ٦ لـ٩ شهور.", n: "ألعاب حسية بسيطة", a: "Hazie and Motherhood" },
+        { c: "MH23", p: "yt", u: "https://www.youtube.com/watch?v=QJTByJjg5yM", t: "أنشطة الحواس الخمسة", d: "أدوات وأنشطة لكل حاسة على حدة.", n: "أدوات حسية", a: "مريم شفيق - شمس المونتيسوري" },
+        { c: "2YKD", p: "yt", u: "https://www.youtube.com/watch?v=Zi8QL_KPFJk", t: "٧ ألعاب من خامات البيت", d: "سبع ألعاب تتعمل من حاجات موجودة في كل بيت.", n: "خامات البيت", a: "اختراع" },
+        { c: "AZ2N", p: "yt", u: "https://www.youtube.com/watch?v=YemNqFQre-0", t: "أنشطة لعمر السنتين", d: "أنشطة لزيادة التركيز والإدراك البصري.", n: "خامات البيت", a: "Family Nest" },
+        { c: "FHEG", p: "tt", u: "https://www.tiktok.com/@z.7mc/video/7576316981364739346", t: "أنشطة للتنظيم الذاتي", d: "أنشطة حسية تهدي الطفل وتساعده ينظّم نفسه.", n: "خامات البيت", a: "زيد الدلبحي - معالج وظيفي" },
+        { c: "XF68", p: "tt", u: "https://www.tiktok.com/@speechtherapy_kid/video/7713541434971802887", t: "أنشطة حسية للتواصل", d: "أنشطة حسية من أخصائي نطق لتحفيز التواصل.", n: "خامات البيت", a: "أخصائي نطق" },
+        { c: "X45M", p: "tt", u: "https://www.tiktok.com/@daliamontessori.c/video/7616420792703749396", t: "فقاعات", d: "أكتر نشاط بيحبوه: فقاعات صابون لتدريب النفس والتركيز.", n: "صابون + عصاية فقاعات", a: "dalia montessori" },
+      ] },
+      { k: "صناديق وألوان", items: [
+        { c: "J57G", p: "yt", u: "https://www.youtube.com/watch?v=Ux-e8MWU708", t: "صندوق الألوان الأول", d: "تقديم الألوان بالمطابقة وبعدها الدرس الثلاثي.", n: "٣ أزواج ألوان", a: "مريم شفيق - شمس المونتيسوري" },
+        { c: "28W8", p: "yt", u: "https://www.youtube.com/watch?v=rgWe2Aq0HEc", t: "تقديم صندوق الألوان", d: "طريقة تقديم صندوق الألوان رقم ١ خطوة بخطوة.", n: "أقراص ألوان", a: "El Método Montessori" },
+        { c: "L4NT", p: "yt", u: "https://www.youtube.com/watch?v=YQPsClmTHd4", t: "الألوان — حاسة البصر", d: "نشاط حاسة البصر: صندوق الألوان الأول.", n: "أقراص ألوان", a: "منتسوري بالعربي" },
+        { c: "32YU", p: "yt", u: "https://www.youtube.com/watch?v=fN5E-53HxHc", t: "اسطوانات السمع", d: "أسطوانات صوت من ركن الحسيات: مطابقة الأصوات.", n: "علب + حبوب مختلفة", a: "Ahedalsoulak" },
+      ] },
+    ],
+  },
+  {
+    id: "language",
+    title: "لغة",
+    blurb: "من أصوات الحروف للحروف المصنفرة لصندوق الكلمات. اللغة عند مونتيسوري تبدأ من الإيد والأذن، مش من الكتابة.",
+    tags: [
+      { p: "tt", tag: "تعليم_الحروف", url: "https://www.tiktok.com/tag/تعليم_الحروف" },
+      { p: "ig", tag: "تعليم_الحروف", url: "https://www.instagram.com/explore/tags/تعليم_الحروف/" },
+      { p: "yt", tag: "تعليم الحروف العربية للاطفال", url: "https://www.youtube.com/results?search_query=تعليم+الحروف+العربية+للاطفال" },
+    ],
+    topics: [
+      { k: "حروف", items: [
+        { c: "U28D", p: "yt", u: "https://www.youtube.com/watch?v=ZH2Xor4Cva8", t: "الحروف بأبسط طريقة", d: "تقديم الحروف حسب منهج مونتيسوري خطوة بخطوة.", n: "بطاقات حروف", a: "نجاحي من بيتي" },
+        { c: "ZBPK", p: "yt", u: "https://www.youtube.com/watch?v=aBR4ykCUuwk", t: "صندوق الحروف العربية", d: "صندوق حروف ورقي للطباعة: تركيب الكلمات.", n: "ورق مطبوع + مقص", a: "Alyamama kids" },
+        { c: "M2KU", p: "yt", u: "https://www.youtube.com/watch?v=-IogQfmq8ZM", t: "بطاقات الحروف المصنفرة", d: "صناعة بطاقات الحروف المصنفرة في البيت.", n: "ورق صنفرة + كرتون", a: "في بيتنا كنز" },
+        { c: "KG3T", p: "yt", u: "https://www.youtube.com/watch?v=_pA8rYlZMGM", t: "كتابة الحروف على الملح", d: "كتابة الحروف بإصبع الطفل على ملح أو رمل.", n: "صينية + ملح", a: "نجوى فادي" },
+        { c: "8ZKH", p: "yt", u: "https://www.youtube.com/watch?v=AEHJqatke6E", t: "أصوات حروف العربية", d: "نطق أصوات الحروف مش أسمائها، وده اللي بيوصّل للقراءة.", n: "لا حاجة — استمع بس", a: "قناة السلام العالمية" },
+        { c: "A28T", p: "yt", u: "https://www.youtube.com/watch?v=68T5RB0yhNs", t: "أصوات الحروف الهجائية", d: "تمرين سماع صوت الحرف وأوله في الكلمة.", n: "لا حاجة — استمع بس", a: "Alaa Gazmawi" },
+        { c: "A5XS", p: "tt", u: "https://www.tiktok.com/@qeraa_jood3/video/7690871496218004743", t: "حفظ الحروف بالتكرار", d: "تكرار كل حرف ٣ مرات لحد ما يثبت.", n: "بطاقات حروف", a: "براعم القراءة مع جود" },
+        { c: "6MCT", p: "tt", u: "https://www.tiktok.com/@basem_kids/video/7702158429296528661", t: "حروف بالتشكيل والتعبئة", d: "نشاط تعبئة الحروف بالصلصال أو الخرز لحد ما يشكلها.", n: "صلصال أو خرز + كرتون", a: "سفراء الطفولة" },
+      ] },
+      { k: "منهج اللغة", items: [
+        { c: "R6BK", p: "yt", u: "https://www.youtube.com/watch?v=UsyDvwOESZE", t: "اللغة العربية ٠–٦ (ج١)", d: "خطة اللغة العربية من صفر لست سنين، الجزء الأول.", n: "لا حاجة — خطة للأب", a: "مريم شفيق - شمس المونتيسوري" },
+        { c: "Q8LK", p: "yt", u: "https://www.youtube.com/watch?v=uM8EGn-ECKA", t: "اللغة في البيت", d: "طريقة بسيطة لتطبيق ركن اللغة في البيت.", n: "أدوات بسيطة", a: "مريم شفيق - شمس المونتيسوري" },
+        { c: "F3XA", p: "yt", u: "https://www.youtube.com/watch?v=kbJ7b3LaPz4", t: "٣ أنشطة لغوية للكلام", d: "سلة المفردات والكتب والحوار: ثلاث طرق لتسريع الكلام.", n: "سلة + أشياء حقيقية + كتب", a: "Baby Melons" },
+      ] },
+    ],
+  },
+  {
+    id: "movement",
+    title: "حركة",
+    blurb: "الحركة الكبيرة بتفرّغ الطاقة وبتظبط التوازن، وكل حركة بتتحوّل لتركيز بعدها.",
+    tags: [
+      { p: "tt", tag: "انشطة_حركية", url: "https://www.tiktok.com/tag/انشطة_حركية" },
+      { p: "ig", tag: "انشطة_حركية", url: "https://www.instagram.com/explore/tags/انشطة_حركية/" },
+      { p: "yt", tag: "انشطة حركية للاطفال", url: "https://www.youtube.com/results?search_query=انشطة+حركية+للاطفال" },
+    ],
+    topics: [
+      { k: "المشي على الخط", items: [
+        { c: "X2P8", p: "yt", u: "https://www.youtube.com/watch?v=ofe6WGrtn7Q", t: "المشي على الخط", d: "نشاط حركة كبرى: المشي على خط لاصق أو حبل.", n: "شريط لاصق أو حبل", a: "MarriedtotheFarm" },
+        { c: "DWCF", p: "yt", u: "https://www.youtube.com/watch?v=Yuizyo_0pKU", t: "المشي على خط مستقيم", d: "تطبيق نشاط المشي على الخط في الروضة.", n: "شريط لاصق", a: "روضة مواهب وأفكار" },
+        { c: "7UT2", p: "yt", u: "https://www.youtube.com/watch?v=KiC2lT7v2Os", t: "حركة مع موسيقى", d: "حركة مع موسيقى: تفريغ طاقة وضبط إيقاع.", n: "موسيقى + مساحة", a: "روضة بيتي الثاني" },
+      ] },
+      { k: "توازن وتمارين", items: [
+        { c: "WPLM", p: "yt", u: "https://www.youtube.com/watch?v=1Apoz4F0BqU", t: "تحسين التوازن", d: "شرح مهارات التوازن وأفضل الأنشطة لتحسينها.", n: "وسادة أو خط", a: "Generate Skill" },
+        { c: "6Q56", p: "yt", u: "https://www.youtube.com/watch?v=ECH4J0Hcy2w", t: "١٠ دقايق قوة وتوازن", d: "تمرين منزلي ١٠ دقايق للقوة والتوازن.", n: "مساحة فاضية", a: "Kids Workout" },
+        { c: "V34N", p: "yt", u: "https://www.youtube.com/watch?v=nQRvvaGJhNA", t: "رياضة في البيت", d: "تمرين ١٠ دقايق من غير أي أدوات.", n: "مساحة فاضية", a: "Kids Workout" },
+        { c: "5D3D", p: "yt", u: "https://www.youtube.com/watch?v=gddwAr9VeNs", t: "لعبة الحركات", d: "امشي، اقفز، صفّق، ولما تسمع «قف» تجمّد.", n: "مساحة فاضية", a: "أنغام الأطفال" },
+        { c: "4XPB", p: "yt", u: "https://www.youtube.com/watch?v=vu-WfMkrD3U", t: "حان وقت الحركة", d: "أغنية حركة قصيرة تفصل بين نشاط ونشاط.", n: "مساحة فاضية", a: "arabicwithdina" },
+      ] },
+    ],
+  },
+  {
+    id: "calm",
+    title: "هدوء وتركيز",
+    blurb: "أنشطة بتعلّم الطفل يسكت ويسمع نفسه. دي اللي بتفرق في البيت أكتر من أي حاجة.",
+    tags: [
+      { p: "tt", tag: "العاب_تركيز", url: "https://www.tiktok.com/tag/العاب_تركيز" },
+      { p: "ig", tag: "العاب_تركيز", url: "https://www.instagram.com/explore/tags/العاب_تركيز/" },
+      { p: "yt", tag: "العاب تركيز للاطفال", url: "https://www.youtube.com/results?search_query=العاب+تركيز+للاطفال" },
+    ],
+    topics: [
+      { k: "لعبة الصمت", items: [
+        { c: "7EKG", p: "yt", u: "https://www.youtube.com/watch?v=rPn28B5VRg0", t: "لعبة الصمت", d: "شرح لعبة الصمت: إزاي تبدأها وقد إيه مدتها.", n: "لا حاجة", a: "Sunshine Teachers Training" },
+        { c: "MMTE", p: "yt", u: "https://www.youtube.com/watch?v=j37QLgYJkQs", t: "لعبة الصمت — درس", d: "عرض درس لعبة الصمت بأسلوب مونتيسوري.", n: "لا حاجة", a: "Elizabeth Park" },
+        { c: "BY3F", p: "yt", u: "https://www.youtube.com/watch?v=__1DrMXzk2M", t: "لعبة الصمت في البيت", d: "نشاط حسي هادي يتعمل في البيت بأدوات بسيطة.", n: "أدوات بسيطة", a: "Montessori Academy" },
+        { c: "2D5R", p: "yt", u: "https://www.youtube.com/watch?v=v0hHyg6Sx5U", t: "السكون والصوت", d: "نشاط سمعي: الطفل يسمع السكون الأول وبعدين الصوت.", n: "لا حاجة", a: "مركز التأهيل الاسري" },
+      ] },
+      { k: "استرخاء وتنفس", items: [
+        { c: "GGJ4", p: "yt", u: "https://www.youtube.com/watch?v=tGrb7jmdhT4", t: "تمرين استرخاء", d: "تمرين استرخاء قصير يهدي الطفل ويظبط مشاعره.", n: "مكان هادي", a: "Ismael Aldraemly" },
+        { c: "NT3P", p: "yt", u: "https://www.youtube.com/watch?v=6W-mns_ENpk", t: "يوغا للأطفال ٧ دقايق", d: "جلسة يوغا قصيرة للتركيز والتهدئة.", n: "سجادة", a: "Yoga For You" },
+        { c: "LN47", p: "yt", u: "https://www.youtube.com/watch?v=INxb0UO7yGY", t: "تنفس عميق ٥ دقايق", d: "جلسة تنفس عميق تتعمل مع الطفل قبل النوم.", n: "مكان هادي", a: "ثيتا" },
+        { c: "CBNW", p: "yt", u: "https://www.youtube.com/watch?v=8YdzlurHzvQ", t: "٥ أنشطة تركيز", d: "خمس أنشطة مونتيسوري من خامات البيت للتركيز والانتباه.", n: "خامات البيت", a: "ريري المبدعة" },
+        { c: "DLLW", p: "yt", u: "https://www.youtube.com/watch?v=LdKQpFbj7y0", t: "موسيقى لضبط التركيز", d: "مقطع إيقاعي بيستخدم لتهدئة فرط الحركة وضبط التركيز.", n: "سماعة", a: "Éduca_chama" },
+      ] },
+    ],
+  },
+];
+
+export const CLAY_SECTIONS = [
+  {
+    id: "animals",
+    title: "حيوانات",
+    blurb: "ابدأ بكتلة واحدة صغيرة: كورة، بعدين راس، بعدين أرجل. الحيوانات أسهل حاجة يبدأ بيها الطفل.",
+    tags: [
+      { p: "tt", tag: "صلصال_حيوانات", url: "https://www.tiktok.com/tag/صلصال_حيوانات" },
+      { p: "ig", tag: "صلصال", url: "https://www.instagram.com/explore/tags/صلصال/" },
+      { p: "yt", tag: "صلصال حيوانات للاطفال", url: "https://www.youtube.com/results?search_query=صلصال+حيوانات+للاطفال" },
+    ],
+    topics: [
+      { k: "حيوانات صغيرة", items: [
+        { c: "WX39", p: "yt", u: "https://www.youtube.com/watch?v=i324L1ITKL8", t: "سلحفاة بمعجون", d: "سلحفاة من معجون أطفال في دقايق.", n: "معجون بلونين", a: "معجون اطفال" },
+        { c: "DLZZ", p: "yt", u: "https://www.youtube.com/watch?v=xOIPwI1noMQ", t: "سمكة بمعجون", d: "سمكة من معجون أطفال، خطوات بسيطة.", n: "معجون + سكينة بلاستيك", a: "معجون اطفال" },
+        { c: "XHM7", p: "yt", u: "https://www.youtube.com/watch?v=izFPW62yXG4", t: "سلحفاة بالصلصال", d: "سلحفاة سهلة خطوة بخطوة.", n: "صلصال أخضر + بني", a: "Drawings In Action" },
+        { c: "5Y8C", p: "yt", u: "https://www.youtube.com/watch?v=_FoD3HrOsVU", t: "فأر", d: "فأر من أربع ألوان صلصال بخطوات قصيرة.", n: "صلصال ٤ ألوان", a: "Claytoon" },
+        { c: "CH56", p: "yt", u: "https://www.youtube.com/watch?v=sN-x_EX4Jxk", t: "٥ حيوانات من كتلة واحدة", d: "حلزون وأخطبوط وعصفور وفراشة ودودة بدون قوالب.", n: "صلصال + إيدين", a: "معهد و روضة الإبداع" },
+        { c: "RSBS", p: "tt", u: "https://www.tiktok.com/@tarekartnia/video/7639722373826006273", t: "الفار من صلصال الفوم", d: "لعبة الفار من صلصال الفوم مع طارق ارتنيا.", n: "صلصال فوم رمادي + وردي", a: "Tarek Artnia" },
+      ] },
+      { k: "حيوانات خطوة بخطوة", items: [
+        { c: "SLMB", p: "yt", u: "https://www.youtube.com/watch?v=InQEXGZxkeE", t: "٥ حيوانات سهلة #١", d: "خمس حيوانات صغيرة للمبتدئين في فيديو واحد.", n: "صلصال بألوان", a: "Clueless Crafts" },
+        { c: "P2JF", p: "yt", u: "https://www.youtube.com/watch?v=ya39eLG0nyU", t: "٥ حيوانات سهلة #٣", d: "خمس حيوانات تانية بنفس الطريقة السهلة.", n: "صلصال بألوان", a: "Clueless Crafts" },
+        { c: "7KFA", p: "yt", u: "https://www.youtube.com/watch?v=D5Arm-4mC7o", t: "٤ حيوانات سهلة #٧", d: "أربع حيوانات بأربع طرق مختلفة.", n: "صلصال بألوان", a: "Clueless Crafts" },
+        { c: "7W5H", p: "yt", u: "https://www.youtube.com/watch?v=6d2WBEIBnjk", t: "حصان", d: "حصان صغير من الطين بخطوات واضحة.", n: "صلصال بني + أسود", a: "Clueless Crafts" },
+        { c: "2CVG", p: "yt", u: "https://www.youtube.com/watch?v=k4MIF8cG8Ow", t: "منحوتة حيوان بالطين الهوائي", d: "منحوتة حيوان بالطين اللي بينشف في الهوا، للمبتدئين.", n: "طين إير دراي + مية", a: "Red Rocking Bird" },
+        { c: "FNUA", p: "yt", u: "https://www.youtube.com/watch?v=Ljs36xh6RuA", t: "حيواناتك المفضلة", d: "خطوات سهلة لعمل حيوانات بالصلصال.", n: "صلصال بألوان", a: "Lollipop kids" },
+      ] },
+      { k: "حيوانات البحر", items: [
+        { c: "SRWC", p: "yt", u: "https://www.youtube.com/watch?v=P47rR2xKL4s", t: "حيوانات بحرية وأسماؤها", d: "تشكيل حيوانات بحرية مع تعلم أسمائها.", n: "صلصال بألوان", a: "The Crazy Color TV" },
+        { c: "PV4M", p: "yt", u: "https://www.youtube.com/watch?v=GQqi6vlVwTc", t: "حيوانات البحر (فيديو طويل)", d: "فيديو طويل: حوت وأخطبوط وأسماك مع أسمائها.", n: "صلصال بألوان", a: "Light Hippo" },
+        { c: "PVYZ", p: "yt", u: "https://www.youtube.com/watch?v=ayEu-xLnDM4", t: "أشكال وحيوانات وألوان", d: "أشكال وحيوانات مع تعليم الألوان بالعربي والإنجليزي.", n: "صلصال بألوان", a: "Lollipop kids" },
+      ] },
+    ],
+  },
+  {
+    id: "food",
+    title: "أكل",
+    blurb: "الأكل أسهل مدخل للصلصال: الطفل عارف شكل الموزة والبطيخة، فبيتحمس يطلعها بإيده.",
+    tags: [
+      { p: "tt", tag: "صلصال_فواكه", url: "https://www.tiktok.com/tag/صلصال_فواكه" },
+      { p: "ig", tag: "صلصال_اكل", url: "https://www.instagram.com/explore/tags/صلصال_اكل/" },
+      { p: "yt", tag: "صلصال اكل للاطفال", url: "https://www.youtube.com/results?search_query=صلصال+اكل+للاطفال" },
+    ],
+    topics: [
+      { k: "فواكه وخضار", items: [
+        { c: "W8EE", p: "yt", u: "https://www.youtube.com/watch?v=CMs1tXNR9Z8", t: "بطيخ", d: "قطعة بطيخ من المعجون في دقايق.", n: "معجون أحمر + أخضر", a: "Jessy Toys 911" },
+        { c: "C4DL", p: "yt", u: "https://www.youtube.com/watch?v=3q7hK_Sz-gI", t: "١٠ أشكال فواكه", d: "عشر فواكه بصلصال الفوم، أفكار سهلة وسريعة.", n: "صلصال فوم بألوان", a: "عالم دنيا" },
+        { c: "R5AS", p: "yt", u: "https://www.youtube.com/watch?v=qhsFPkau60s", t: "فراولة وجزر وأناناس وبطيخ", d: "أربع أشكال فواكه سهلة جدا.", n: "صلصال فوم", a: "اخلاص ياسر" },
+        { c: "4YSY", p: "yt", u: "https://www.youtube.com/watch?v=SWCN-4O6lAE", t: "فواكه بالصلصال", d: "طريقة تشكيل الفواكه مع أسمائها وألوانها.", n: "صلصال أو طين اصطناعي", a: "Ardi Lab" },
+        { c: "AED4", p: "tt", u: "https://www.tiktok.com/@farhjaeqepf/video/7599571756734532871", t: "صحن فواكه", d: "صحن فواكه من صلصال الفوم.", n: "صلصال فوم بألوان", a: "Fatima Clay Art" },
+      ] },
+      { k: "أكل وشطائر", items: [
+        { c: "9MD4", p: "yt", u: "https://www.youtube.com/watch?v=CEM8NM8ybhc", t: "آيس كريم", d: "تشكيل آيس كريم بالصلصال.", n: "صلصال بألوان", a: "العاب فرافيرو" },
+        { c: "8PYX", p: "yt", u: "https://www.youtube.com/watch?v=Uy4SU-sd9aI", t: "بيتزا", d: "بيتزا من معجون الأطفال خطوة بخطوة.", n: "معجون أحمر + بيج", a: "معجون اطفال" },
+        { c: "WVJJ", p: "yt", u: "https://www.youtube.com/watch?v=0hNBlKu7xkw", t: "بيتزا بألوان قوس قزح", d: "بيتزا ملونة بالصلصال، لعبة تشكيل ممتعة.", n: "صلصال بألوان", a: "العاب فرافيرو" },
+        { c: "BC8D", p: "yt", u: "https://www.youtube.com/watch?v=C-G7sigdL_0", t: "فطار بالمعجون", d: "تحضير طبق فطار كامل من الصلصال.", n: "معجون + أدوات بلاستيك", a: "Jessy Toys 911" },
+      ] },
+    ],
+  },
+  {
+    id: "letters",
+    title: "حروف وأرقام",
+    blurb: "الحرف اللي الطفل شكّله بإيده بيفضل في دماغه. هنا الحروف والأرقام بتتعمل من الصلصال نفسه.",
+    tags: [
+      { p: "tt", tag: "حروف_بالصلصال", url: "https://www.tiktok.com/tag/حروف_بالصلصال" },
+      { p: "ig", tag: "حروف_بالصلصال", url: "https://www.instagram.com/explore/tags/حروف_بالصلصال/" },
+      { p: "yt", tag: "حروف بالصلصال", url: "https://www.youtube.com/results?search_query=حروف+بالصلصال" },
+    ],
+    topics: [
+      { k: "حروف", items: [
+        { c: "3GDE", p: "yt", u: "https://www.youtube.com/watch?v=DoCXtGXAkXs", t: "الحروف بالصلصال", d: "تعلّم الحروف العربية بالصلصال بطريقة سهلة ومحببة.", n: "صلصال + كروت حروف", a: "Dodo toys" },
+        { c: "YCVX", p: "yt", u: "https://www.youtube.com/watch?v=pr7h0dWg_S4", t: "الحروف العربية بالصلصال", d: "تشكيل الحروف حرف حرف بالصلصال.", n: "صلصال بألوان", a: "M&S" },
+        { c: "ECFA", p: "yt", u: "https://www.youtube.com/watch?v=RC2x7IFJrqc", t: "الحروف الأبجدية + أنشودة", d: "الحروف بالصلصال مع أنشودة الحروف في الآخر.", n: "صلصال بألوان", a: "HappyKid Arabic" },
+      ] },
+      { k: "أرقام وعد", items: [
+        { c: "78MS", p: "yt", u: "https://www.youtube.com/watch?v=iK7j8c_Vjhw", t: "الأرقام بالصلصال", d: "تعلّم الأرقام والعد بالألوان بالصلصال.", n: "صلصال بألوان", a: "عالم كلماتي" },
+        { c: "JECN", p: "yt", u: "https://www.youtube.com/watch?v=8RbjfS25MyA", t: "الأرقام والعد والأشكال", d: "نشاط أرقام وعد وأشكال بالصلصال.", n: "صلصال بألوان", a: "عالم كلماتي" },
+      ] },
+    ],
+  },
+  {
+    id: "free",
+    title: "لعب حر",
+    blurb: "من غير هدف محدد: خلط ألوان، أدوات، وأشكال من خيال الطفل. وكمان إزاي تعمل الصلصال نفسه في البيت.",
+    tags: [
+      { p: "tt", tag: "صلصال_فوم", url: "https://www.tiktok.com/tag/صلصال_فوم" },
+      { p: "ig", tag: "صلصال_فوم", url: "https://www.instagram.com/explore/tags/صلصال_فوم/" },
+      { p: "fb", tag: "صلصال", url: "https://www.facebook.com/hashtag/صلصال" },
+      { p: "yt", tag: "صلصال فوم للاطفال", url: "https://www.youtube.com/results?search_query=صلصال+فوم+للاطفال" },
+    ],
+    topics: [
+      { k: "اعمل الصلصال في البيت", items: [
+        { c: "HHUK", p: "yt", u: "https://www.youtube.com/watch?v=F_H_qoaBQeY", t: "صلصال منزلي آمن", d: "طريقة عمل صلصال آمن للأطفال في البيت مع ريتا فضول.", n: "دقيق + ملح + مية + زيت", a: "سوبر ماما" },
+        { c: "Y5H7", p: "yt", u: "https://www.youtube.com/watch?v=Nn7KCy1urdo", t: "صلصال من الملح والدقيق", d: "وصفة صلصال من الملح والدقيق سهلة وصحية.", n: "دقيق + ملح + مية", a: "Eman khaled" },
+        { c: "CNRL", p: "tt", u: "https://www.tiktok.com/@om_khalid98/video/7650949474847690002", t: "صلصال اقتصادي وآمن", d: "صلصال منزلي اقتصادي وآمن وما بيلزقش في الإيد.", n: "دقيق + ملح + مية + زيت", a: "أم خالد" },
+      ] },
+      { k: "أشكال وبراويز", items: [
+        { c: "5H6S", p: "yt", u: "https://www.youtube.com/watch?v=cD5Y9BEygjo", t: "٣ براويز بصلصال الفوم", d: "ثلاث براويز تتعلق في أوضة الطفل بصلصال الفوم.", n: "صلصال فوم + إطار كرتون", a: "Mommy's craft" },
+        { c: "TQS3", p: "yt", u: "https://www.youtube.com/watch?v=Xe2H6P3JebU", t: "فازة بصلصال الفوم", d: "فازة من صلصال الفوم في دقايق.", n: "صلصال فوم + برطمان", a: "Mommy's craft" },
+        { c: "RDEC", p: "yt", u: "https://www.youtube.com/watch?v=M3ItpxV98gc", t: "دبدوب بصلصال الفوم", d: "دبدوب كيوت من صلصال الفوم خطوة بخطوة.", n: "صلصال فوم بني + أبيض", a: "Mommy's craft" },
+        { c: "P9TY", p: "yt", u: "https://www.youtube.com/watch?v=ENjKvtD5oAM", t: "بيت وورود وشخصية", d: "بيت وورود وشخصية ظريفة من الصلصال.", n: "صلصال بألوان", a: "Lollipop kids" },
+        { c: "KTGT", p: "yt", u: "https://www.youtube.com/watch?v=8VcYwQEXSeg", t: "أشكال طبيعية بدون قوالب", d: "وردة وشمس وفراشة بدون قوالب وبدون خلط ألوان.", n: "صلصال بألوان", a: "معهد و روضة الإبداع" },
+        { c: "44Y2", p: "yt", u: "https://www.youtube.com/watch?v=M5R3n_exLUM", t: "بطيخة بصلصال الفوم", d: "بطيخة من صلصال الفوم أو الإير دراي.", n: "صلصال فوم أحمر وأخضر", a: "دنيتي polymer clay" },
+        { c: "6QRH", p: "yt", u: "https://www.youtube.com/watch?v=6Z_MSJyRUEk", t: "ألعاب الصلصال والأشكال", d: "ألعاب صلصال لتعلّم الأشكال والحيوانات.", n: "صلصال بألوان", a: "OMA TV" },
+        { c: "2YLR", p: "tt", u: "https://www.tiktok.com/@create_and_learn/video/7698287804362657056", t: "تحدي ٣٠ فكرة", d: "أول فكرة من تحدي ٣٠ فكرة بصلصال الفوم.", n: "صلصال فوم بألوان", a: "اصنع وتعلم" },
+        { c: "SWWN", p: "tt", u: "https://www.tiktok.com/@a5tra3/video/7392299396383247624", t: "أشكال بسيطة", d: "أشكال بسيطة وسهلة من صلصال الفوم.", n: "صلصال فوم بألوان", a: "اختراع" },
+        { c: "NRDY", p: "tt", u: "https://www.tiktok.com/@nerveenramadan/video/7520870382996409617", t: "أفكار من صلصال الفوم", d: "أفكار إبداعية من صلصال الفوم بتخلّي اللعب وسيلة تعلّم.", n: "صلصال فوم بألوان", a: "Nerveen Ramadan" },
+        { c: "YHSM", p: "tt", u: "https://www.tiktok.com/@clay_art25/video/7702148392339770631", t: "من كتلة لتحفة", d: "من شوية صلصال لتحفة فنية: تشكيل حر.", n: "صلصال بألوان", a: "clay_art25" },
+      ] },
+    ],
+  },
+];
+
+export const ALL_ITEMS = [...SOCIAL_SECTIONS, ...CLAY_SECTIONS].flatMap((s) =>
+  s.topics.flatMap((t) => t.items.map((i) => ({ ...i, section: s.title, topic: t.k })))
+);
+
+const BY_CODE = new Map(ALL_ITEMS.map((i) => [i.c, i]));
+
+export function findByCode(raw) {
+  const code = String(raw || "").toUpperCase().replace(/[^0-9A-Z]/g, "");
+  return BY_CODE.get(code) || null;
+}

@@ -211,6 +211,25 @@ export function NavIcon({ name, size = 28 }) {
           <path d="M19 12L31 24L19 36" stroke="#4A2C10" strokeWidth="4.2" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       );
+    case "media":
+      return (
+        <svg {...props}>
+          <rect x="7" y="10" width="34" height="24" rx="7" fill="#6BB7FF" stroke="#2F7FD6" strokeWidth="2.8" />
+          <path d="M21 17.5L30 22L21 26.5Z" fill="#FFF" stroke="#FFF" strokeWidth="1.6" strokeLinejoin="round" />
+          <path d="M12 37H36" stroke="#2F7FD6" strokeWidth="3" strokeLinecap="round" />
+        </svg>
+      );
+    case "clay":
+      return (
+        <svg {...props}>
+          <path d="M10 34C10 26 16 21 24 21C32 21 38 26 38 34C38 37 35 39 32 39H16C13 39 10 37 10 34Z" fill="#F0A03C" stroke="#B86214" strokeWidth="2.8" strokeLinejoin="round" />
+          <circle cx="19" cy="30" r="2" fill="#4A2C10" />
+          <circle cx="29" cy="30" r="2" fill="#4A2C10" />
+          <path d="M20 35C22 36.6 26 36.6 28 35" stroke="#4A2C10" strokeWidth="2.2" strokeLinecap="round" />
+          <path d="M24 21C22 15 25 10 30 9" stroke="#8A54D6" strokeWidth="3" strokeLinecap="round" />
+          <circle cx="31" cy="8" r="3" fill="#8A54D6" />
+        </svg>
+      );
     default:
       return null;
   }
