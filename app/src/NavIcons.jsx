@@ -161,6 +161,14 @@ export function NavIcon({ name, size = 28 }) {
           <path d="M15 28 Q24 37 33 28" stroke="#7A4A12" strokeWidth="3.2" fill="none" strokeLinecap="round" />
         </svg>
       );
+    case "me":
+      return (
+        <svg {...props}>
+          <circle cx="24" cy="16" r="8" fill="#F7C89B" stroke="#B86214" strokeWidth="2.6" />
+          <path d="M9 41 C9 31 39 31 39 41 Z" fill="#1F9E8A" />
+          <path d="M24 33V41" stroke="#FFF" strokeWidth="2.4" strokeLinecap="round" />
+        </svg>
+      );
     case "family":
       return (
         <svg {...props}>

@@ -906,7 +906,43 @@ export const KNOW_OUTFITS = [
   { id: "hot", weather: "sunny", weatherName: "الشمس", askKey: "know_weather_hot", ask: "الجو حر، نلبس إيه؟", right: "tshirt", options: ["tshirt", "jacket", "cap"] },
 ];
 
+// تميم نفسه: الاسم والسن وبابا وماما والسكن.
+// كل كارت ليه جملة عربي وجملة إنجليزي، ولكل جملة مفتاحها ومقطعها الخاص.
+// مفيش صور لتميم في التطبيق، فالكروت بتشتغل بأيقونات لحد ما تتحط صورة.
+export const KNOW_ME = [
+  { id: "name", name: "تميم مؤمن اللبان", en: "Tamim Momen Ellaban", emoji: "👦", img: null, key: "know_me_name", enKey: "know_me_name_en" },
+  { id: "age", name: "٣ سنين", en: "three", emoji: "3️⃣", img: null, key: "know_me_age", enKey: "know_me_age_en" },
+  { id: "baba", name: "بابا مؤمن", en: "Momen", emoji: "👨", img: null, key: "know_me_baba", enKey: "know_me_baba_en" },
+  { id: "mama", name: "ماما نغم", en: "Nagham", emoji: "👩", img: null, key: "know_me_mama", enKey: "know_me_mama_en" },
+  { id: "home", name: "ساكن في سيدي بشر", en: "Sidi Bishr", emoji: "🏠", img: null, key: "know_me_home", enKey: "know_me_home_en" },
+];
+
+// الكروت اللي بتتكلم لوحدها في خطوة معينة
+const ME_ONLY = (...ids) => KNOW_ME.filter((m) => ids.indexOf(m.id) >= 0);
+
 export const KNOW_TOPICS = [
+  {
+    id: "me", iconName: "me",
+    name: "أنا",
+    icon: "👦",
+    colour: "#1f9e8a",
+    goal: "يقول اسمه وسنه وبابا وماما وساكن فين",
+    mastery: "يعرّف نفسه لوحده من غير ما حد يسأله",
+    steps: [
+      { id: 1, kind: "copy", title: "اسمي", sub: "يشوف اسمه ويقوله بالعربي والإنجليزي", hint: "دوس على الكارت، وتميم يقول اسمه بالعربي وبعدين بالإنجليزي.", items: ME_ONLY("name") },
+      { id: 2, kind: "copy", title: "عندي كام سنة", sub: "يقول عنده كام سنة بالعربي والإنجليزي", hint: "دوس على الكارت، وتميم يقول عنده كام سنة بالعربي وبعدين بالإنجليزي.", items: ME_ONLY("age") },
+      { id: 3, kind: "copy", title: "بابا وماما", sub: "يسمي بابا وماما بالعربي والإنجليزي", hint: "دوس على كل واحد، وتميم يقول اسمه بالعربي وبعدين بالإنجليزي.", items: ME_ONLY("baba", "mama") },
+      { id: 4, kind: "copy", title: "ساكن فين", sub: "يقول ساكن فين بالعربي والإنجليزي", hint: "دوس على الكارت، وتميم يقول ساكن فين بالعربي وبعدين بالإنجليزي.", items: ME_ONLY("home") },
+      { id: 5, kind: "name", title: "قول عن نفسك", sub: "تسأله يقول عن نفسه وهو يسمي لوحده", hint: "اسأله: قول عن نفسك؟ ومتساعدوش. دوس على كل حاجة يقولها لوحده.", items: KNOW_ME },
+    ],
+    action: {
+      title: "عرّف نفسك",
+      sub: "يسلم على حد جديد ويقول اسمه وسنه وساكن فين",
+      long: "لما تقابلوا حد جديد، سيبه هو يسلم ويقول اسمه لوحده. متبدأش إنت بالكلام. لو سكت، اسأله سؤال واحد صغير واستنى.",
+      how: ["اسأله: إنت اسمك إيه؟", "اسأله: عندك كام سنة؟", "اسأله: ساكن فين؟", "لما يقولهم لوحده، دوس على الزر"],
+      cta: "عرّف نفسه",
+    },
+  },
   {
     id: "feelings", iconName: "feel",
     name: "المشاعر",

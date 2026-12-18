@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { KNOW_TOPICS, KNOW_FACES, KNOW_SITUATIONS, KNOW_SENSES, KNOW_WEATHER } from "./content.js";
-import { say, sfx, unlockAudio } from "./audio.js";
+import { say, sfx, unlockAudio, playSequence } from "./audio.js";
 import Ill from "./Ill.jsx";
 import { NavIcon } from "./NavIcons.jsx";
 
@@ -257,10 +257,19 @@ function StepView({ topic, step, onBack, onPass }) {
               <button
                 key={f.id}
                 className={"know-face" + (seen[f.id] ? " seen" : "")}
-                onClick={() => { sfx.tap(); if (f.key) say(f.key, f.name); setSeen((s) => ({ ...s, [f.id]: true })); }}
+                onClick={() => {
+                  sfx.tap();
+                  // الكارت اللي ليه إنجليزي بيتكلم عربي الأول وبعدين إنجليزي
+                  if (f.enKey) playSequence([f.key, f.enKey]);
+                  else if (f.key) say(f.key, f.name);
+                  setSeen((s) => ({ ...s, [f.id]: true }));
+                }}
               >
-                <span className="know-face-pic"><Ill e={f.emoji} img={f.img || `faces/${f.id}`} eager /></span>
+                <span className="know-face-pic">
+                  <Ill e={f.emoji} img={"img" in f ? f.img : `faces/${f.id}`} eager />
+                </span>
                 <span className="know-face-name">{f.name}</span>
+                {f.en ? <span className="know-face-en" dir="ltr">{f.en}</span> : null}
               </button>
             ))}
           </div>
