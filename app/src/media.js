@@ -23,6 +23,13 @@ export const SOCIAL_SECTIONS = [
     ],
     topics: [
       { k: "من فيسبوك وانستجرام", items: [
+        { c: "86BG", p: "fb", u: "https://www.facebook.com/nouralsabahkindergarten/videos/1009624585522652/", t: "نشاط حركي حسّي", d: "نشاط من الروضة بيجمع الحركة واللمس، لتنمية الإحساس والتركيز عند الطفل.", n: "أدوات من الروضة", a: "روضة نور الصباح", l: "ar" },
+        { c: "6SYW", p: "fb", u: "https://www.facebook.com/masha.garden.nursery/videos/1200986655716101/", t: "نشاط يدوي", d: "نشاط يدوي بسيط من يوم الحضانة، الطفل بيعمله بإيده من الأول للآخر.", n: "أدوات بسيطة من البيت", a: "Masha Garden Nursery", l: "ar" },
+        { c: "Y94U", p: "fb", u: "https://www.facebook.com/NadjibaMegaache/videos/1533673098619275/", t: "مهارات ما قبل الكتابة", d: "تمارين بتمهّد إيد الطفل للكتابة قبل ما يمسك القلم.", n: "أدوات من البيت", a: "Nadjiba Megaache", l: "ar" },
+        { c: "2PT7", p: "ig", u: "https://www.instagram.com/reel/DcgOtimueU8/", t: "Favourite practical life activities", d: "A run through the practical life activities children come back to again and again.", n: "Everyday kitchen and home items", a: "Our Montessori Life", l: "en" },
+        { c: "L287", p: "ig", u: "https://www.instagram.com/reel/DbZ0ka6s4LA/", t: "Practical life at home", d: "One practical life activity set up at home, from pouring to wiping.", n: "A tray and a jug", a: "little_rey_montessori", l: "en" },
+        { c: "NV2X", p: "ig", u: "https://www.instagram.com/reel/DfkEk32JioN/", t: "Pouring, the classic", d: "Pouring from a jug into a cup, the first practical life exercise.", n: "Jug + cup + tray", a: "The Montessori Way", l: "en" },
+        { c: "XC3L", p: "ig", u: "https://www.instagram.com/reel/DTELwi9GCFT/", t: "Practical life is fun", d: "Practical life work the way children meet it in a Montessori room.", n: "Montessori room materials", a: "Guidepost Montessori", l: "en" },
         { c: "D9QB", p: "fb", u: "https://www.facebook.com/nouralsabahkindergarten/videos/1124336079969126/", t: "مهارات حركية دقيقة", d: "نشاط من الروضة لتنمية المهارات الحركية الدقيقة والتآزر البصري الحركي بخطوات صغيرة.", n: "أدوات بسيطة من البيت", a: "روضة نور الصباح" },
         { c: "4AMR", p: "fb", u: "https://www.facebook.com/chamaci.ch/videos/949010625496053/", t: "نشاط مونتيسوري مسلي", d: "نشاط فني بالورق والألوان الطفل بيعمله بإيده من الأول للآخر.", n: "ورق مقوى + ألوان + صمغ", a: "Chamaci" },
         { c: "NN9F", p: "fb", u: "https://www.facebook.com/MarwaRakhaArticles/videos/1114027238099900/", t: "يعني إيه بيئة منظمة", d: "مروة رخا تشرح البيئة المنظمة في المونتيسوري وإزاي تظبطيها في البيت.", n: "رفوف قليلة + أدوات الطفل", a: "مروة رخا - Montessori Egypt" },
@@ -89,6 +96,14 @@ export const SOCIAL_SECTIONS = [
     ],
     topics: [
       { k: "من فيسبوك وانستجرام", items: [
+        { c: "TFAU", p: "fb", u: "https://www.facebook.com/61584717124587/videos/2369776173842939/", t: "Shapes song", d: "A short song that names the shapes with the child, one shape at a time.", n: "Nothing, just watch and sing", a: "Fun learning", l: "en" },
+        { c: "JXGH", p: "ig", u: "https://www.instagram.com/reel/DfxPPTszZSQ/", t: "Black bean sensory play", d: "A sensory bin of black beans with scoops and cups.", n: "Black beans + scoops + bin", a: "Little Hands Growing Minds", l: "en" },
+        { c: "R8ZU", p: "ig", u: "https://www.instagram.com/reel/Dgh0pXhBMgj/", t: "Learning through the senses", d: "Sensorial work: the hand teaches the mind.", n: "Sensorial materials", a: "Montessori with Areej", l: "en" },
+        { c: "G9YZ", p: "ig", u: "https://www.instagram.com/reel/DfBxSMlhiir/", t: "Sensorial activities", d: "Sensorial activities from a Montessori classroom.", n: "Sensorial materials", a: "Prime Montessori Batam", l: "en" },
+        { c: "KHAF", p: "ig", u: "https://www.instagram.com/reel/DgKtdJRzdMO/", t: "The red rods", d: "Red rods: length and order, laid out by the child.", n: "Red rods", a: "Kids Atelier", l: "en" },
+        { c: "A7X7", p: "ig", u: "https://www.instagram.com/reel/DbqlpQvI3Kj/", t: "Shape sorting", d: "Sorting shapes into their places, one at a time.", n: "Shape sorter", a: "We Are Creative", l: "en" },
+        { c: "VLF6", p: "ig", u: "https://www.instagram.com/reel/DgtvhfJNz_H/", t: "Sorting for little minds", d: "A simple sorting set up for preschoolers.", n: "Objects to sort + bowls", a: "Playtime Galaxy", l: "en" },
+        { c: "JHGH", p: "ig", u: "https://www.instagram.com/reel/Df61S0TBI8x/", t: "Easy sensorial idea", d: "An easy sensorial activity to set up at home.", n: "Things from the house", a: "Montessori Mom's Corner", l: "en" },
         { c: "9F74", p: "fb", u: "https://www.facebook.com/masha.garden.nursery/videos/27949299578100040/", t: "نشاط بسيط بفوائد كبيرة", d: "نشاط قصير بالقطع الملونة: فرز ومطابقة وتسمية، وأقل من نصف دقيقة.", n: "قطع أو مكعبات ملونة", a: "Masha Garden Nursery" },
         { c: "2FVZ", p: "fb", u: "https://www.facebook.com/NadjibaMegaache/videos/3684099495062032/", t: "فن وحسّي في نشاط واحد", d: "نشاط بيجمع التعلم واللعب: الطفل بيشتغل بإيده وبيلاحظ وهو بيعمل.", n: "ورق + صمغ + خامات من البيت", a: "Nadjiba Megaache" },
         { c: "66LK", p: "ig", u: "https://www.instagram.com/reel/DgIZGvEReR3/", t: "قص ولصق", d: "قص ولصق: نشاط حسي وتربوي بيقوّي عضلات الإيد والتنسيق.", n: "مقص أطفال + ورق + صمغ", a: "Crèche Little Bloom" },
@@ -127,12 +142,32 @@ export const SOCIAL_SECTIONS = [
     ],
     topics: [
       { k: "من فيسبوك وانستجرام", items: [
+        { c: "WVRB", p: "fb", u: "https://www.facebook.com/61584717124587/videos/1526525363016346/", t: "Alphabet song", d: "The alphabet sung slowly, letter by letter, with the sound of each letter.", n: "Nothing, just watch and sing", a: "Fun learning", l: "en" },
+        { c: "7LTL", p: "fb", u: "https://www.facebook.com/61584717124587/videos/1936858404142628/", t: "Learn the alphabet", d: "Letters shown one by one with their sound, for the first time.", n: "Nothing", a: "Fun learning", l: "en" },
+        { c: "LTPM", p: "fb", u: "https://www.facebook.com/NadjibaMegaache/videos/1693364369195176/", t: "كتابة الحروف العربية", d: "نشاط كتابة الحروف العربية: الطفل بيكتب الحرف بإيده بعد ما يشوفه.", n: "ورقة + قلم", a: "Nadjiba Megaache", l: "ar" },
+        { c: "UVJ2", p: "fb", u: "https://www.facebook.com/NadjibaMegaache/videos/30199394529646780/", t: "ألصق الحرف", d: "نشاط لصق الحرف اللي بيبدأ بيه اسم الحاجة، ربط الحرف بالصوت.", n: "ورق + صمغ + صور", a: "Nadjiba Megaache", l: "ar" },
+        { c: "24XV", p: "fb", u: "https://www.facebook.com/nouralsabahkindergarten/videos/2568488403677661/", t: "مراجعة الحروف", d: "مراجعة حروف في الروضة مع أطفال KG3، حرف حرف.", n: "بطاقات حروف", a: "روضة نور الصباح", l: "ar" },
+        { c: "UJQM", p: "ig", u: "https://www.instagram.com/reel/DdyuXjgTQRA/", t: "A to Z phonics", d: "Letter sounds from A to Z, with the action that goes with each.", n: "Nothing, just watch and join in", a: "Preschool Fun Time", l: "en" },
+        { c: "ZSRL", p: "ig", u: "https://www.instagram.com/reel/DeYcmsLzsbQ/", t: "A to Z letter sounds", d: "Every letter with its sound, said slowly.", n: "Nothing", a: "Sharmi's Learning Hub", l: "en" },
+        { c: "NQ3W", p: "ig", u: "https://www.instagram.com/reel/DfC4MjEh3_D/", t: "The letter S", d: "A preschool class meeting the letter S and its sound.", n: "Nothing", a: "Novira Preschool", l: "en" },
+        { c: "27HP", p: "ig", u: "https://www.instagram.com/reel/Df2cFXuSIcP/", t: "One sound at a time", d: "One letter sound, practised slowly with the child.", n: "Nothing", a: "Numu Learning", l: "en" },
+        { c: "N6XP", p: "ig", u: "https://www.instagram.com/reel/Deyq6WVxhPa/", t: "The letter O", d: "The letter O and the sound it makes.", n: "Nothing", a: "Numu Learning", l: "en" },
+        { c: "EBGG", p: "ig", u: "https://www.instagram.com/reel/DgU-k2ihHv9/", t: "ABC letters and sounds", d: "Letters and sounds with a song and a movement.", n: "Nothing", a: "Shimmy and Shake Phonics", l: "en" },
         { c: "AY62", p: "fb", u: "https://www.facebook.com/61570403454850/videos/2156807901575996/", t: "تتبّع على الورق", d: "تمرين تتبّع الخطوط على الورق، تمهيد لإمساك القلم قبل الكتابة.", n: "ورقة + قلم رصاص", a: "روضة وحضانة مونتيسوري الأهلية" },
         { c: "ZAEF", p: "fb", u: "https://www.facebook.com/reel/1081178344212173/", t: "أعضاء الجسم بالإشارة", d: "الطفلة بتسمّي أعضاء جسمها بالإشارة، تقوية مفردات وجسم.", n: "لا حاجة — فيديو قصير", a: "أكاديمية مونتيسوري" },
         { c: "U3GB", p: "ig", u: "https://www.instagram.com/reel/DeHvOlro0Bt/", t: "حرف في صينية رمل", d: "كتابة الحرف في صينية رمل، تمهيد للكتابة بحركة الإيد قبل القلم.", n: "صينية رمل + كارت حرف", a: "Busy Little Hands" },
         { c: "JUWD", p: "ig", u: "https://www.instagram.com/reel/DehUe3bIQFy/", t: "حروف من غير ورقة", d: "تعليم الحروف من غير ورقة وقلم، بالحركة واللعب.", n: "خامات من البيت", a: "أنشطة أطفال" },
         { c: "9C8G", p: "ig", u: "https://www.instagram.com/reel/DX9k7_St0wc/", t: "الحروف بحركة الفتحة", d: "نطق الحروف العربية بحركة الفتحة، صوت وشكل مع بعض.", n: "لا حاجة", a: "تعلم - Learn" },
         { c: "QVUQ", p: "ig", u: "https://www.instagram.com/reel/DePPPyrCYBP/", t: "بطاقات الحروف", d: "بطاقات الحروف من الألف للسين مع النطق، تمرين تأسيس.", n: "بطاقات حروف", a: "Maha Rayan kids" },
+      ] },
+      { k: "كلمات إنجليزي", items: [
+        { c: "PR8C", p: "fb", u: "https://www.facebook.com/61584717124587/videos/1209490018446303/", t: "Opposites song", d: "Opposites sung in pairs: big and small, up and down.", n: "Nothing, just watch and sing", a: "Fun learning", l: "en" },
+        { c: "BXUE", p: "fb", u: "https://www.facebook.com/61584717124587/videos/3199447280225553/", t: "The seven days of the week", d: "The days of the week in a song, in order.", n: "Nothing", a: "Fun learning", l: "en" },
+        { c: "RPJV", p: "fb", u: "https://www.facebook.com/61584717124587/videos/29577642585178490/", t: "Greetings and feelings", d: "How to say hello and how to name what you feel.", n: "Nothing", a: "Fun learning", l: "en" },
+        { c: "SUDX", p: "fb", u: "https://www.facebook.com/61584717124587/videos/1646711793436615/", t: "Vegetables", d: "Vegetable names said slowly with the picture of each.", n: "Nothing", a: "Fun learning", l: "en" },
+        { c: "MFTY", p: "fb", u: "https://www.facebook.com/61584717124587/videos/29807255568929058/", t: "Body parts", d: "Body parts named one by one, pointing at each.", n: "Nothing", a: "Fun learning", l: "en" },
+        { c: "D5CW", p: "fb", u: "https://www.facebook.com/61584717124587/videos/1836015384306485/", t: "What is good for your brain", d: "Everyday things that help the brain and things that do not.", n: "Nothing", a: "Fun learning", l: "en" },
+        { c: "NXZG", p: "fb", u: "https://www.facebook.com/61584717124587/videos/1354514466773336/", t: "Farm animals", d: "Farm animals and the sound each one makes.", n: "Nothing", a: "Fun learning", l: "en" },
       ] },
       { k: "حروف", items: [
         { c: "U28D", p: "yt", u: "https://www.youtube.com/watch?v=ZH2Xor4Cva8", t: "الحروف بأبسط طريقة", d: "تقديم الحروف حسب منهج مونتيسوري خطوة بخطوة.", n: "بطاقات حروف", a: "نجاحي من بيتي" },
@@ -162,6 +197,11 @@ export const SOCIAL_SECTIONS = [
     ],
     topics: [
       { k: "من فيسبوك وانستجرام", items: [
+        { c: "AJFY", p: "fb", u: "https://www.facebook.com/nouralsabahkindergarten/videos/1196297879725772/", t: "نشاط حركي إيقاعي", d: "نشاط حركة على إيقاع، بيظبط التوازن والإحساس بالجسم.", n: "مساحة للحركة", a: "روضة نور الصباح", l: "ar" },
+        { c: "D72E", p: "fb", u: "https://www.facebook.com/nouralsabahkindergarten/videos/3279944895529680/", t: "نشاط حركي تفاعلي", d: "نشاط حركة جماعي بيتفاعل فيه الأطفال مع بعض.", n: "مساحة للحركة", a: "روضة نور الصباح", l: "ar" },
+        { c: "ND5C", p: "fb", u: "https://www.facebook.com/nouralsabahkindergarten/videos/29052160194482767/", t: "نتعلم في روضة نور الصباح", d: "لقطة من يوم تعليمي في الروضة: الأطفال بيتعلموا وبيتحركوا.", n: "لا حاجة", a: "روضة نور الصباح", l: "ar" },
+        { c: "YE4K", p: "fb", u: "https://www.facebook.com/masha.garden.nursery/videos/1521901726481763/", t: "تسلاية آخر النهار", d: "تسلاية حركة آخر النهار بتفضّي طاقة الطفل قبل ما يمشي.", n: "مساحة للحركة", a: "Masha Garden Nursery", l: "ar" },
+        { c: "MUP9", p: "fb", u: "https://www.facebook.com/nouralsabahkindergarten/videos/1189737570669628/", t: "نشاط الاتجاهات", d: "فوق وتحت: الطفل بيحدد الاتجاه بجسمه.", n: "مساحة للحركة", a: "روضة نور الصباح", l: "ar" },
         { c: "4ERP", p: "fb", u: "https://www.facebook.com/61584546638843/videos/1103619115655525/", t: "نشاط حركي قصير", d: "عشر ثواني نشاط حركي داخل الحضانة، سهل تقلده في البيت.", n: "مساحة فاضية", a: "الأكاديمية مونتيسوري" },
       ] },
       { k: "المشي على الخط", items: [
@@ -274,6 +314,14 @@ export const CLAY_SECTIONS = [
       { p: "yt", tag: "حروف بالصلصال", url: "https://www.youtube.com/results?search_query=حروف+بالصلصال" },
     ],
     topics: [
+      { k: "من فيسبوك وانستجرام", items: [
+        { c: "XQ4M", p: "fb", u: "https://www.facebook.com/nouralsabahkindergarten/videos/1135342752699727/", t: "نشاط العدد ٤", d: "نشاط عن العدد أربعة في الروضة: الطفل بيعد وبيحط العدد الصح.", n: "أدوات عد بسيطة", a: "روضة نور الصباح", l: "ar" },
+        { c: "USPZ", p: "fb", u: "https://www.facebook.com/61584717124587/videos/1462873919345845/", t: "Counting song", d: "Counting out loud in a song, one number after another.", n: "Nothing, just watch and sing", a: "Fun learning", l: "en" },
+        { c: "KGFZ", p: "ig", u: "https://www.instagram.com/reel/DgmtW4WJ3-w/", t: "Counting: number 5", d: "Counting up to five with objects in hand.", n: "Small objects to count", a: "Kids Park", l: "en" },
+        { c: "HV6L", p: "ig", u: "https://www.instagram.com/reel/DcQuKmNzxp_/", t: "Listen and respond: numbers", d: "A number game where the child listens and moves.", n: "Nothing", a: "Teacher Innovation Ideas", l: "en" },
+        { c: "AEV2", p: "ig", u: "https://www.instagram.com/reel/DViJ8JzE5Zx/", t: "Counting 1 to 10", d: "Counting from one to ten out loud together.", n: "Nothing", a: "Small Steps2", l: "en" },
+        { c: "FHHP", p: "ig", u: "https://www.instagram.com/reel/Dg1V8tVhXq7/", t: "Count and jump", d: "Counting with a jump for every number.", n: "Space to move", a: "Smart Kids Worksheets", l: "en" },
+      ] },
       { k: "حروف", items: [
         { c: "3GDE", p: "yt", u: "https://www.youtube.com/watch?v=DoCXtGXAkXs", t: "الحروف بالصلصال", d: "تعلّم الحروف العربية بالصلصال بطريقة سهلة ومحببة.", n: "صلصال + كروت حروف", a: "Dodo toys" },
         { c: "YCVX", p: "yt", u: "https://www.youtube.com/watch?v=pr7h0dWg_S4", t: "الحروف العربية بالصلصال", d: "تشكيل الحروف حرف حرف بالصلصال.", n: "صلصال بألوان", a: "M&S" },

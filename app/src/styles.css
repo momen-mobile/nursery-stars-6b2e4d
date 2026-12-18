@@ -1804,6 +1804,17 @@ body {
 .pf-tt { color: #0f6d6d; border-color: #9fe3e3; background: #f2fdfd; }
 .pf-ig { color: #8e2a25; border-color: #f6c9c6; background: #fff5f4; }
 .pf-fb { color: #2b4270; border-color: #c2cfe6; background: #f4f7fd; }
+.media-tags { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.lang-chip {
+  font-weight: 800;
+  font-size: clamp(10px, 2.7vmin, 12px);
+  border-radius: 8px;
+  padding: 1px 7px;
+  border: 1.5px solid;
+  line-height: 1.5;
+}
+.lang-chip.lang-ar { color: #1d6b3f; border-color: #a8d9bd; background: #f1fbf5; }
+.lang-chip.lang-en { color: #6b3f9e; border-color: #cdb6e8; background: #f8f4ff; }
 .code-chip {
   font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
   font-weight: 800;

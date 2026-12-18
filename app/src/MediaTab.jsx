@@ -31,7 +31,8 @@ function embedOf(item, frameWidth) {
   if (!item) return "";
   if (item.p === "fb") {
     const u = fbPage(item.u);
-    if (!u) return "";
+    // لازم يكون لينك فيديو أو ريل أو صفحة، وإلا بنطلع رسالة «مش راضي يفتح» بدل إطار فاضي
+    if (!u || !/facebook\.com\/(?:[^/]+\/videos\/\d+|reel\/\d+|[A-Za-z0-9._-]+\/?$)/.test(u)) return "";
     const tall = true; // فيسبوك هنا كله ريلز موبايل رأسية
     // بلجن فيسبوك بيرسم بمقاس ثابت، فلازم المقاس يطابق الإطار بالظبط وإلا الفيديو يتقص
     const w = Math.max(240, Math.round(frameWidth || 390));
@@ -206,7 +207,14 @@ function Card({ item, index, onPlay }) {
       }}
     >
       <span className="media-top">
-        <span className={"pf pf-" + item.p}>{pf.label}</span>
+        <span className="media-tags">
+          <span className={"pf pf-" + item.p}>{pf.label}</span>
+          {item.l ? (
+            <span className={"lang-chip lang-" + item.l} title="لغة الفيديو">
+              {item.l === "en" ? "English" : "عربي"}
+            </span>
+          ) : null}
+        </span>
         <span className="code-chip" title="كود الفيديو">{item.c}</span>
       </span>
       <span className="media-title">{item.t}</span>
