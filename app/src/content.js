@@ -1024,17 +1024,27 @@ export const KNOW_TOPICS = [
   { id: "sorting", iconName: "sorting", name: "التصنيف والمقاسات", icon: "🧺", colour: "#d94677", goal: "يصنف باللون والحجم والنوع", mastery: "يجمع ست صور في مجموعتين ويقول ليه", steps: [], action: { title: "", sub: "", long: "", how: [], cta: "" }, soon: true },
 ];
 
+// تلاوة قناة داوود للأطفال من يوتيوب. yt = فيديو السورة لوحده،
+// وcomp = فيديو مجمّع للسور اللي ملهاش فيديو مستقل.
 const QURAN_SURAHS = [
-  { n: 107, name: "سورة الماعون" },
-  { n: 108, name: "سورة الكوثر" },
-  { n: 109, name: "سورة الكافرون" },
-  { n: 110, name: "سورة النصر" },
-  { n: 111, name: "سورة المسد" },
-  { n: 112, name: "سورة الإخلاص" },
-  { n: 113, name: "سورة الفلق" },
-  { n: 114, name: "سورة الناس" },
+  { n: 100, name: "سورة العاديات", yt: "tfbq6dky264" },
+  { n: 101, name: "سورة القارعة", yt: "q5khY-ATcsE" },
+  { n: 102, name: "سورة التكاثر", yt: "5UQmIPmTKZE" },
+  { n: 103, name: "سورة العصر", yt: "3Yxkk01x2Qc" },
+  { n: 105, name: "سورة الفيل", yt: "zrVLUgP9Y-s" },
+  { n: 106, name: "سورة قريش", yt: "NpUIqwJuMKg" },
+  { n: 107, name: "سورة الماعون", yt: "07vAsif52aM" },
+  { n: 108, name: "سورة الكوثر", yt: "dZ2e0-ebRZY" },
+  { n: 109, name: "سورة الكافرون", yt: "", comp: "7CLccP_tElk" },
+  { n: 110, name: "سورة النصر", yt: "", comp: "7CLccP_tElk" },
+  { n: 111, name: "سورة المسد", yt: "AIYD2q7p1SM" },
+  { n: 112, name: "سورة الإخلاص", yt: "OquUdWeXbVc" },
+  { n: 113, name: "سورة الفلق", yt: "kVoDlXwPMqc" },
+  { n: 114, name: "سورة الناس", yt: "TyKwwVemYhw" },
+  { n: 94, name: "سورة الشرح", yt: "RieVC9lI-M4" },
+  { n: 98, name: "سورة البينة", yt: "oPwIRS_d8yk" },
+  { n: 99, name: "سورة الزلزلة", yt: "4Ef3cniItqE" },
 ];
-const QURAN_DIR = "assets/quran/";
 
 
-export { CONFIG, LEVEL_NAMES, LEVEL_HINTS, PRAISE, CORRECTION, COLORS, SHAPES, SHAPE_SVG, ANIMALS, COUNT_ITEMS, SAME_POOL, RELATED, CATEGORIES, OPPOSITE_PAIRS, HOT_COLD, ARABIC_LETTERS, FIRST_LETTER_WORDS, ENGLISH_LETTERS, NUM_WORDS, EN_COLORS, EN_NUMBERS, EN_OBJECTS, FACES, USE_OBJECTS, PERSONAL, SAY_IT, PREPOSITIONS, STORIES, MATCH_ASKS, MATCH_DONE, TYPE_PLAN, EASY_TYPES, MENU_MEALS, DAILY_STORIES, DUAS, QURAN_SURAHS, QURAN_DIR, JOBS, WEATHER_ITEMS, BODY_PARTS, DAILY_CHECKLIST };
+export { CONFIG, LEVEL_NAMES, LEVEL_HINTS, PRAISE, CORRECTION, COLORS, SHAPES, SHAPE_SVG, ANIMALS, COUNT_ITEMS, SAME_POOL, RELATED, CATEGORIES, OPPOSITE_PAIRS, HOT_COLD, ARABIC_LETTERS, FIRST_LETTER_WORDS, ENGLISH_LETTERS, NUM_WORDS, EN_COLORS, EN_NUMBERS, EN_OBJECTS, FACES, USE_OBJECTS, PERSONAL, SAY_IT, PREPOSITIONS, STORIES, MATCH_ASKS, MATCH_DONE, TYPE_PLAN, EASY_TYPES, MENU_MEALS, DAILY_STORIES, DUAS, QURAN_SURAHS, JOBS, WEATHER_ITEMS, BODY_PARTS, DAILY_CHECKLIST };

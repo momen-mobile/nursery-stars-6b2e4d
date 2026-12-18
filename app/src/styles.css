@@ -578,6 +578,21 @@ body {
   text-align: center;
   color: var(--ink);
 }
+.quran-card.has-video { max-height: none; overflow: visible; }
+/* الفيديو آخر الكارت، وشريط التاب الثابت بيغطي آخره — فبنخفيه في شاشة السورة
+   (زرار الرجوع فوق لسه موجود) */
+.app:has(.quran-card.has-video) > .bottom-nav { display: none; }
+.quran-video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  flex: 0 0 auto;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #000;
+  margin-top: 4px;
+}
+.quran-video iframe { display: block; width: 100%; height: 100%; border: 0; }
+.quran-video-note { text-align: center; margin: 2px 0 0; }
 .quran-controls { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 .progress {
   width: min(100%, 420px);

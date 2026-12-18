@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { MENU_MEALS, DAILY_STORIES, DUAS, QURAN_SURAHS, QURAN_DIR, CONFIG, DAILY_CHECKLIST } from "./content.js";
+import { MENU_MEALS, DAILY_STORIES, DUAS, QURAN_SURAHS, CONFIG, DAILY_CHECKLIST } from "./content.js";
 import { say, playSequence, stopAll, sfx, unlockAudio } from "./audio.js";
 import QURAN_TEXT from "./quranText.json";
 import Ill from "./Ill.jsx";
@@ -491,6 +491,8 @@ export function QuranTab() {
 
   if (open) {
     const text = QURAN_TEXT[String(open.n)] || { ayahs: [] };
+    // لو السورة لها فيديو على قناة داوود، بنعرض الفيديو مكان مشغل الملف المحلي.
+    const videoId = open.yt || open.comp;
     return (
       <div className="tabpage reader">
         <div className="reader-top">
@@ -498,41 +500,60 @@ export function QuranTab() {
           <h2 className="h2">{open.name}</h2>
           <span className="icon ghost" />
         </div>
-        <div className="quran-card">
+        <div className={"quran-card" + (videoId ? " has-video" : "")}>
           {text.ayahs.map((ay, i) => (
             <p key={i} className="ayah">{ay}</p>
           ))}
-        </div>
-        <div className="quran-controls">
-          <motion.button className="cta" whileTap={{ scale: 0.95 }} onClick={playing ? pause : play}>
-            {playing ? "⏸ وقف" : "▶ اسمع"}
-          </motion.button>
-          <motion.button className="cta ghost-cta" whileTap={{ scale: 0.95 }} onClick={replay}>
-            🔁 من الأول
-          </motion.button>
-          <motion.button
-            className={"cta ghost-cta" + (loop ? " loop-on" : "")}
-            whileTap={{ scale: 0.95 }}
-            onClick={() => {
-              sfx.tap();
-              setLoop((v) => !v);
-            }}
-          >
-            {loop ? "♾️ التكرار شغّال" : "♾️ كرّر السورة"}
-          </motion.button>
-        </div>
-        <div className="progress-wrap">
-          <div className="progress interactive" onClick={seek} role="slider" aria-label="تقدم التلاوة" aria-valuenow={Math.round(progress * 100)}>
-            <span style={{ width: `${Math.round(progress * 100)}%` }} />
-          </div>
-          {timeInfo.dur > 0 && (
-            <span className="time-label">
-              {fmtTime(timeInfo.cur)} / {fmtTime(timeInfo.dur)}
-            </span>
+          {!open.yt && open.comp && (
+            <p className="hint quran-video-note">السورة جوه الفيديو ده</p>
+          )}
+          {videoId && (
+            <div className="quran-video">
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${videoId}?rel=0&modestbranding=1&playsinline=1`}
+                title={open.name}
+                allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+              />
+            </div>
           )}
         </div>
-        {missing[open.n] && <p className="hint">التلاوة لسه مش موجودة على الجهاز</p>}
-        {!missing[open.n] && blocked[open.n] && <p className="hint">الصوت مش شغال دلوقتي، دوس على اسمع تاني</p>}
+        {!videoId && (
+          <>
+            <div className="quran-controls">
+              <motion.button className="cta" whileTap={{ scale: 0.95 }} onClick={playing ? pause : play}>
+                {playing ? "⏸ وقف" : "▶ اسمع"}
+              </motion.button>
+              <motion.button className="cta ghost-cta" whileTap={{ scale: 0.95 }} onClick={replay}>
+                🔁 من الأول
+              </motion.button>
+              <motion.button
+                className={"cta ghost-cta" + (loop ? " loop-on" : "")}
+                whileTap={{ scale: 0.95 }}
+                onClick={() => {
+                  sfx.tap();
+                  setLoop((v) => !v);
+                }}
+              >
+                {loop ? "♾️ التكرار شغّال" : "♾️ كرّر السورة"}
+              </motion.button>
+            </div>
+            <div className="progress-wrap">
+              <div className="progress interactive" onClick={seek} role="slider" aria-label="تقدم التلاوة" aria-valuenow={Math.round(progress * 100)}>
+                <span style={{ width: `${Math.round(progress * 100)}%` }} />
+              </div>
+              {timeInfo.dur > 0 && (
+                <span className="time-label">
+                  {fmtTime(timeInfo.cur)} / {fmtTime(timeInfo.dur)}
+                </span>
+              )}
+            </div>
+            {missing[open.n] && <p className="hint">التلاوة لسه مش موجودة على الجهاز</p>}
+            {!missing[open.n] && blocked[open.n] && <p className="hint">الصوت مش شغال دلوقتي، دوس على اسمع تاني</p>}
+          </>
+        )}
       </div>
     );
   }
@@ -540,7 +561,7 @@ export function QuranTab() {
   return (
     <div className="tabpage">
       <h2 className="h2">القرآن الكريم</h2>
-      <p className="hint">تلاوة الشيخ محمود علي البنا</p>
+      <p className="hint">تلاوة من قناة داوود للأطفال</p>
       <div className="cards">
         {QURAN_SURAHS.map((s, i) => (
           <motion.button
