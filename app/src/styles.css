@@ -1577,3 +1577,135 @@ body {
   .know-faces { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: min(90vw, 1400px); }
   .know-big-face { width: min(30vw, 420px); }
 }
+
+/* ================= شغل بإيدك: مسار الحياة العملية ================= */
+.hands-page { max-width: min(100%, 980px); margin-inline: auto; }
+.hands-shelf {
+  background: #f3f8e9;
+  border: 2px solid #d5e6b8;
+  border-radius: 16px;
+  padding: 10px 14px;
+  font-weight: 800;
+  font-size: clamp(12px, 3.4vmin, 16px);
+  color: #4d6b1f;
+  text-align: center;
+  margin-bottom: 12px;
+}
+.hands-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.hands-card {
+  background: #fff;
+  border: 3px solid var(--card-line);
+  border-radius: 20px;
+  box-shadow: var(--shadow-card);
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-family: inherit;
+  color: var(--ink);
+  cursor: pointer;
+  text-align: center;
+}
+.hands-card.done { border-color: var(--ok); }
+.hands-card.today { background: #f3fbf4; }
+.hands-emoji { font-size: clamp(30px, 8vmin, 46px); line-height: 1; }
+.hands-name { font-weight: 800; font-size: clamp(13px, 3.6vmin, 17px); }
+.hands-state { font-size: clamp(10px, 2.9vmin, 13px); color: var(--ink-soft); }
+.hands-block {
+  background: #fff;
+  border: 2px solid var(--card-line);
+  border-radius: 18px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+}
+.hands-block .h3 { margin: 0 0 6px; }
+.hands-block .know-steps-list { margin-bottom: 0; }
+.hands-error { background: #fffaf0; border-color: #f0d9a8; }
+.hands-error-text { margin: 0; font-weight: 800; font-size: clamp(14px, 3.8vmin, 18px); }
+.hands-done { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 16px 0; }
+
+/* ================= الدرس الثلاثي: خطوة «وريني» ================= */
+.know-point-ask {
+  text-align: center;
+  font-weight: 800;
+  font-size: clamp(20px, 6vmin, 34px);
+  color: var(--brand-2);
+  margin: 0 0 14px;
+}
+.know-point-faces { grid-template-columns: repeat(auto-fit, minmax(clamp(90px, 28vw, 210px), 1fr)); }
+.know-point-faces .know-face { padding: 10px; }
+
+/* ================= الفعل قبل الخطوات ================= */
+.know-action-top {
+  width: 100%;
+  max-width: min(100%, 820px);
+  margin: 0 auto 8px;
+  background: #fff;
+  border: 3px solid var(--brand);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-family: inherit;
+  color: var(--ink);
+  cursor: pointer;
+}
+.know-action-top.done { border-color: var(--ok); }
+.know-action-top-cta {
+  margin-top: 6px;
+  background: var(--brand);
+  color: #fff;
+  border-radius: 14px;
+  padding: 8px 22px;
+  font-weight: 800;
+}
+.know-action-top.done .know-action-top-cta { background: var(--ok); }
+.know-action-progress {
+  text-align: center;
+  font-weight: 800;
+  font-size: clamp(15px, 4vmin, 20px);
+  margin: 8px 0;
+}
+
+/* ================= بيئة تميم في بوابة الأب ================= */
+.env-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 1px dashed #f0dfc6;
+  padding-top: 10px;
+}
+.env-block:first-of-type { border-top: 0; padding-top: 0; }
+.env-h { margin: 0; font-size: 14px; font-weight: 800; color: var(--brand-2); }
+.env-list { margin: 0; padding-inline-start: 20px; font-size: 13px; font-weight: 700; line-height: 1.8; }
+.env-q { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700; }
+.env-input {
+  font-family: inherit;
+  font-size: 13px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 2px solid var(--card-line);
+  outline: none;
+  resize: vertical;
+  color: var(--ink);
+  background: #fffdf9;
+}
+.env-input:focus { border-color: var(--brand); }
+.env-nudge { border-color: var(--brand); background: #fff6e6; }
+.env-old { font-size: 12px; color: var(--ink-soft); }
+.env-old summary { cursor: pointer; font-weight: 800; }
+.env-old-row { display: flex; flex-direction: column; gap: 2px; padding: 6px 0; border-top: 1px dashed #f0dfc6; }
+
+.hands-emoji { width: clamp(34px, 9vmin, 50px); height: clamp(34px, 9vmin, 50px); display: grid; place-items: center; }
+.hands-emoji img { width: 100%; height: 100%; object-fit: contain; }
+.env-ico { display: inline-block; width: 18px; height: 18px; vertical-align: -3px; }
+.env-ico img { width: 100%; height: 100%; object-fit: contain; }

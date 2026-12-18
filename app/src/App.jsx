@@ -5,6 +5,7 @@ import { CONFIG, LEVEL_NAMES, LEVEL_HINTS, PRAISE, CORRECTION, MATCH_DONE, SHAPE
 import { say, playSequence, stopSequence, stopAll, unlockAudio, probeClips, sfx, setSfxEnabled, clipsInfo, audioState } from "./audio.js";
 import { BottomNav, MenuTab, DailyTab, QuranTab } from "./tabs.jsx";
 import { KnowledgeScreen } from "./knowledge.jsx";
+import HandsScreen from "./hands.jsx";
 import GamesTab from "./GamesTab.jsx";
 import { NavIcon } from "./NavIcons.jsx";
 import Ill, { VisualModeContext } from "./Ill.jsx";
@@ -626,6 +627,7 @@ export default function App() {
               <div className="home-grid">
                 {[
                   { id: "levels", label: "التمارين", sub: "٦ مستويات ومواضيع", icon: "levels", color: "#ff6b6b" },
+                  { id: "hands", label: "شغل بإيدك", sub: "١٢ نشاط بإيد تميم", icon: "sorting", color: "#7a9e3a" },
                   { id: "games", label: "الألعاب والبازل", sub: "بازل وذاكرة وتلوين", icon: "games", color: "#8a54d6" },
                   { id: "daily", label: "حياة تميم", sub: "وضوء وصلاة وترتيب", icon: "daily", color: "#f08c2b" },
                   { id: "menu", label: "المنيو", sub: "فطار وغدا وعشا وحلو", icon: "menu", color: "#3aa64b" },
@@ -641,6 +643,7 @@ export default function App() {
                       sfx.tap();
                       unlockAudio();
                       if (c.id === "know") setScreen("know");
+                      else if (c.id === "hands") setScreen("hands");
                       else navigateDock(c.id);
                     }}
                   >
@@ -655,6 +658,9 @@ export default function App() {
 
           {screen === "know" && (
             <KnowledgeScreen key="know" onExit={() => setScreen("home")} />
+          )}
+          {screen === "hands" && (
+            <HandsScreen key="hands" onExit={() => setScreen("home")} />
           )}
           {screen === "levels" && (
             <motion.section key="levels" className="screen screen-in">

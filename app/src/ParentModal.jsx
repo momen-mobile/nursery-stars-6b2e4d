@@ -2,6 +2,165 @@ import React, { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { CONFIG } from "./content.js";
 import { SKILL_GROUPS, loadStats, clearStats } from "./settings.js";
+import { ENV_STORE, ENV_SETUP, ENV_QUESTIONS, PRACTICAL_ACTIVITIES } from "./practical.js";
+import Ill from "./Ill.jsx";
+
+const today = () => new Date().toISOString().slice(0, 10);
+function loadEnv() {
+  try {
+    return JSON.parse(localStorage.getItem(ENV_STORE) || "{}") || {};
+  } catch {
+    return {};
+  }
+}
+function saveEnv(v) {
+  try {
+    localStorage.setItem(ENV_STORE, JSON.stringify(v));
+  } catch {
+    /* private mode: state stays in memory for this session */
+  }
+}
+function weekStart() {
+  const d = new Date();
+  const day = (d.getDay() + 6) % 7;
+  d.setDate(d.getDate() - day);
+  return d.toISOString().slice(0, 10);
+}
+function daysSince(iso) {
+  if (!iso) return null;
+  const a = new Date(iso + "T00:00:00");
+  const b = new Date(today() + "T00:00:00");
+  return Math.max(0, Math.round((b - a) / 86400000));
+}
+
+/* «بيئة تميم»: تجهيز البيت، وتدوير الأنشطة، وملاحظة أسبوعية. للكبار بس. */
+function EnvPanel() {
+  const [env, setEnv] = useState(loadEnv);
+  const update = (fn) => {
+    const next = { ...env };
+    fn(next);
+    setEnv(next);
+    saveEnv(next);
+  };
+
+  const setup = env.setup || {};
+  const ready = ENV_SETUP.filter((i) => setup[i.id]).length;
+  const rotation = env.rotation || null;
+  const outIds = rotation && Array.isArray(rotation.ids) ? rotation.ids : [];
+  const outList = outIds.map((id) => PRACTICAL_ACTIVITIES.find((a) => a.id === id)).filter(Boolean);
+  const since = rotation ? daysSince(rotation.at) : null;
+  const stale = since === null || since >= 7;
+
+  const notes = env.notes || [];
+  const week = weekStart();
+  const current = notes.find((n) => n.week === week) || { week, q1: "", q2: "", q3: "" };
+  const older = notes
+    .filter((n) => n.week !== week)
+    .sort((a, b) => (a.week < b.week ? 1 : -1))
+    .slice(0, 4);
+
+  const rotate = () => {
+    const pool = PRACTICAL_ACTIVITIES.filter((a) => outIds.indexOf(a.id) === -1);
+    const from = pool.length >= 3 ? pool : PRACTICAL_ACTIVITIES;
+    update((next) => {
+      next.rotation = { ids: from.slice(0, 3).map((a) => a.id), at: today() };
+    });
+  };
+
+  const setAnswer = (qid, val) => {
+    update((next) => {
+      const rest = (next.notes || []).filter((n) => n.week !== week);
+      const cur = { ...current, [qid]: val, at: today() };
+      next.notes = [...rest, cur].sort((a, b) => (a.week < b.week ? -1 : 1));
+    });
+  };
+
+  return (
+    <section className="parent-sec">
+      <h3 className="h3">بيئة تميم</h3>
+      <p className="hint">
+        البيئة اللي بيجهّزها الكبير. الأنشطة نفسها في «شغل بإيدك»، وأربعة لستة بس على الرف في المرة.
+      </p>
+
+      <div className="env-block">
+        <h4 className="env-h">تجهيز البيت — {ready} من {ENV_SETUP.length} جاهز</h4>
+        {ENV_SETUP.map((item) => (
+          <label key={item.id} className="toggle-row">
+            <span>{item.label}</span>
+            <input
+              type="checkbox"
+              checked={!!setup[item.id]}
+              onChange={(e) =>
+                update((next) => {
+                  next.setup = { ...(next.setup || {}), [item.id]: e.target.checked };
+                })
+              }
+            />
+          </label>
+        ))}
+      </div>
+
+      <div className="env-block">
+        <h4 className="env-h">الأنشطة اللي على الرف الأسبوع ده</h4>
+        {outList.length ? (
+          <ul className="env-list">
+            {outList.map((a) => (
+              <li key={a.id}>
+                <span className="env-ico"><Ill e={a.emoji} forceIcon /></span> {a.name}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="hint">لسه ما اخترناش. تلاتة بس، والندرة هي اللي بتخلي الرف يجذب.</p>
+        )}
+        <p className="hint">
+          {rotation
+            ? since === 0
+              ? "آخر تدوير النهاردة."
+              : `آخر تدوير من ${since} يوم.`
+            : "مفيش تدوير لسه."}
+          {stale ? " الأسبوع خلص، دوّر الأنشطة." : ""}
+        </p>
+        <button className={"mini-btn" + (stale ? " env-nudge" : "")} onClick={rotate}>
+          دوّر الأنشطة (تلاتة يخرجوا وتلاتة يدخلوا)
+        </button>
+      </div>
+
+      <div className="env-block">
+        <h4 className="env-h">ملاحظة الأسبوع</h4>
+        <p className="hint">تلات أسئلة بس. سطر واحد في كل واحد كفاية.</p>
+        {ENV_QUESTIONS.map((q) => (
+          <label key={q.id} className="env-q">
+            <span>{q.label}</span>
+            <textarea
+              className="env-input"
+              rows={2}
+              value={current[q.id] || ""}
+              onChange={(e) => setAnswer(q.id, e.target.value)}
+            />
+          </label>
+        ))}
+        {older.length > 0 && (
+          <details className="env-old">
+            <summary>ملاحظات أسبوع سابق</summary>
+            {older.map((n) => (
+              <div key={n.week} className="env-old-row">
+                <b>{n.week}</b>
+                {ENV_QUESTIONS.map((q) =>
+                  n[q.id] ? (
+                    <span key={q.id}>
+                      {q.label} {n[q.id]}
+                    </span>
+                  ) : null
+                )}
+              </div>
+            ))}
+          </details>
+        )}
+      </div>
+    </section>
+  );
+}
 
 function resizeImageToDataUrl(file, maxSize = 400) {
   return new Promise((resolve, reject) => {
@@ -133,9 +292,10 @@ export default function ParentModal({ settings, onUpdateSettings, totalStars, on
               </div>
             </section>
 
+            <EnvPanel />
+
             <section className="parent-sec">
-              <h3 className="h3">الإعدادات</h3>
-              <label className="toggle-row">
+              <h3 className="h3">الإعدادات</h3>              <label className="toggle-row">
                 <span>صور واقعية بدل الرسومات</span>
                 <input
                   type="checkbox"

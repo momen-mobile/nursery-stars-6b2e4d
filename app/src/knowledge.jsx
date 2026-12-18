@@ -23,16 +23,36 @@ function save(obj) {
 }
 const today = () => new Date().toISOString().slice(0, 10);
 
+/* الفعل اللي بره الشاشة بيتحسب لما يتعمل في تلات أيام مختلفة، مش مرة واحدة */
+export const ACTION_DAYS = 3;
+const AR_DIGITS = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
+const ar = (n) =>
+  String(n)
+    .split("")
+    .map((c) => (AR_DIGITS[+c] === undefined ? c : AR_DIGITS[+c]))
+    .join("");
+
+/* أيام الفعل من غير تكرار. حالة قديمة كان فيها {at} بس بتتحول ليوم واحد */
+function actionDays(a) {
+  if (!a) return [];
+  const list = Array.isArray(a.days) ? a.days.slice() : [];
+  if (a.at && list.indexOf(a.at) === -1) list.push(a.at);
+  return Array.from(new Set(list)).filter(Boolean).sort();
+}
+
 function topicState(store, topic) {
   const t = store[topic.id] || {};
   const steps = t.steps || {};
   const doneCount = topic.steps.filter((s) => steps[s.id] && steps[s.id].done).length;
   const allSteps = doneCount === topic.steps.length;
   const action = t.action || null;
+  const days = actionDays(action);
+  const actionDone = days.length >= ACTION_DAYS;
   // الإتقان مش من الضغط على الشاشة لوحده: لازم الخطوات + الفعل اللي بره الشاشة
+  // والفعل لازم يتكرر في تلات أيام مختلفة قبل ما يتحسب
   // وموضوع لسه فاضي (من غير خطوات) مايتحسبش متقن أبداً
-  const mastered = topic.steps.length > 0 && allSteps && !!action;
-  return { steps, doneCount, allSteps, action, mastered, last: t.last || null };
+  const mastered = topic.steps.length > 0 && allSteps && actionDone;
+  return { steps, doneCount, allSteps, action, days, actionDone, mastered, last: t.last || null };
 }
 
 export function KnowledgeScreen({ onExit }) {
@@ -65,7 +85,10 @@ export function KnowledgeScreen({ onExit }) {
   const markAction = (topicId) => {
     update((next) => {
       touch(next, topicId);
-      next[topicId].action = { at: today() };
+      const days = actionDays(next[topicId].action);
+      const d = today();
+      if (days.indexOf(d) === -1) days.push(d);
+      next[topicId].action = { days: days.sort(), at: days[days.length - 1] };
     });
   };
 
@@ -100,7 +123,7 @@ export function KnowledgeScreen({ onExit }) {
     return (
       <ActionView
         topic={topic}
-        done={topicState(store, topic).action}
+        days={topicState(store, topic).days}
         onBack={() => setView({ name: "topic", topicId: topic.id })}
         onDone={() => {
           markAction(topic.id);
@@ -186,7 +209,20 @@ function TopicView({ topic, state, onBack, onOpenStep, onAction }) {
       </div>
       <div className="tabpage know-page">
         <p className="hint">{topic.goal}</p>
-        {topic.steps.map((s) => {
+        <button
+          className={"know-action-top" + (state.actionDone ? " done" : "")}
+          onClick={() => { unlockAudio(); sfx.tap(); onAction(); }}
+        >
+          <span className="know-action-title">{topic.action.title}</span>
+          <span className="know-action-sub">{topic.action.sub}</span>
+          <span className="know-action-top-cta">
+            {state.days.length
+              ? `اتعمل ${ar(state.days.length)} من ${ar(ACTION_DAYS)} أيام`
+              : "ابدأ بالفعل ده الأول"}
+          </span>
+        </button>
+        <p className="hint">ده الفعل الحقيقي. اعمله معاه الأول، والخطوات بعد كده لو حبيت.</p>
+        {topic.steps.map((s, i) => {
           const done = state.steps[s.id] && state.steps[s.id].done;
           const isNext = nextStep && nextStep.id === s.id;
           return (
@@ -197,7 +233,7 @@ function TopicView({ topic, state, onBack, onOpenStep, onAction }) {
               disabled={!done && !isNext}
               onClick={() => { sfx.tap(); onOpenStep(s.id); }}
             >
-              <span className="n">{done ? "✓" : s.id}</span>
+              <span className="n">{done ? "✓" : i + 1}</span>
               <span className="know-step-text">
                 <span className="t">{s.title}</span>
                 <span className="s">{s.sub}</span>
@@ -241,6 +277,13 @@ function StepView({ topic, step, onBack, onPass }) {
     if (step.kind === "dress" && outfit && outfit.askKey) say(outfit.askKey, outfit.ask);
   }, [step.id, round]);
 
+  // الفترة التانية من الدرس الثلاثي: التطبيق بيقول الاسم، وتميم بيشاور. من غير نطق.
+  const pointItems = step.items && step.items.length ? step.items : KNOW_FACES;
+  const pointTarget = pointItems[round % pointItems.length];
+  useEffect(() => {
+    if (step.kind === "point" && pointTarget && pointTarget.key) say(pointTarget.key, pointTarget.name);
+  }, [step.id, round]);
+
   if (step.kind === "copy") {
     const all = faces.every((f) => seen[f.id]);
     return (
@@ -274,6 +317,56 @@ function StepView({ topic, step, onBack, onPass }) {
             ))}
           </div>
           <button className="cta" disabled={!all} onClick={onPass}>خلصنا الخطوة</button>
+        </div>
+      </motion.section>
+    );
+  }
+
+  if (step.kind === "point") {
+    // الفترة التانية: «وريني». تلات صور بالكتير، والاسم بيتقال، والطفل ما بينطقش.
+    const need = Math.min(3, pointItems.length);
+    const pool = pointItems.filter((f) => f.id !== pointTarget.id);
+    const picks = [];
+    for (let k = 0; k < 2 && pool.length; k++) {
+      picks.push(pool.splice((round * 7 + k * 5 + 1) % pool.length, 1)[0]);
+    }
+    const base = [pointTarget, ...picks];
+    const pos = base.length ? round % base.length : 0;
+    const options = [...base.slice(pos), ...base.slice(0, pos)];
+    const enough = correct >= need;
+    return (
+      <motion.section className="screen tabpage-wrap screen-in" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+        <div className="reader-top">
+          <button className="icon" onClick={() => { sfx.tap(); onBack(); }} aria-label="رجوع"><NavIcon name="back" size={22} /></button>
+          <h2 className="h2">{step.title}</h2>
+          <span className="icon ghost" />
+        </div>
+        <div className="tabpage know-page">
+          <p className="hint">{step.hint || "قول له الاسم مرة، وهو يشاور على الصورة الصح. مش لازم ينطق."}</p>
+          <p className="know-point-ask">وريني: {pointTarget.name}</p>
+          <div className="know-faces know-point-faces">
+            {options.map((f) => (
+              <button
+                key={f.id}
+                className="know-face"
+                onClick={() => {
+                  sfx.tap();
+                  if (f.id === pointTarget.id) {
+                    if (f.key) say(f.key, f.name);
+                    setCorrect(correct + 1);
+                    setRound(round + 1);
+                  } else if (pointTarget.key) {
+                    // مش بنقول «غلط»: بنعيد الاسم بهدوء، وده اللي بيعلمه
+                    say(pointTarget.key, pointTarget.name);
+                  }
+                }}
+              >
+                <span className="know-face-pic"><Ill e={f.emoji} img={f.img} eager /></span>
+              </button>
+            ))}
+          </div>
+          <p className="hint">اتسجل {correct} من {need}</p>
+          <button className="cta" disabled={!enough} onClick={onPass}>خلصنا الخطوة</button>
         </div>
       </motion.section>
     );
@@ -518,7 +611,10 @@ function StepView({ topic, step, onBack, onPass }) {
   );
 }
 
-function ActionView({ topic, done, onBack, onDone }) {
+function ActionView({ topic, days, onBack, onDone }) {
+  const list = days || [];
+  const doneToday = list.indexOf(today()) > -1;
+  const complete = list.length >= ACTION_DAYS;
   return (
     <motion.section className="screen tabpage-wrap screen-in" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
       <div className="reader-top">
@@ -533,12 +629,16 @@ function ActionView({ topic, done, onBack, onDone }) {
             <li key={i}>{h}</li>
           ))}
         </ul>
-        {done ? (
-          <p className="know-mastered">عملناها يوم {done.at} ✓</p>
+        {list.length > 0 && <p className="hint">الأيام: {list.join(" · ")}</p>}
+        <p className="know-action-progress">اتعمل {ar(list.length)} من {ar(ACTION_DAYS)} أيام</p>
+        {complete ? (
+          <p className="know-mastered">بقى عادة ✓ اتعمل في {ar(list.length)} أيام</p>
+        ) : doneToday ? (
+          <button className="cta" disabled>اتسجل النهاردة</button>
         ) : (
-          <button className="cta" onClick={onDone}>{topic.action.cta}</button>
+          <button className="cta" onClick={onDone}>{list.length ? "سجّل يوم كمان" : topic.action.cta}</button>
         )}
-        <p className="hint">الإتقان ما بيتحسبش من ضغط الشاشة. بيتحسب من الفعل ده لما تعمله معاه.</p>
+        <p className="hint">الإتقان ما بيتحسبش من ضغط الشاشة. بيتحسب من الفعل ده لما يتعمل في تلات أيام مختلفة.</p>
       </div>
     </motion.section>
   );

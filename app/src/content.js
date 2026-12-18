@@ -989,6 +989,7 @@ export const KNOW_TOPICS = [
     mastery: "لو سألته بأي حاسة تعرف إن الأكل حلو، يقول التذوق",
     steps: [
       { id: 1, kind: "copy", title: "الحواس الخمسة", sub: "يشوف كل حاسة ويقول اسمها", hint: "دوس على كل حاسة، وتميم يقول اسمها وبيعمل بيها إيه.", items: KNOW_SENSES },
+      { id: "point", kind: "point", title: "وريني", sub: "يسمع الاسم ويشاور على الصورة الصح من غير ما ينطق", hint: "قول الاسم مرة واحدة وهو يشاور. مش لازم ينطق. لو غلط، عيد الاسم بهدوء ومتقولوش غلط.", items: KNOW_SENSES },
       { id: 2, kind: "name", title: "سمّي الحواس", sub: "تسأله إيه الحواس اللي عندنا", hint: "اسأله: إيه الحواس اللي عندنا؟ ومتساعدوش. دوس على كل حاسة يقولها لوحده.", items: KNOW_SENSES },
       { id: 3, kind: "sense", title: "بأي حاسة؟", sub: "يشوف حاجة ويقول نعرفها بأي حاسة", askKey: "know_senses_ask", ask: "بأي حاسة تعرف ده؟", items: KNOW_SENSES, objects: KNOW_SENSE_OBJECTS },
     ],
@@ -1010,6 +1011,7 @@ export const KNOW_TOPICS = [
     steps: [
       { id: 1, kind: "copy", title: "الفصول الأربعة", sub: "يشوف كل فصل ويقول اسمه", hint: "دوس على كل صورة، وتميم يقول اسم الفصل وأشهر علاماته.", items: KNOW_SEASONS },
       { id: 2, kind: "copy", title: "الطقس", sub: "يشوف كل حالة ويقول اسمها", hint: "دوس على كل صورة، وتميم يقول اسمها والجو عامل إيه.", items: KNOW_WEATHER },
+      { id: "point", kind: "point", title: "وريني الطقس", sub: "يسمع اسم الجو ويشاور على صورته من غير ما ينطق", hint: "قول الاسم مرة واحدة وهو يشاور. مش لازم ينطق. لو غلط، عيد الاسم بهدوء ومتقولوش غلط.", items: KNOW_WEATHER },
       { id: 3, kind: "name", title: "سمّي الطقس", sub: "تسأله الجو عامل إيه النهاردة", hint: "اسأله: الجو عامل إيه؟ ومتساعدوش. دوس على كل حاجة يقولها لوحده.", items: KNOW_WEATHER },
       { id: 4, kind: "dress", title: "نلبس إيه؟", sub: "يشوف الجو ويختار اللبس", items: KNOW_CLOTHES, outfits: KNOW_OUTFITS },
     ],
