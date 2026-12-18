@@ -631,7 +631,7 @@ export default function App() {
                   { id: "games", label: "الألعاب والبازل", sub: "بازل وذاكرة وتلوين", icon: "games", color: "#8a54d6" },
                   { id: "daily", label: "حياة تميم", sub: "وضوء وصلاة وترتيب", icon: "daily", color: "#f08c2b" },
                   { id: "menu", label: "المنيو", sub: "فطار وغدا وعشا وحلو", icon: "menu", color: "#3aa64b" },
-                  { id: "quran", label: "القرآن", sub: "تلاوة الشيخ البنا", icon: "quran", color: "#2a9d8f" },
+                  { id: "quran", label: "القرآن", sub: "تلاوة من قناة داوود", icon: "quran", color: "#2a9d8f" },
                   { id: "know", label: "معرفة", sub: "موضوعات الحضانة", icon: "levels", color: "#8a54d6" },
                 ].map((c) => (
                   <motion.button
