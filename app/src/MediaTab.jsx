@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { SOCIAL_SECTIONS, CLAY_SECTIONS, PLATFORMS, findByCode } from "./media.js";
 import { sfx, unlockAudio } from "./audio.js";
 import { NavIcon } from "./NavIcons.jsx";
+import { FullScreenButton } from "./FullScreen.jsx";
 
 /* فتح اللينك في تاب جديد: كل لينكات فيسبوك وإنستجرام وتيك توك بتتفتح برة التطبيق */
 function openLink(url) {
@@ -132,7 +133,7 @@ export default function MediaTab({ kind, onExit }) {
           <NavIcon name="back" size={22} />
         </button>
         <h2 className="h2">{clay ? "صلصال" : "سوشيال ميديا"}</h2>
-        <span className="icon ghost" />
+        <FullScreenButton className="icon" />
       </div>
 
       <div className="tabpage media-page">

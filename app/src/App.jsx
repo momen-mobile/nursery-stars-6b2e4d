@@ -11,6 +11,7 @@ import MediaTab from "./MediaTab.jsx";
 import { NavIcon } from "./NavIcons.jsx";
 import Ill, { VisualModeContext } from "./Ill.jsx";
 import ParentModal from "./ParentModal.jsx";
+import { FullScreenButton } from "./FullScreen.jsx";
 import { loadSettings, saveSettings, recordStat } from "./settings.js";
 
 const STORE = "tamim-stars-v2";
@@ -90,7 +91,7 @@ function TopBar({ onHome, onRepeat, showRepeat, title }) {
           <NavIcon name="speaker" size={24} />
         </motion.button>
       ) : (
-        <span className="icon ghost" />
+        <FullScreenButton className="icon" />
       )}
     </div>
   );
@@ -593,6 +594,7 @@ export default function App() {
               >
                 <NavIcon name="settings" size={24} />
               </button>
+              <FullScreenButton />
               <h1 className="title">يلا نتعلم</h1>
               <motion.button
                 className="photo"

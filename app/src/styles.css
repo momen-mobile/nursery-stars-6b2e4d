@@ -1831,3 +1831,10 @@ body {
 @media (min-width: 1100px) {
   .media-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+
+
+/* زر ملء الشاشة */
+.parent-btn.fs-btn {
+  inset-inline-start: clamp(12px, 3vmin, 26px);
+  inset-inline-end: auto;
+}
