@@ -22,6 +22,15 @@ export const SOCIAL_SECTIONS = [
       { p: "yt", tag: "نشاط صب الماء للاطفال", url: "https://www.youtube.com/results?search_query=نشاط+صب+الماء+للاطفال" },
     ],
     topics: [
+      { k: "من فيسبوك وانستجرام", items: [
+        { c: "D9QB", p: "fb", u: "https://www.facebook.com/nouralsabahkindergarten/videos/1124336079969126/", t: "مهارات حركية دقيقة", d: "نشاط من الروضة لتنمية المهارات الحركية الدقيقة والتآزر البصري الحركي بخطوات صغيرة.", n: "أدوات بسيطة من البيت", a: "روضة نور الصباح" },
+        { c: "4AMR", p: "fb", u: "https://www.facebook.com/chamaci.ch/videos/949010625496053/", t: "نشاط مونتيسوري مسلي", d: "نشاط فني بالورق والألوان الطفل بيعمله بإيده من الأول للآخر.", n: "ورق مقوى + ألوان + صمغ", a: "Chamaci" },
+        { c: "NN9F", p: "fb", u: "https://www.facebook.com/MarwaRakhaArticles/videos/1114027238099900/", t: "يعني إيه بيئة منظمة", d: "مروة رخا تشرح البيئة المنظمة في المونتيسوري وإزاي تظبطيها في البيت.", n: "رفوف قليلة + أدوات الطفل", a: "مروة رخا - Montessori Egypt" },
+        { c: "ME25", p: "fb", u: "https://www.facebook.com/MarwaRakhaArticles/videos/2279059722883733/", t: "البيئة والاستقلال", d: "إزاي بيئة البيت بتخلي الطفل يعمل حاجاته بنفسه بدل ما يستنى حد.", n: "رف في متناول الطفل", a: "مروة رخا - Montessori Egypt" },
+        { c: "22RK", p: "fb", u: "https://www.facebook.com/MarwaRakhaArticles/videos/1559516742165159/", t: "أقدّم الأنشطة على أساس إيه", d: "مروة رخا تجاوب: أقدم للطفل النشاط على أساس إيه وفي أي سن.", n: "لا حاجة", a: "مروة رخا - Montessori Egypt" },
+        { c: "BXLX", p: "ig", u: "https://www.instagram.com/reel/C3GI_yZtTtQ/", t: "صب السوائل", d: "صب السوائل من إبريق لكوب، نشاط حياة عملية لتقوية التحكم في اليد.", n: "إبريق + كوب + صينية", a: "Teacher.lubna" },
+        { c: "BYFV", p: "ig", u: "https://www.instagram.com/reel/DLusVKmM0dz/", t: "لبس الجوارب", d: "نشاط لبس الجوارب خطوة بخطوة، من أسهل مهارات الاستقلال للطفل.", n: "جوارب الطفل", a: "جيني دورمش" },
+      ] },
       { k: "صب الماء", items: [
         { c: "5TVM", p: "yt", u: "https://www.youtube.com/watch?v=bWaPEiOLYT0", t: "سكب الماء ١", d: "درس سكب الماء من إبريق لكوب، خطوة بخطوة بأسلوب مونتيسوري.", n: "إبريق ماء + كوب + صينية", a: "My Works Montessori" },
         { c: "Y725", p: "yt", u: "https://www.youtube.com/watch?v=ukGcDGRhEPU", t: "سكب الماء ٢", d: "الجزء التاني: سكب من إبريق لأكتر من كوب، وتنشيف اللي يتكب.", n: "إبريق + أكواب + سفرة", a: "My Works Montessori" },
@@ -79,6 +88,15 @@ export const SOCIAL_SECTIONS = [
       { p: "yt", tag: "انشطة حسية للاطفال", url: "https://www.youtube.com/results?search_query=انشطة+حسية+للاطفال" },
     ],
     topics: [
+      { k: "من فيسبوك وانستجرام", items: [
+        { c: "9F74", p: "fb", u: "https://www.facebook.com/masha.garden.nursery/videos/27949299578100040/", t: "نشاط بسيط بفوائد كبيرة", d: "نشاط قصير بالقطع الملونة: فرز ومطابقة وتسمية، وأقل من نصف دقيقة.", n: "قطع أو مكعبات ملونة", a: "Masha Garden Nursery" },
+        { c: "2FVZ", p: "fb", u: "https://www.facebook.com/NadjibaMegaache/videos/3684099495062032/", t: "فن وحسّي في نشاط واحد", d: "نشاط بيجمع التعلم واللعب: الطفل بيشتغل بإيده وبيلاحظ وهو بيعمل.", n: "ورق + صمغ + خامات من البيت", a: "Nadjiba Megaache" },
+        { c: "66LK", p: "ig", u: "https://www.instagram.com/reel/DgIZGvEReR3/", t: "قص ولصق", d: "قص ولصق: نشاط حسي وتربوي بيقوّي عضلات الإيد والتنسيق.", n: "مقص أطفال + ورق + صمغ", a: "Crèche Little Bloom" },
+        { c: "NBA3", p: "ig", u: "https://www.instagram.com/reel/C4IvyRoNHSF/", t: "ماء وكرات", d: "نشاط حسي بالماء والكرات: تصفية وتحويل، وآمن من عمر صغير.", n: "مصفاة + كرات + طبق مية", a: "دكتورة مرح" },
+        { c: "XWYE", p: "ig", u: "https://www.instagram.com/reel/DE9oJjwsMfL/", t: "نقل وتصنيف", d: "نقل وتصنيف في علبة مقسومة أقسام: تركيز وترتيب ودقة.", n: "علبة أقسام + ملعقة", a: "دكتورة مرح" },
+        { c: "RVSJ", p: "ig", u: "https://www.instagram.com/reel/DKor-ArIio5/", t: "لعبة حسية مع الطفل", d: "لعبة حسية تلعبيها مع طفلك من أدوات البيت، من غير شراء حاجة.", n: "أدوات من البيت", a: "Sensorial Life" },
+        { c: "6FMB", p: "ig", u: "https://www.instagram.com/reel/Da-9ZsRRtTU/", t: "ألوان وعجين", d: "نشاط بالألوان والعجين داخل الصف، خطوات بسيطة الطفل يبدأ بيها.", n: "عجين أو صلصال + ألوان", a: "Bright Minds" },
+      ] },
       { k: "أطباق وأدوات", items: [
         { c: "H3T4", p: "yt", u: "https://www.youtube.com/watch?v=7e7QzOVKl-Y", t: "١٠ أنشطة حسية للرضع", d: "عشر أفكار حسية من خامات البيت للرضع.", n: "أطباق + خامات أكل آمنة", a: "The Hidden Gem" },
         { c: "34ZU", p: "yt", u: "https://www.youtube.com/watch?v=OkA78Ulneso", t: "١٠ أنشطة حسية للصغار", d: "نفس الفكرة لعمر أكبر شوية وبخطوات أبسط.", n: "أطباق + خامات البيت", a: "The Hidden Gem" },
@@ -108,6 +126,14 @@ export const SOCIAL_SECTIONS = [
       { p: "yt", tag: "تعليم الحروف العربية للاطفال", url: "https://www.youtube.com/results?search_query=تعليم+الحروف+العربية+للاطفال" },
     ],
     topics: [
+      { k: "من فيسبوك وانستجرام", items: [
+        { c: "AY62", p: "fb", u: "https://www.facebook.com/61570403454850/videos/2156807901575996/", t: "تتبّع على الورق", d: "تمرين تتبّع الخطوط على الورق، تمهيد لإمساك القلم قبل الكتابة.", n: "ورقة + قلم رصاص", a: "روضة وحضانة مونتيسوري الأهلية" },
+        { c: "ZAEF", p: "fb", u: "https://www.facebook.com/reel/1081178344212173/", t: "أعضاء الجسم بالإشارة", d: "الطفلة بتسمّي أعضاء جسمها بالإشارة، تقوية مفردات وجسم.", n: "لا حاجة — فيديو قصير", a: "أكاديمية مونتيسوري" },
+        { c: "U3GB", p: "ig", u: "https://www.instagram.com/reel/DeHvOlro0Bt/", t: "حرف في صينية رمل", d: "كتابة الحرف في صينية رمل، تمهيد للكتابة بحركة الإيد قبل القلم.", n: "صينية رمل + كارت حرف", a: "Busy Little Hands" },
+        { c: "JUWD", p: "ig", u: "https://www.instagram.com/reel/DehUe3bIQFy/", t: "حروف من غير ورقة", d: "تعليم الحروف من غير ورقة وقلم، بالحركة واللعب.", n: "خامات من البيت", a: "أنشطة أطفال" },
+        { c: "9C8G", p: "ig", u: "https://www.instagram.com/reel/DX9k7_St0wc/", t: "الحروف بحركة الفتحة", d: "نطق الحروف العربية بحركة الفتحة، صوت وشكل مع بعض.", n: "لا حاجة", a: "تعلم - Learn" },
+        { c: "QVUQ", p: "ig", u: "https://www.instagram.com/reel/DePPPyrCYBP/", t: "بطاقات الحروف", d: "بطاقات الحروف من الألف للسين مع النطق، تمرين تأسيس.", n: "بطاقات حروف", a: "Maha Rayan kids" },
+      ] },
       { k: "حروف", items: [
         { c: "U28D", p: "yt", u: "https://www.youtube.com/watch?v=ZH2Xor4Cva8", t: "الحروف بأبسط طريقة", d: "تقديم الحروف حسب منهج مونتيسوري خطوة بخطوة.", n: "بطاقات حروف", a: "نجاحي من بيتي" },
         { c: "ZBPK", p: "yt", u: "https://www.youtube.com/watch?v=aBR4ykCUuwk", t: "صندوق الحروف العربية", d: "صندوق حروف ورقي للطباعة: تركيب الكلمات.", n: "ورق مطبوع + مقص", a: "Alyamama kids" },
@@ -135,6 +161,9 @@ export const SOCIAL_SECTIONS = [
       { p: "yt", tag: "انشطة حركية للاطفال", url: "https://www.youtube.com/results?search_query=انشطة+حركية+للاطفال" },
     ],
     topics: [
+      { k: "من فيسبوك وانستجرام", items: [
+        { c: "4ERP", p: "fb", u: "https://www.facebook.com/61584546638843/videos/1103619115655525/", t: "نشاط حركي قصير", d: "عشر ثواني نشاط حركي داخل الحضانة، سهل تقلده في البيت.", n: "مساحة فاضية", a: "الأكاديمية مونتيسوري" },
+      ] },
       { k: "المشي على الخط", items: [
         { c: "X2P8", p: "yt", u: "https://www.youtube.com/watch?v=ofe6WGrtn7Q", t: "المشي على الخط", d: "نشاط حركة كبرى: المشي على خط لاصق أو حبل.", n: "شريط لاصق أو حبل", a: "MarriedtotheFarm" },
         { c: "DWCF", p: "yt", u: "https://www.youtube.com/watch?v=Yuizyo_0pKU", t: "المشي على خط مستقيم", d: "تطبيق نشاط المشي على الخط في الروضة.", n: "شريط لاصق", a: "روضة مواهب وأفكار" },
@@ -267,6 +296,13 @@ export const CLAY_SECTIONS = [
       { p: "yt", tag: "صلصال فوم للاطفال", url: "https://www.youtube.com/results?search_query=صلصال+فوم+للاطفال" },
     ],
     topics: [
+      { k: "من فيسبوك وانستجرام", items: [
+        { c: "6LSM", p: "ig", u: "https://www.instagram.com/reel/Dc3kuZQMv2s/", t: "صلصال آمن في البيت", d: "أسهل طريقة لعمل صلصال آمن للطفل بمكونات من المطبخ.", n: "دقيق + ملح + مية + زيت", a: "Julie Raafat" },
+        { c: "FB2H", p: "ig", u: "https://www.instagram.com/reel/DgfuqTbO_o3/", t: "صلصال بمكونات بسيطة", d: "صلصال آمن بمكونات بسيطة، تعمليه في البيت في دقايق.", n: "دقيق + ملح + مية", a: "اختراع" },
+        { c: "74KQ", p: "ig", u: "https://www.instagram.com/reel/DO8siW6k8k8/", t: "ليه اللعب بالصلصال مهم", d: "فوائد اللعب بالصلصال للطفل، وإنه مش تسلية بس.", n: "صلصال بألوان", a: "meme kidsactivities" },
+        { c: "9GJM", p: "ig", u: "https://www.instagram.com/reel/DaiSoVBA0Jh/", t: "حروف بالصلصال", d: "تشكيل حروف بالصلصال: حرف مع كل كتلة، وربط الشكل بالصوت.", n: "صلصال + كارت حرف", a: "Salsal and Huroof" },
+        { c: "ES88", p: "ig", u: "https://www.instagram.com/reel/De0O97FswjP/", t: "صلصال وحروف وأرقام", d: "حروف وأرقام بالصلصال في نشاط واحد، تشكيل وعدّ.", n: "صلصال + بطاقات", a: "سارا سبيس" },
+      ] },
       { k: "اعمل الصلصال في البيت", items: [
         { c: "HHUK", p: "yt", u: "https://www.youtube.com/watch?v=F_H_qoaBQeY", t: "صلصال منزلي آمن", d: "طريقة عمل صلصال آمن للأطفال في البيت مع ريتا فضول.", n: "دقيق + ملح + مية + زيت", a: "سوبر ماما" },
         { c: "Y5H7", p: "yt", u: "https://www.youtube.com/watch?v=Nn7KCy1urdo", t: "صلصال من الملح والدقيق", d: "وصفة صلصال من الملح والدقيق سهلة وصحية.", n: "دقيق + ملح + مية", a: "Eman khaled" },

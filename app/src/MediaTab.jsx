@@ -18,8 +18,31 @@ function ttId(url) {
   return m ? m[1] : "";
 }
 
-function embedOf(item) {
+function fbPage(url) {
+  return String(url || "").split("?")[0].replace(/\/+$/, "");
+}
+
+function igCode(url) {
+  const m = String(url || "").match(/instagram\.com\/(reel|p|tv)\/([A-Za-z0-9_-]+)/);
+  return m ? { kind: m[1], code: m[2] } : null;
+}
+
+function embedOf(item, frameWidth) {
   if (!item) return "";
+  if (item.p === "fb") {
+    const u = fbPage(item.u);
+    if (!u) return "";
+    const tall = true; // فيسبوك هنا كله ريلز موبايل رأسية
+    // بلجن فيسبوك بيرسم بمقاس ثابت، فلازم المقاس يطابق الإطار بالظبط وإلا الفيديو يتقص
+    const w = Math.max(240, Math.round(frameWidth || 390));
+    const h = Math.round(tall ? (w * 16) / 9 : (w * 9) / 16);
+    return `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(u)}&show_text=false&width=${w}&height=${h}`;
+  }
+  if (item.p === "ig") {
+    const id = igCode(item.u);
+    if (!id) return "";
+    return `https://www.instagram.com/${id.kind}/${id.code}/embed/`;
+  }
   if (item.p === "yt") {
     const id = ytId(item.u);
     if (!id) return "";
@@ -34,8 +57,26 @@ function embedOf(item) {
 }
 
 function Player({ item, onClose }) {
-  const src = embedOf(item);
-  const vertical = item && item.p === "tt";
+  const frameRef = useRef(null);
+  const [frameWidth, setFrameWidth] = useState(0);
+  useEffect(() => {
+    const el = frameRef.current;
+    if (!el) return;
+    const measure = () => setFrameWidth(Math.round(el.clientWidth || 0));
+    measure();
+    let ro = null;
+    if (typeof ResizeObserver !== "undefined") {
+      ro = new ResizeObserver(measure);
+      ro.observe(el);
+    }
+    window.addEventListener("resize", measure);
+    return () => {
+      if (ro) ro.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, [item]);
+  const src = embedOf(item, frameWidth);
+  const vertical = item && (item.p === "tt" || item.p === "ig" || item.p === "fb");
   return (
     <motion.div
       className="player-backdrop"
@@ -51,8 +92,8 @@ function Player({ item, onClose }) {
         exit={{ scale: 0.96, y: 10 }}
         onClick={(e) => e.stopPropagation()}
       >
-        {src ? (
-          <div className={"player-frame" + (vertical ? " vertical" : "")}>
+        {src && (item.p !== "fb" || frameWidth > 0) ? (
+          <div className={"player-frame" + (vertical ? " vertical" : "")} ref={frameRef}>
             <iframe
               src={src}
               title={item.t || "فيديو"}
@@ -61,6 +102,8 @@ function Player({ item, onClose }) {
               referrerPolicy="strict-origin-when-cross-origin"
             />
           </div>
+        ) : item.p === "fb" ? (
+          <div className={"player-frame" + (vertical ? " vertical" : "")} ref={frameRef} />
         ) : (
           <div className="player-missing">الفيديو ده مش راضي يفتح دلوقتي. جرّب كارت تاني.</div>
         )}
@@ -176,15 +219,15 @@ function Card({ item, index, onPlay }) {
 
 export default function MediaTab({ kind, onExit }) {
   const clay = kind === "clay";
-  // يوتيوب بس: هو الوحيد اللي بيتشغّل جوه التطبيق. تيك توك بيفتح شاشة «Watch now»
-  // بتطلع برة التطبيق، فمش بنعرضه.
+  // يوتيوب وفيسبوك وانستجرام: التلاتة بيتشغّلوا جوه التطبيق بالـ embed الرسمي.
+  // تيك توك بيفتح شاشة «Watch now» بتطلع برة التطبيق، فمش بنعرضه.
   const sections = useMemo(() => {
     const src = clay ? CLAY_SECTIONS : SOCIAL_SECTIONS;
     return src
       .map((s) => ({
         ...s,
         topics: s.topics
-          .map((tp) => ({ ...tp, items: tp.items.filter((it) => it.p === "yt") }))
+          .map((tp) => ({ ...tp, items: tp.items.filter((it) => it.p === "yt" || it.p === "fb" || it.p === "ig") }))
           .filter((tp) => tp.items.length > 0),
       }))
       .filter((s) => s.topics.length > 0);
