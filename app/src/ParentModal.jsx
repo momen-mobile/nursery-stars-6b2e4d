@@ -4,6 +4,7 @@ import { CONFIG } from "./content.js";
 import { SKILL_GROUPS, loadStats, clearStats } from "./settings.js";
 import { ENV_STORE, ENV_SETUP, ENV_QUESTIONS, PRACTICAL_ACTIVITIES } from "./practical.js";
 import Ill from "./Ill.jsx";
+import AccountPanel from "./AccountPanel.jsx";
 import { t } from "./i18n.js";
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -292,6 +293,8 @@ export default function ParentModal({ settings, onUpdateSettings, totalStars, on
                 ))}
               </div>
             </section>
+
+            <AccountPanel />
 
             <EnvPanel />
 

@@ -3,7 +3,8 @@
 import UI from "./i18n.dict.ui.js";
 import CONTENT from "./i18n.dict.content.js";
 import PRACTICAL from "./i18n.dict.practical.js";
+import SAAS from "./i18n.dict.saas.js";
 
-const EN = { ...CONTENT, ...PRACTICAL, ...UI };
+const EN = { ...CONTENT, ...PRACTICAL, ...UI, ...SAAS };
 
 export default EN;

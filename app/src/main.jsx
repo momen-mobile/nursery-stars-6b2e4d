@@ -5,6 +5,7 @@ import CloudGate from "./SaasGate.jsx";
 import "./styles.css";
 import "./tv.css";
 import "./saas.css";
+import "./design.css";
 import { installRemoteNav } from "./tv.js";
 import { setLang } from "./i18n.js";
 import { loadSettings } from "./settings.js";

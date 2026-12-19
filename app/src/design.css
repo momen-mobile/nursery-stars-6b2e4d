@@ -1,0 +1,356 @@
+/* ============================================================
+   نظام التصميم — طبقة موحّدة فوق ألوان التطبيق نفسها.
+   الهدف: الشاشات الجديدة تتكلم نفس لغة الشاشات القديمة بالحرف،
+   والقواعد هنا هى المرجع الوحيد للأحجام والمسافات والحالات.
+   ============================================================ */
+
+:root {
+  /* أدوار لونية مبنية على لوحة التطبيق */
+  --d-bg: #fff8ef;
+  --d-surface: #ffffff;
+  --d-surface-2: #fffdf9;
+  --d-line: #ffe1b8;
+  --d-line-strong: #f7c57c;
+  --d-ink: #4a2c10;
+  --d-ink-soft: #7a5a3a;
+  --d-ink-faint: #a98a68;
+  --d-brand: #f0a03c;
+  --d-brand-strong: #e2871b;
+  --d-brand-deep: #d0791a;
+  --d-brand-tint: #fff1da;
+  --d-ok: #3aa64b;
+  --d-ok-tint: #eefaf0;
+  --d-danger: #c0443c;
+  --d-danger-tint: #fdefee;
+  --d-warn: #b8791a;
+  --d-warn-tint: #fdf3df;
+
+  /* مقياس المسافات: 4 · 8 · 12 · 16 · 20 · 28 */
+  --d-s1: 4px;
+  --d-s2: 8px;
+  --d-s3: 12px;
+  --d-s4: 16px;
+  --d-s5: 20px;
+  --d-s6: 28px;
+
+  /* أنصاف الأقطار */
+  --d-r-sm: 14px;
+  --d-r-md: 18px;
+  --d-r-lg: 22px;
+  --d-r-xl: 28px;
+  --d-r-pill: 999px;
+
+  /* الظل: درجتين بس */
+  --d-e1: 0 2px 6px rgba(160, 100, 40, 0.1);
+  --d-e2: 0 12px 30px rgba(160, 100, 40, 0.18);
+
+  /* الحركة */
+  --d-fast: 160ms cubic-bezier(0.2, 0.7, 0.3, 1);
+  --d-base: 260ms cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+
+/* ===== حالات مشتركة لكل عنصر تفاعلى ===== */
+.saas-screen button:focus-visible,
+.saas-screen a:focus-visible,
+.saas-screen input:focus-visible,
+.admin button:focus-visible,
+.admin a:focus-visible,
+.acct-btn:focus-visible,
+.acct-field input:focus-visible {
+  outline: 3px solid var(--d-brand);
+  outline-offset: 2px;
+}
+
+.saas-screen .cta,
+.saas-screen .saas-age,
+.saas-screen .saas-link,
+.saas-screen .saas-field {
+  transition: transform var(--d-fast), box-shadow var(--d-fast), background var(--d-fast), border-color var(--d-fast);
+}
+
+.saas-screen .cta:disabled {
+  filter: saturate(0.55);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* ===== شاشات الدخول: عمود واحد فى وسط الشاشة ===== */
+.saas-screen.saas-center {
+  justify-content: center;
+  gap: var(--d-s3);
+}
+
+.saas-screen.saas-center .saas-brand {
+  margin-bottom: var(--d-s2);
+}
+
+.saas-back {
+  position: absolute;
+  inset-inline-start: 14px;
+  top: calc(14px + var(--safe-top));
+}
+
+.saas-screen .saas-field {
+  max-width: 420px;
+}
+
+/* ===== الحساب والاشتراك (ركن ولي الأمر) ===== */
+.acct-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--d-s3);
+  padding: 10px 0;
+  border-bottom: 1px solid var(--d-line);
+  font-size: 14px;
+}
+
+.acct-key {
+  color: var(--d-ink-soft);
+  font-weight: 700;
+}
+
+.acct-val {
+  font-weight: 800;
+  text-align: end;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 60%;
+}
+
+.acct-btn {
+  width: 100%;
+  margin-top: 10px;
+  min-height: 46px;
+  border: 0;
+  border-radius: var(--d-r-pill);
+  background: linear-gradient(180deg, #ffb457, var(--d-brand-strong));
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  box-shadow: 0 3px 0 var(--d-brand-deep);
+  cursor: pointer;
+}
+
+.acct-btn.ghost {
+  background: #fff;
+  color: var(--d-ink);
+  border: 2px solid var(--d-line);
+  box-shadow: none;
+}
+
+.acct-btn.danger {
+  background: var(--d-danger-tint);
+  color: var(--d-danger);
+  border: 2px solid #f0a8a4;
+  box-shadow: none;
+}
+
+.acct-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.acct-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--d-s3);
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--d-ink-soft);
+  font-weight: 700;
+}
+
+.acct-field input {
+  flex: 0 1 60%;
+  min-height: 42px;
+  border: 2px solid var(--d-line);
+  border-radius: var(--d-r-sm);
+  background: var(--d-surface-2);
+  padding: 0 12px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--d-ink);
+}
+
+.acct-note {
+  color: var(--d-danger);
+  font-weight: 700;
+}
+
+/* ===== لوحة المتابعة ===== */
+.admin {
+  min-height: 100dvh;
+  padding: calc(20px + var(--safe-top)) 18px calc(28px + var(--safe-bottom));
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--d-s4);
+}
+
+.admin-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--d-s3);
+  flex-wrap: wrap;
+}
+
+.admin-title {
+  margin: 0;
+  font-size: clamp(22px, 5vmin, 30px);
+  font-weight: 800;
+  color: var(--d-brand-strong);
+}
+
+.admin-actions { display: flex; gap: 8px; }
+
+.admin-btn {
+  border: 0;
+  border-radius: var(--d-r-pill);
+  background: var(--d-brand-tint);
+  color: var(--d-brand-deep);
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 14px;
+  padding: 9px 16px;
+  cursor: pointer;
+}
+
+.admin-btn.ghost { background: #fff; border: 2px solid var(--d-line); color: var(--d-ink-soft); }
+
+.admin-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--d-s3);
+}
+
+@media (min-width: 720px) {
+  .admin-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.admin-kpi {
+  background: var(--d-surface);
+  border: 2px solid var(--d-line);
+  border-radius: var(--d-r-lg);
+  box-shadow: var(--d-e1);
+  padding: var(--d-s4);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.admin-kpi-value { font-size: clamp(22px, 5vmin, 30px); font-weight: 800; color: var(--d-ink); }
+.admin-kpi-label { font-size: 12.5px; font-weight: 700; color: var(--d-ink-soft); }
+
+.admin-card {
+  background: var(--d-surface);
+  border: 2px solid var(--d-line);
+  border-radius: var(--d-r-lg);
+  box-shadow: var(--d-e1);
+  padding: var(--d-s4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--d-s3);
+}
+
+.admin-h2 { margin: 0; font-size: 16px; font-weight: 800; color: var(--d-ink); }
+.admin-empty { margin: 0; font-size: 14px; color: var(--d-ink-soft); font-weight: 700; }
+
+.admin-methods { display: flex; flex-direction: column; gap: 8px; }
+
+.admin-method {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 10px;
+  align-items: center;
+  font-size: 14px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--d-line);
+}
+
+.admin-method:last-child { border-bottom: 0; }
+.admin-method-name { font-weight: 800; color: var(--d-ink); }
+.admin-method-count { color: var(--d-ink-soft); font-weight: 700; }
+.admin-method-sum { font-weight: 800; color: var(--d-brand-strong); }
+
+.admin-table { display: flex; flex-direction: column; }
+
+.admin-tr {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr 0.9fr 1fr;
+  gap: 8px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--d-line);
+  font-size: 12.5px;
+  color: var(--d-ink);
+}
+
+.admin-tr:last-child { border-bottom: 0; }
+.admin-th { color: var(--d-ink-soft); font-weight: 800; }
+.admin-email { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.admin-back { align-self: center; }
+
+/* ===== تحسينات بعد المراجعة البصرية ===== */
+.saas-topbar {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  justify-content: flex-start;
+  padding-top: 2px;
+}
+
+.saas-back {
+  position: static;
+  background: #fff;
+  border: 2px solid var(--d-line);
+  box-shadow: var(--d-e1);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  color: var(--d-ink);
+  cursor: pointer;
+}
+
+.saas-hero {
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 35%, #ffe9c6 0%, #ffd9a8 45%, #fff3dd 100%);
+  box-shadow: var(--d-e2);
+  margin-bottom: var(--d-s2);
+}
+
+.saas-hero-star { font-size: 52px; line-height: 1; filter: drop-shadow(0 6px 10px rgba(208, 121, 26, 0.35)); }
+
+/* الزر المعطّل: تنت خفيفة بدل ما يبان بنى طافى */
+.saas-screen .cta:disabled {
+  background: var(--d-brand-tint);
+  color: #cba471;
+  box-shadow: none;
+  filter: none;
+}
+
+/* الحقول: حلقة واحدة بس */
+.saas-screen input:focus-visible { outline: none; }
+
+/* زر ثانوى واضح */
+.saas-screen .cta.ghost-cta {
+  background: #fff;
+  color: var(--d-ink);
+  border: 2px solid var(--d-line-strong);
+  box-shadow: none;
+}
+
+/* أرقام الإحصائيات */
+.saas-stat b { font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
