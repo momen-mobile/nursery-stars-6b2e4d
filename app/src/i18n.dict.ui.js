@@ -300,4 +300,12 @@ export default {
   "الإنجليزي": "English",
   "التفكير والقصص": "Thinking and stories",
   "التوصيل": "Matching",
+
+  /* ===== التصنيف والمقاسات والمواضع ===== */
+  "دوس على كل {x}": "Touch all the {x}",
+  "{x} — مش {y}": "{x} — not {y}",
+  "لقى {a} من {b} · مجموعة {c} من {d}": "Found {a} of {b} · group {c} of {d}",
+  "دوس على اللي كبير": "Touch the big one",
+  "دوس على اللي صغير": "Touch the small one",
+  "{x} · {a} من {b}": "{x} · {a} of {b}",
 };

@@ -601,4 +601,30 @@ export default {
   "الجو حر، نلبس إيه؟": "It's hot, what do we wear?",
 
   /* ===== سور القرآن: الاسم عربي زي ما هو ===== */
+
+  /* ===== التصنيف والمقاسات والمواضع ===== */
+  "التصنيف والمقاسات والمواضع": "Sorting, sizes and positions",
+  "يصنف الحاجات ويقارن بالحجم ويعرف المواضع": "Sorts things, compares size and knows positions",
+  "يجمع ست صور في مجموعتين ويقول ليه": "Collects six pictures into two groups and says why",
+  "نصنّف": "Let's sort",
+  "كبير وصغير": "Big and small",
+  "فين الكورة؟": "Where is the ball?",
+  "يجمع اللي زي بعضه": "Puts like with like",
+  "يقارن بين حاجتين": "Compares two things",
+  "يعرف فوق وتحت وجنب": "Knows on top, under and next to",
+  "دوس على كل حاجة من النوع اللي بنقوله. لو دوس على حاجة تانية، هسمّيها له.": "Tap everything of the kind we name. If he taps something else, I'll name it for him.",
+  "نفس الحاجة مرتين، واحدة كبيرة وواحدة صغيرة. دوس على اللي نقوله.": "The same thing twice, one big and one small. Tap the one we name.",
+  "بص على الصورة. الكورة فين؟": "Look at the picture. Where is the ball?",
+  "صندوقين اللعب": "Two toy boxes",
+  "يصنف لعبه لوحده ويقول ليه": "Sorts his toys himself and says why",
+  "هات صندوقين أو سلة، وحط مع تميم لعبه. سيبه هو يقسمها بنفسه: مثلا العرايس في صندوق والعربيات في التاني، أو الحاجات الحمرا في ناحية والتانية في ناحية. المهم إنه هو اللي يقرر، وإنت تسأله: ليه دول مع بعض؟": "Get two boxes or baskets and put his toys in them with Tamim. Let him split them himself: dolls in one box and cars in the other, or red things on one side and the rest on the other. What matters is that he decides, and you ask him: why are these together?",
+  "صنّف لعبه": "Sort his toys",
+  "هات صندوقين أو سلتين": "Get two boxes or baskets",
+  "سيبه يقسم اللعب بنفسه": "Let him divide the toys himself",
+  "اسأله: ليه دول مع بعض؟": "Ask him: why are these together?",
+  "لما يخلص، دوس على الزر": "When he finishes, tap the button",
+  "عصفورة": "bird",
+  "الكورة": "the ball",
+  "الأكل": "food",
+  "الهدوم": "clothes",
 };

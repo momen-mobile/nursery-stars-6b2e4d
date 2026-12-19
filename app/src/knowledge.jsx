@@ -1,10 +1,13 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { KNOW_TOPICS, KNOW_FACES, KNOW_SITUATIONS, KNOW_SENSES, KNOW_WEATHER } from "./content.js";
-import { say, sfx, unlockAudio, playSequence } from "./audio.js";
+import { say, speak, sfx, unlockAudio, playSequence } from "./audio.js";
 import Ill from "./Ill.jsx";
 import { NavIcon } from "./NavIcons.jsx";
 import { t as tr, tOrEn, isEn } from "./i18n.js";
+
+/* مقاطع التصنيف والمقاسات والمواضع عربي بس؛ في الإنجليزي بننطق النص بكلام الجهاز */
+const sayClip = (key, arText, enText) => (isEn() ? speak(enText || arText) : say(key, arText));
 
 const STORE = "tamim-know-v1";
 
@@ -270,6 +273,8 @@ function StepView({ topic, step, onBack, onPass }) {
   const [seen, setSeen] = useState({});
   const [round, setRound] = useState(0);
   const [correct, setCorrect] = useState(0);
+  const [found, setFound] = useState({});
+  const [wrongId, setWrongId] = useState(null);
   const faces = step.items && step.items.length ? step.items : KNOW_FACES;
   const situations = step.situations && step.situations.length ? step.situations : KNOW_SITUATIONS;
   const senses = step.items && step.items.length && step.kind === "sense" ? step.items : KNOW_SENSES;
@@ -291,6 +296,35 @@ function StepView({ topic, step, onBack, onPass }) {
   const pointTarget = pointItems[round % pointItems.length];
   useEffect(() => {
     if (step.kind === "point" && pointTarget && pointTarget.key) say(pointTarget.key, pointTarget.name);
+  }, [step.id, round]);
+
+  // التصنيف: المجموعة والمقاسات: كبير ولا صغير
+  const sortGroups = step.groups || [];
+  const sortGroup = sortGroups.length ? sortGroups[round % sortGroups.length] : null;
+  useEffect(() => {
+    if (step.kind === "sort" && sortGroup)
+      sayClip(sortGroup.askKey, "دوس على كل " + sortGroup.label, "Touch all the " + (sortGroup.en || sortGroup.label));
+    if (step.kind === "size")
+      sayClip(
+        round % 2 === 0 ? "know_size_big" : "know_size_small",
+        round % 2 === 0 ? "دوس على اللي كبير" : "دوس على اللي صغير",
+        round % 2 === 0 ? "Touch the big one" : "Touch the small one"
+      );
+    if (step.kind === "where" && step.askKey) sayClip(step.askKey, step.ask, "Where is the ball?");
+  }, [step.id, round]);
+
+  // ترتيب ثابت لكل جولة، عشان الكروت ما تنطش مع كل دوسة
+  const sortTiles = useMemo(() => {
+    if (step.kind !== "sort" || !sortGroup) return [];
+    const hash = (str) => {
+      let h = 7;
+      for (const ch of String(str)) h = (h * 31 + ch.codePointAt(0)) % 100003;
+      return h;
+    };
+    return [
+      ...sortGroup.right.map((x) => ({ ...x, isRight: true })),
+      ...sortGroup.wrong.map((x) => ({ ...x, isRight: false })),
+    ].sort((a, b) => hash(a.id + round) - hash(b.id + round));
   }, [step.id, round]);
 
   if (step.kind === "copy") {
@@ -523,7 +557,7 @@ function StepView({ topic, step, onBack, onPass }) {
             <span className="icon ghost" />
           </div>
           <div className="tabpage know-page">
-            <p className="hint">الخطوة دي لسه بتتجهز.</p>
+            <p className="hint">{tr("الخطوة دي لسه بتتجهز.")}</p>
           </div>
         </motion.section>
       );
@@ -567,6 +601,196 @@ function StepView({ topic, step, onBack, onPass }) {
               >
                 <span className="know-face-pic"><Ill e={c.emoji} img={c.img} eager /></span>
                 <span className="know-face-name">{tr(c.name)}</span>
+              </button>
+            ))}
+          </div>
+          <p className="hint">{tr("اتسجل {a} من {b}", { a: num(correct), b: num(need) })}</p>
+        </div>
+      </motion.section>
+    );
+  }
+
+  if (step.kind === "sort") {
+    if (!sortGroup) {
+      return (
+        <motion.section className="screen tabpage-wrap screen-in" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+          <div className="reader-top">
+            <button className="icon" onClick={() => { sfx.tap(); onBack(); }} aria-label={tr("رجوع")}><NavIcon name="back" size={22} /></button>
+            <h2 className="h2">{tr(step.title)}</h2>
+            <span className="icon ghost" />
+          </div>
+          <div className="tabpage know-page">
+            <p className="hint">{tr("الخطوة دي لسه بتتجهز.")}</p>
+          </div>
+        </motion.section>
+      );
+    }
+    const key = (id) => round + ":" + id;
+    const got = sortGroup.right.filter((r) => found[key(r.id)]).length;
+    const need = sortGroups.length;
+    return (
+      <motion.section className="screen tabpage-wrap screen-in" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+        <div className="reader-top">
+          <button className="icon" onClick={() => { sfx.tap(); onBack(); }} aria-label={tr("رجوع")}><NavIcon name="back" size={22} /></button>
+          <h2 className="h2">{tr(step.title)}</h2>
+          <span className="icon ghost" />
+        </div>
+        <div className="tabpage know-page know-sort">
+          <p className="hint">{tr(step.hint)}</p>
+          <p className="know-sort-ask">{tr("دوس على كل {x}", { x: tOrEn(sortGroup.label, sortGroup.en) })}</p>
+          <div className="know-faces">
+            {sortTiles.map((it) => {
+              const isFound = !!found[key(it.id)];
+              const isWrong = wrongId === it.id;
+              return (
+                <button
+                  key={it.id}
+                  className={"know-face" + (isFound ? " seen" : "") + (isWrong ? " wrong" : "")}
+                  onClick={() => {
+                    if (isFound) return;
+                    if (it.isRight) {
+                      sfx.tap();
+                      say("praise_1");
+                      const next = { ...found, [key(it.id)]: true };
+                      setFound(next);
+                      const doneNow = sortGroup.right.filter((r) => next[key(r.id)]).length;
+                      if (doneNow === sortGroup.right.length) {
+                        const n = correct + 1;
+                        setCorrect(n);
+                        setRound(round + 1);
+                        if (n >= need) onPass();
+                      }
+                    } else {
+                      sfx.tap();
+                      setWrongId(it.id);
+                      // الغلطة بتسمّي الحاجة اللي مش من النوع، وبعدها تصحيح لطيف
+                      if (isEn()) speak(`${it.en || it.name} — not ${sortGroup.en || sortGroup.label}`);
+                      else playSequence([it.key, "corr_3"].filter(Boolean));
+                      setTimeout(() => setWrongId(null), 1800);
+                    }
+                  }}
+                >
+                  <span className="know-face-pic"><Ill e={it.emoji} img={it.img} eager /></span>
+                  <span className="know-face-name">
+                    {isWrong
+                      ? tr("{x} — مش {y}", { x: tOrEn(it.name, it.en), y: tOrEn(sortGroup.label, sortGroup.en) })
+                      : tOrEn(it.name, it.en)}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          <p className="hint">
+            {tr("لقى {a} من {b} · مجموعة {c} من {d}", {
+              a: num(got), b: num(sortGroup.right.length), c: num(Math.min(correct + 1, need)), d: num(need),
+            })}
+          </p>
+        </div>
+      </motion.section>
+    );
+  }
+
+  if (step.kind === "size") {
+    const pairs = step.pairs || [];
+    if (!pairs.length) {
+      return (
+        <motion.section className="screen tabpage-wrap screen-in" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+          <div className="reader-top">
+            <button className="icon" onClick={() => { sfx.tap(); onBack(); }} aria-label={tr("رجوع")}><NavIcon name="back" size={22} /></button>
+            <h2 className="h2">{tr(step.title)}</h2>
+            <span className="icon ghost" />
+          </div>
+          <div className="tabpage know-page">
+            <p className="hint">{tr("الخطوة دي لسه بتتجهز.")}</p>
+          </div>
+        </motion.section>
+      );
+    }
+    const pair = pairs[round % pairs.length];
+    const wantBig = round % 2 === 0;
+    const bigOnLeft = round % 4 < 2;
+    const need = Math.min(3, pairs.length);
+    const answer = (isBig) => {
+      if (isBig === wantBig) {
+        sfx.tap();
+        say("praise_1");
+        const n = correct + 1;
+        setCorrect(n);
+        setRound(round + 1);
+        if (n >= need) onPass();
+      } else {
+        sfx.tap();
+        say("corr_2");
+      }
+    };
+    return (
+      <motion.section className="screen tabpage-wrap screen-in" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+        <div className="reader-top">
+          <button className="icon" onClick={() => { sfx.tap(); onBack(); }} aria-label={tr("رجوع")}><NavIcon name="back" size={22} /></button>
+          <h2 className="h2">{tr(step.title)}</h2>
+          <span className="icon ghost" />
+        </div>
+        <div className="tabpage know-page">
+          <p className="hint">{tr(wantBig ? "دوس على اللي كبير" : "دوس على اللي صغير")}</p>
+          <div className="know-size-pair">
+            {[0, 1].map((side) => {
+              const isBig = (side === 0) === bigOnLeft;
+              return (
+                <button
+                  key={side}
+                  className={"know-size-btn " + (isBig ? "big" : "small")}
+                  aria-label={tr(isBig ? "كبير" : "صغير")}
+                  onClick={() => answer(isBig)}
+                >
+                  <Ill e={pair.emoji} img={pair.img} eager style={{ width: "100%", height: "100%", objectFit: "contain" }} />
+                </button>
+              );
+            })}
+          </div>
+          <p className="hint">{tr("{x} · {a} من {b}", { x: tOrEn(pair.name, pair.en), a: num(correct), b: num(need) })}</p>
+        </div>
+      </motion.section>
+    );
+  }
+
+  if (step.kind === "where") {
+    const options = step.options || [];
+    const order = ["above", "under", "next"];
+    const pos = order[round % order.length];
+    const need = Math.min(3, order.length);
+    return (
+      <motion.section className="screen tabpage-wrap screen-in" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+        <div className="reader-top">
+          <button className="icon" onClick={() => { sfx.tap(); onBack(); }} aria-label={tr("رجوع")}><NavIcon name="back" size={22} /></button>
+          <h2 className="h2">{tr(step.title)}</h2>
+          <span className="icon ghost" />
+        </div>
+        <div className="tabpage know-page">
+          <p className="hint">{tr(step.ask || "فين الكورة؟")}</p>
+          <div className={"know-scene pos-" + pos}>
+            <Ill e="🪑" img="objects/chair" eager className="know-scene-chair" />
+            <Ill e="⚽" img="objects/ball" eager className="know-scene-ball" />
+          </div>
+          <div className="know-chips know-where-chips">
+            {options.map((o) => (
+              <button
+                key={o.id}
+                className="know-chip"
+                onClick={() => {
+                  if (o.id === pos) {
+                    sfx.tap();
+                    say("praise_1");
+                    const n = correct + 1;
+                    setCorrect(n);
+                    setRound(round + 1);
+                    if (n >= need) onPass();
+                  } else {
+                    sfx.tap();
+                    say("corr_2");
+                  }
+                }}
+              >
+                {tOrEn(o.name, o.en)}
               </button>
             ))}
           </div>

@@ -960,4 +960,11 @@ export const AUDIO_EN = {
   "know_me_mama_en": { t: "My mother is Nagham", f: "know_me_mama_en.mp3" },
   "know_me_home": { t: "I live in Sidi Bishr", f: "know_me_home.mp3" },
   "know_me_home_en": { t: "I live in Sidi Bishr", f: "know_me_home_en.mp3" },
+
+  "know_sort_animals": { t: "دوس على الحيوانات", f: "know_sort_animals.mp3" },
+  "know_sort_food": { t: "دوس على الأكل", f: "know_sort_food.mp3" },
+  "know_sort_clothes": { t: "دوس على الهدوم", f: "know_sort_clothes.mp3" },
+  "know_size_big": { t: "مين الكبير؟", f: "know_size_big.mp3" },
+  "know_size_small": { t: "مين الصغير؟", f: "know_size_small.mp3" },
+  "know_where_ask": { t: "فين الكورة؟", f: "know_where_ask.mp3" },
 };

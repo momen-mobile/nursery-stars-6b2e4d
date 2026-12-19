@@ -1976,3 +1976,23 @@ body {
 
 /* صفوف شبكة الرئيسية تبدأ من فوق بدل ما تتمطط على طول الشاشة */
 .home-grid { align-content: start; }
+
+
+/* ===== التصنيف والمقاسات والمواضع ===== */
+.know-sort-ask { font-weight: 900; font-size: clamp(17px, 4.4vmin, 24px); text-align: center; margin: 0 0 6px; }
+.know-face.wrong { border-color: #d94677; background: #ffe9f0; }
+/* اسم الحاجة الغلط بيلف على سطرين، فالارتفاع ثابت عشان الصفوف ما تنطش */
+.know-sort .know-face-name { min-height: 2.6em; display: flex; align-items: center; justify-content: center; text-align: center; }
+.know-face.wrong .know-face-name { color: #b3264f; }
+
+.know-size-pair { display: flex; align-items: flex-end; justify-content: center; gap: clamp(12px, 4vw, 40px); margin: 8px auto 12px; max-width: min(100%, 720px); min-height: min(50vw, 300px); }
+.know-size-btn { background: #fff; border: 3px solid var(--card-line); border-radius: 22px; padding: 8px; cursor: pointer; display: grid; place-items: center; }
+.know-size-btn.big { width: min(46vw, 300px); height: min(46vw, 300px); }
+.know-size-btn.small { width: min(24vw, 150px); height: min(24vw, 150px); }
+
+.know-scene { position: relative; width: min(72vw, 340px); aspect-ratio: 1; margin: 4px auto 12px; border-radius: 22px; overflow: hidden; background: #f7f0e4; }
+.know-scene-chair { width: 100%; height: 100%; object-fit: cover; display: block; }
+.know-scene-ball { position: absolute; width: 26%; height: 26%; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.25)); }
+.know-scene.pos-above .know-scene-ball { top: 3%; left: 37%; }
+.know-scene.pos-under .know-scene-ball { bottom: 3%; left: 37%; }
+.know-scene.pos-next .know-scene-ball { top: 42%; left: 71%; }

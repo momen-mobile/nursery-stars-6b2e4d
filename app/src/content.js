@@ -430,10 +430,10 @@ const SAY_IT = [
 
 // فوق وتحت وجوه وجنب
 const PREPOSITIONS = [
-  { id: "above", name: "فوق" },
-  { id: "under", name: "تحت" },
+  { id: "above", name: "فوق", en: "on top" },
+  { id: "under", name: "تحت", en: "under" },
   { id: "inside", name: "جوه" },
-  { id: "next", name: "جنب" },
+  { id: "next", name: "جنب", en: "next to" },
 ];
 
 // قصص قصيرة وسؤال عليها
@@ -920,6 +920,66 @@ export const KNOW_ME = [
 // الكروت اللي بتتكلم لوحدها في خطوة معينة
 const ME_ONLY = (...ids) => KNOW_ME.filter((m) => ids.indexOf(m.id) >= 0);
 
+// التصنيف: كل مجموعة فيها تلاتة من نفس النوع وتلاتة مش من النوع.
+// الحاجات الغلط مختارة من اللي ليه مقطع اسم موجود أصلاً، عشان الغلطة تقول اسم الحاجة
+// اللي مش من النوع، مش مجرد صوت خطأ.
+export const KNOW_SORT_GROUPS = [
+  {
+    id: "animals", label: "الحيوانات", en: "animals", askKey: "know_sort_animals",
+    right: [
+      { id: "cat", name: "قطة", en: "cat", img: "animals/cat", emoji: "🐱" },
+      { id: "dog", name: "كلب", en: "dog", img: "animals/dog", emoji: "🐶" },
+      { id: "bird", name: "عصفورة", en: "bird", img: "animals/bird", emoji: "🐦" },
+    ],
+    wrong: [
+      { id: "apple", name: "تفاحة", en: "apple", img: "objects/apple", emoji: "🍎", key: "name_w01" },
+      { id: "banana", name: "موزة", en: "banana", img: "objects/banana", emoji: "🍌", key: "name_w05" },
+      { id: "book", name: "كتاب", en: "book", img: "objects/book", emoji: "📕", key: "name_w06" },
+    ],
+  },
+  {
+    id: "food", label: "الأكل", en: "food", askKey: "know_sort_food",
+    right: [
+      { id: "apple", name: "تفاحة", en: "apple", img: "objects/apple", emoji: "🍎" },
+      { id: "banana", name: "موزة", en: "banana", img: "objects/banana", emoji: "🍌" },
+      { id: "egg", name: "بيضة", en: "egg", img: "food/egg", emoji: "🥚" },
+    ],
+    wrong: [
+      { id: "duck", name: "بطة", en: "duck", img: "animals/duck", emoji: "🦆", key: "name_w02" },
+      { id: "sun", name: "شمس", en: "sun", img: "weather/sunny", emoji: "🌞", key: "name_w03" },
+      { id: "book", name: "كتاب", en: "book", img: "objects/book", emoji: "📕", key: "name_w06" },
+    ],
+  },
+  {
+    id: "clothes", label: "الهدوم", en: "clothes", askKey: "know_sort_clothes",
+    right: [
+      { id: "tshirt", name: "تيشيرت", en: "t-shirt", img: "objects/tshirt", emoji: "👕" },
+      { id: "pants", name: "بنطلون", en: "trousers", img: "objects/pants", emoji: "👖" },
+      { id: "cap", name: "كاب", en: "cap", img: "objects/cap", emoji: "🧢" },
+    ],
+    wrong: [
+      { id: "apple", name: "تفاحة", en: "apple", img: "objects/apple", emoji: "🍎", key: "name_w01" },
+      { id: "duck", name: "بطة", en: "duck", img: "animals/duck", emoji: "🦆", key: "name_w02" },
+      { id: "book", name: "كتاب", en: "book", img: "objects/book", emoji: "📕", key: "name_w06" },
+    ],
+  },
+];
+
+// المقاسات: نفس الصورة بالظبط، مرة كبيرة ومرة صغيرة، عشان الحجم هو الفرق الوحيد في الصورة.
+export const KNOW_SIZE_PAIRS = [
+  { id: "ball", name: "الكورة", en: "the ball", img: "objects/ball", emoji: "⚽" },
+  { id: "cat", name: "القطة", en: "the cat", img: "animals/cat", emoji: "🐱" },
+  { id: "apple", name: "التفاحة", en: "the apple", img: "objects/apple", emoji: "🍎" },
+  { id: "shoe", name: "الجزمة", en: "the shoe", img: "objects/shoe", emoji: "👟" },
+];
+
+// المواضع: الكورة في الصورة نفسها، فوق الكرسي أو تحته أو جنبه.
+export const KNOW_WHERE = [
+  { id: "above", name: "فوق", en: "on top" },
+  { id: "under", name: "تحت", en: "under" },
+  { id: "next", name: "جنب", en: "next to" },
+];
+
 export const KNOW_TOPICS = [
   {
     id: "me", iconName: "me",
@@ -1023,7 +1083,26 @@ export const KNOW_TOPICS = [
       cta: "اختار لبسه",
     },
   },
-  { id: "sorting", iconName: "sorting", name: "التصنيف والمقاسات", icon: "🧺", colour: "#d94677", goal: "يصنف باللون والحجم والنوع", mastery: "يجمع ست صور في مجموعتين ويقول ليه", steps: [], action: { title: "", sub: "", long: "", how: [], cta: "" }, soon: true },
+  {
+    id: "sorting", iconName: "sorting",
+    name: "التصنيف والمقاسات والمواضع",
+    icon: "🧺",
+    colour: "#d94677",
+    goal: "يصنف الحاجات ويقارن بالحجم ويعرف المواضع",
+    mastery: "يجمع ست صور في مجموعتين ويقول ليه",
+    steps: [
+      { id: 1, kind: "sort", title: "نصنّف", sub: "يجمع اللي زي بعضه", hint: "دوس على كل حاجة من النوع اللي بنقوله. لو دوس على حاجة تانية، هسمّيها له.", groups: KNOW_SORT_GROUPS },
+      { id: 2, kind: "size", title: "كبير وصغير", sub: "يقارن بين حاجتين", hint: "نفس الحاجة مرتين، واحدة كبيرة وواحدة صغيرة. دوس على اللي نقوله.", pairs: KNOW_SIZE_PAIRS },
+      { id: 3, kind: "where", title: "فين الكورة؟", sub: "يعرف فوق وتحت وجنب", hint: "بص على الصورة. الكورة فين؟", askKey: "know_where_ask", ask: "فين الكورة؟", options: KNOW_WHERE },
+    ],
+    action: {
+      title: "صندوقين اللعب",
+      sub: "يصنف لعبه لوحده ويقول ليه",
+      long: "هات صندوقين أو سلة، وحط مع تميم لعبه. سيبه هو يقسمها بنفسه: مثلا العرايس في صندوق والعربيات في التاني، أو الحاجات الحمرا في ناحية والتانية في ناحية. المهم إنه هو اللي يقرر، وإنت تسأله: ليه دول مع بعض؟",
+      how: ["هات صندوقين أو سلتين", "سيبه يقسم اللعب بنفسه", "اسأله: ليه دول مع بعض؟", "لما يخلص، دوس على الزر"],
+      cta: "صنّف لعبه",
+    },
+  },
 ];
 
 // تلاوة قناة داوود للأطفال من يوتيوب. yt = فيديو السورة لوحده،
