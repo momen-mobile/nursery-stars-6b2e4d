@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { newQuestion, GENERATORS, TOPIC_MODES } from "./game.js";
+import { preloadImages, questionImages } from "./images.js";
 import { BRAND } from "./brand.js";
 import { CONFIG, LEVEL_NAMES, LEVEL_HINTS, PRAISE, CORRECTION, MATCH_DONE, SHAPE_SVG, kid, fillName } from "./content.js";
 import { say, playSequence, stopSequence, stopAll, unlockAudio, probeClips, sfx, setSfxEnabled, clipsInfo, audioState } from "./audio.js";
@@ -460,6 +461,12 @@ export default function App() {
   const askQuestion = useCallback((lvl, prevType, correctSoFar, activeTopicId = null) => {
     const next = newQuestion(lvl, prevType, correctSoFar, activeTopicId);
     setQ(next);
+
+    /* حمّل صور السؤال الجاى وإحنا لسه على الحالى */
+    try {
+      const peek = newQuestion(lvl, next.type, correctSoFar, activeTopicId);
+      preloadImages(questionImages(peek));
+    } catch (e) {}
     setLastType(next.type);
     setPicked(null);
     setWrongCount(0);

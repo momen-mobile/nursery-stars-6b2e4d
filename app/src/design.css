@@ -431,3 +431,10 @@
   font-size: 13px;
   font-weight: 700;
 }
+
+/* كارت الصورة وهو بيتحمّل: إطار بلون الورق بدل ما يبان أبيض فاضي */
+.ill-pending {
+  background:
+    radial-gradient(120% 120% at 30% 20%, #fff6e6 0%, #ffeccd 55%, #ffe3b8 100%);
+  border-radius: 16px;
+}

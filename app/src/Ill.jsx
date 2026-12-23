@@ -18,6 +18,7 @@ export function omName(e) {
 export default function Ill({ e, img, className = "", style, forceIcon = false, alt = "", eager = false }) {
   const { realistic } = useContext(VisualModeContext);
   const [failed, setFailed] = useState(false);
+  const [loaded, setLoaded] = useState(false);
 
   const realSrc =
     !forceIcon && realistic && !failed
@@ -27,13 +28,14 @@ export default function Ill({ e, img, className = "", style, forceIcon = false, 
   if (realSrc) {
     return (
       <img
-        className={"ill ill-real " + className}
+        className={"ill ill-real " + (loaded ? "" : "ill-pending ") + className}
         src={realSrc}
         alt={alt}
         loading={eager ? "eager" : "lazy"}
         decoding={eager ? "sync" : "async"}
         draggable="false"
         style={style}
+        onLoad={() => setLoaded(true)}
         onError={() => setFailed(true)}
       />
     );
