@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { CONFIG } from "./content.js";
 import { t, isEn } from "./i18n.js";
 import { BRAND } from "./brand.js";
+import { TRANSFER_NUMBER } from "./pay.js";
 import AdminDashboard from "./AdminDashboard.jsx";
 import {
   cloudConfigured,
@@ -308,6 +309,7 @@ function Plans({ onBack, onDone }) {
   const [error, setError] = useState(null);
   const [prices, setPrices] = useState({ monthly: 9900, yearly: 79900 });
   const [requested, setRequested] = useState(null);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -353,6 +355,31 @@ function Plans({ onBack, onDone }) {
               a: egp(requested.amount_cents),
             })}
           </p>
+        </div>
+        <div className="saas-card saas-pay">
+          <b className="saas-card-title">{t("التحويل")}</b>
+          <p className="saas-lead saas-lead-start">
+            {t("حوّل {a} جنيه على إنستاباي على {n}، وابعت صورة التحويل على نفس الإيميل.", {
+              a: egp(requested.amount_cents),
+              n: TRANSFER_NUMBER,
+            })}
+          </p>
+          <button
+            type="button"
+            className="saas-copy"
+            onClick={async () => {
+              try {
+                await navigator.clipboard.writeText(TRANSFER_NUMBER);
+                setCopied(true);
+                setTimeout(() => setCopied(false), 2500);
+              } catch (e) {
+                setCopied(false);
+              }
+            }}
+          >
+            <span className="saas-copy-num" dir="ltr">{TRANSFER_NUMBER}</span>
+            <span className="saas-copy-hint">{copied ? t("اتنسخ ✓") : t("انسخ الرقم")}</span>
+          </button>
         </div>
         <div className="saas-card">
           <b className="saas-card-title">{t("اللى بعده")}</b>

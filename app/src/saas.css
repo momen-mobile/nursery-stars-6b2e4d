@@ -195,3 +195,31 @@
   font-weight: 700;
   text-align: center;
 }
+
+/* رقم التحويل — سطر يتنسخ */
+.saas-pay { border-color: var(--d-line-strong, #f7c57c); }
+.saas-copy {
+  margin-top: 10px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 2px dashed var(--d-line-strong, #f7c57c);
+  background: #fffdf8;
+  cursor: pointer;
+  font: inherit;
+}
+.saas-copy-num {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  color: var(--ink, #4a2c10);
+}
+.saas-copy-hint {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--brand-2, #e2871b);
+}

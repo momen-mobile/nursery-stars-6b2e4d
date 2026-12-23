@@ -1,6 +1,12 @@
 /* ترجمة طبقة الحساب والاشتراك ولوحة المتابعة — المفاتيح هي النصوص العربية بالحرف. */
 
 export default {
+  "التحويل": "Transfer",
+  "حوّل {a} جنيه على إنستاباي على {n}، وابعت صورة التحويل على نفس الإيميل.":
+    "Transfer {a} EGP via InstaPay to {n}, and send the transfer screenshot to the same email.",
+  "انسخ الرقم": "Copy the number",
+  "اتنسخ ✓": "Copied ✓",
+
   /* ===== الدخول ===== */
   "لحظة واحدة…": "One moment…",
   "شوف إيميلك": "Check your email",
