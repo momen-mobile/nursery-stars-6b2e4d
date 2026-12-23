@@ -9,6 +9,7 @@
    النص اللي مالوش ترجمة بيطلع في الكونسول كخطأ، وفي وضع التطوير بيظهر بين علامتين
    عشان يبان فورًا. وفي آخر المشروع فيه `npm run check:i18n` بيمسك أي نص ناقص. */
 import EN from "./i18n.dict.js";
+import { BRAND } from "./brand.js";
 
 let LANG = "ar";
 const missing = [];
@@ -31,7 +32,7 @@ export function applyLang() {
   const el = document.documentElement;
   el.setAttribute("lang", LANG);
   el.setAttribute("dir", LANG === "en" ? "ltr" : "rtl");
-  document.title = t("يلا نتعلم");
+  document.title = BRAND;
 }
 
 function fill(s, vars) {

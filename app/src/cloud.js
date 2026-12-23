@@ -87,7 +87,12 @@ export async function createChild({ name, birthYear }) {
 export async function requestPlan(plan) {
   const { data, error } = await supabase.rpc("choose_plan", { p_plan: plan });
   if (error) throw error;
-  return data;
+  // قاعدة بيانات لسه ما اتطبقش عليها 0003: الدالة القديمة بترجّع صف اشتراك
+  // مش طلب دفع. بنتعامل معاها كتفعيل فورى بدل ما الشاشة تتكسر.
+  if (data && data.amount_cents == null) {
+    return { activated: true, plan: data.plan ?? plan };
+  }
+  return { ...data, activated: false };
 }
 
 /** آخر طلب دفع معلّق للأسرة الحالية، أو null. */

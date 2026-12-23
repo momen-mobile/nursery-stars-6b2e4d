@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { newQuestion, GENERATORS, TOPIC_MODES } from "./game.js";
+import { BRAND } from "./brand.js";
 import { CONFIG, LEVEL_NAMES, LEVEL_HINTS, PRAISE, CORRECTION, MATCH_DONE, SHAPE_SVG } from "./content.js";
 import { say, playSequence, stopSequence, stopAll, unlockAudio, probeClips, sfx, setSfxEnabled, clipsInfo, audioState } from "./audio.js";
 import { BottomNav, MenuTab, DailyTab, QuranTab } from "./tabs.jsx";
@@ -606,7 +607,7 @@ export default function App() {
                 <NavIcon name="settings" size={24} />
               </button>
               <FullScreenButton />
-              <h1 className="title">{t("يلا نتعلم")}</h1>
+              <h1 className="title">{BRAND}</h1>
               <motion.button
                 className="photo"
                 whileTap={{ scale: 0.96 }}

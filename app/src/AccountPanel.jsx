@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { BRAND } from "./brand.js";
 import { t, isEn } from "./i18n.js";
 import { useCloud } from "./SaasGate.jsx";
 import { supabase, signOut } from "./cloud.js";
@@ -111,7 +112,7 @@ export default function AccountPanel() {
       return;
     }
     if (Notification.permission === "granted") {
-      new Notification(t("يلا نتعلم"), { body: t("وقت التمرين — ١٠ دقايق وخلاص") });
+      new Notification(BRAND, { body: t("وقت التمرين — ١٠ دقايق وخلاص") });
     } else {
       setNote(t("المتصفح مش بيدعم الإشعارات."));
     }

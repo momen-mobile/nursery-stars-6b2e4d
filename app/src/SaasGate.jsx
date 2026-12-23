@@ -2,6 +2,7 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useS
 import { motion } from "framer-motion";
 import { CONFIG } from "./content.js";
 import { t, isEn } from "./i18n.js";
+import { BRAND } from "./brand.js";
 import AdminDashboard from "./AdminDashboard.jsx";
 import {
   cloudConfigured,
@@ -34,7 +35,7 @@ export const useCloud = () => useContext(CloudContext);
 function Splash() {
   return (
     <div className="saas-screen saas-center">
-      <h1 className="title">{t("يلا نتعلم")}</h1>
+      <h1 className="title">{BRAND}</h1>
       <p className="saas-lead">{t("لحظة واحدة…")}</p>
     </div>
   );
@@ -130,7 +131,7 @@ function AuthFlow({ onDone }) {
       <div className="saas-hero" aria-hidden="true">
         <span className="saas-hero-star">⭐</span>
       </div>
-      <h1 className="title saas-brand">{t("يلا نتعلم")}</h1>
+      <h1 className="title saas-brand">{BRAND}</h1>
       <h2 className="saas-title">{mode === "up" ? t("أول أسبوع مجانى") : t("إيميلك إيه؟")}</h2>
       <p className="saas-lead">
         {mode === "up"
@@ -262,7 +263,7 @@ function Wall({ child, onPlans, pending }) {
   const name = child && child.name ? child.name : "";
   return (
     <div className="saas-screen saas-center">
-      <h1 className="title saas-brand">{t("يلا نتعلم")}</h1>
+      <h1 className="title saas-brand">{BRAND}</h1>
       <div className="saas-star">⭐</div>
       <p className="saas-step">{t("الأسبوع المجانى خلص")}</p>
       <h2 className="saas-title">{name ? t("{x} لعب واتعلم", { x: name }) : t("طفلك لعب واتعلم")}</h2>
@@ -326,7 +327,11 @@ function Plans({ onBack, onDone }) {
     setError(null);
     try {
       const req = await requestPlan(plan);
-      setRequested(req);
+      if (req && req.activated) {
+        onDone();
+      } else {
+        setRequested(req);
+      }
     } catch (e) {
       setError(arError(e.message));
     } finally {
@@ -365,7 +370,7 @@ function Plans({ onBack, onDone }) {
   return (
     <div className="saas-screen">
       {onBack && <Back onClick={onBack} />}
-      <h1 className="title saas-brand">{t("يلا نتعلم")}</h1>
+      <h1 className="title saas-brand">{BRAND}</h1>
       <h1 className="saas-title">{t("تقدّم طفلك محفوظ. كمّل من مكانه.")}</h1>
 
       <div className="saas-plan best">
