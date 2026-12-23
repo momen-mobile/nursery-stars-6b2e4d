@@ -12,7 +12,9 @@ import {
   fetchEntitlement,
   listChildren,
   createChild,
-  choosePlan,
+  requestPlan,
+  fetchPrices,
+  fetchPendingRequest,
   arError,
 } from "./cloud.js";
 
@@ -255,7 +257,7 @@ function readProgress() {
 }
 
 /* ---------- حيطة يوم ٧ ---------- */
-function Wall({ child, onPlans }) {
+function Wall({ child, onPlans, pending }) {
   const { stars, right, skills } = readProgress();
   const name = child && child.name ? child.name : "";
   return (
@@ -284,8 +286,15 @@ function Wall({ child, onPlans }) {
           {t("لما تكمّل، التطبيق بيفتح تانى بنفس النجوم ونفس المستويات. مفيش حاجة بتبدأ من الأول.")}
         </p>
       </div>
+      {pending ? (
+        <p className="saas-note">
+          {t("فيه طلب مستنى التفعيل ({p} جنيه). هنفعّله أول ما الدفعة توصل.", {
+            p: num(Math.round((pending.amount_cents || 0) / 100)),
+          })}
+        </p>
+      ) : null}
       <button className="cta saas-cta" onClick={onPlans}>
-        {t("شوف الخطط")}
+        {pending ? t("شوف حالة الطلب") : t("شوف الخطط")}
       </button>
       <p className="saas-hint">{t("تقدر تكمّل بعدين، الحساب محفوظ.")}</p>
     </div>
@@ -296,18 +305,62 @@ function Wall({ child, onPlans }) {
 function Plans({ onBack, onDone }) {
   const [busy, setBusy] = useState(null);
   const [error, setError] = useState(null);
+  const [prices, setPrices] = useState({ monthly: 9900, yearly: 79900 });
+  const [requested, setRequested] = useState(null);
+
+  useEffect(() => {
+    let alive = true;
+    fetchPrices()
+      .then((p) => {
+        if (alive && p && (p.monthly || p.yearly)) setPrices({ ...prices, ...p });
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const pick = async (plan) => {
     setBusy(plan);
     setError(null);
     try {
-      await choosePlan(plan);
-      onDone();
+      const req = await requestPlan(plan);
+      setRequested(req);
     } catch (e) {
       setError(arError(e.message));
+    } finally {
       setBusy(null);
     }
   };
+
+  const egp = (cents) => num(Math.round((Number(cents) || 0) / 100));
+
+  /* طلب اتسجل: مفيش تفعيل هنا. الأدمن بيفعّل أول ما الدفعة توصل. */
+  if (requested) {
+    return (
+      <div className="saas-screen">
+        <div className="saas-center">
+          <h1 className="saas-title">{t("طلبك اتسجل")}</h1>
+          <p className="saas-lead">
+            {t("خطة {p} بمبلغ {a} جنيه. الاشتراك بيتفعّل أول ما الدفعة توصل.", {
+              p: requested.plan === "yearly" ? t("سنوى") : t("شهرى"),
+              a: egp(requested.amount_cents),
+            })}
+          </p>
+        </div>
+        <div className="saas-card">
+          <b className="saas-card-title">{t("اللى بعده")}</b>
+          <p className="saas-lead saas-lead-start">
+            {t("هنراجع الطلب ونفعّله من عندنا، ومش هيتأخر أكتر من يوم. تقدر تكمل على الأسبوع المجانى لحد ما يتفعّل.")}
+          </p>
+        </div>
+        <button className="cta saas-cta" onClick={onDone}>
+          {t("رجوع للتطبيق")}
+        </button>
+      </div>
+    );
+  }
 
   return (
     <div className="saas-screen">
@@ -321,7 +374,7 @@ function Plans({ onBack, onDone }) {
           <span className="saas-plan-name">{t("سنوى")}</span>
         </div>
         <div className="saas-price">
-          <b>{num(799)}</b>
+          <b>{egp(prices.yearly)}</b>
           <span>{t("جنيه فى السنة")}</span>
         </div>
         <p className="saas-plan-note">{t("٦٦.٦ جنيه فى الشهر · بتوفر ٣٨٩ جنيه")}</p>
@@ -335,7 +388,7 @@ function Plans({ onBack, onDone }) {
           <span className="saas-plan-name">{t("شهرى")}</span>
         </div>
         <div className="saas-price">
-          <b>{num(99)}</b>
+          <b>{egp(prices.monthly)}</b>
           <span>{t("جنيه فى الشهر")}</span>
         </div>
         <p className="saas-plan-note">{t("يتجدد كل شهر، وتلغيه وقت ما تحب.")}</p>
@@ -355,6 +408,7 @@ export default function CloudGate({ children }) {
   const [session, setSession] = useState(undefined);
   const [child, setChild] = useState(undefined);
   const [entitlement, setEntitlement] = useState(null);
+  const [pending, setPending] = useState(null);
   const [showPlans, setShowPlans] = useState(false);
   const [hash, setHash] = useState(() => window.location.hash);
 
@@ -386,12 +440,18 @@ export default function CloudGate({ children }) {
       return;
     }
     try {
-      const [kids, ent] = await Promise.all([listChildren(), fetchEntitlement()]);
+      const [kids, ent, req] = await Promise.all([
+        listChildren(),
+        fetchEntitlement(),
+        fetchPendingRequest().catch(() => null),
+      ]);
       setChild(kids[0] ?? null);
       setEntitlement(ent);
+      setPending(req);
     } catch (e) {
       setChild(null);
       setEntitlement({ state: "expired", plan: null, days_left: 0 });
+      setPending(null);
     }
   }, [session]);
 
@@ -403,6 +463,7 @@ export default function CloudGate({ children }) {
     setShowPlans(false);
     try {
       setEntitlement(await fetchEntitlement());
+      setPending(await fetchPendingRequest().catch(() => null));
     } catch (e) {}
   }, []);
 
@@ -441,7 +502,7 @@ export default function CloudGate({ children }) {
   if (entitlement.state === "expired")
     return (
       <CloudContext.Provider value={value}>
-        <Wall child={child} onPlans={() => setShowPlans(true)} />
+        <Wall child={child} onPlans={() => setShowPlans(true)} pending={pending} />
       </CloudContext.Provider>
     );
 

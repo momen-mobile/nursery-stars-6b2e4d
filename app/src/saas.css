@@ -183,3 +183,15 @@
 .saas-price b { font-size: clamp(30px, 8vmin, 42px); font-weight: 800; color: var(--ink); line-height: 1.1; }
 .saas-price span { font-size: 13px; color: var(--ink-soft); font-weight: 700; }
 .saas-plan-note { margin: 0 0 10px; font-size: 12.5px; color: var(--ink-soft); }
+
+.saas-note {
+  margin: 4px 0 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #fff6e6;
+  border: 1px solid var(--d-line-strong, #f7c57c);
+  color: #7a5a3a;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}

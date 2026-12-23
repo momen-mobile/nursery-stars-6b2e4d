@@ -354,3 +354,80 @@
 
 /* أرقام الإحصائيات */
 .saas-stat b { font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+
+/* ===== تفعيل الدفعات اليدوية (migration 0003) ===== */
+.admin-tr.five { grid-template-columns: 1.3fr 1fr 0.75fr 0.95fr auto; }
+.admin-tr.five > span:last-child { justify-self: end; }
+
+.admin-btn.small {
+  min-height: 0;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  border-radius: 10px;
+}
+
+.admin-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.admin-search {
+  flex: 1 1 160px;
+  max-width: 260px;
+  padding: 8px 12px;
+  border: 2px solid var(--d-line);
+  border-radius: 12px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--d-ink);
+  background: #fff;
+}
+
+.admin-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 6px 0 4px;
+}
+
+.admin-field { display: flex; flex-direction: column; gap: 4px; }
+.admin-field > span { font-size: 12px; font-weight: 800; color: var(--d-ink-soft); }
+.admin-field select,
+.admin-field input {
+  padding: 9px 10px;
+  border: 2px solid var(--d-line);
+  border-radius: 12px;
+  font: inherit;
+  font-size: 13.5px;
+  color: var(--d-ink);
+  background: #fff;
+}
+
+.admin-hint { margin: 4px 0 10px; font-size: 12px; color: var(--d-ink-faint); font-weight: 700; }
+
+.admin-state { font-weight: 800; }
+.admin-state.ok { color: #2f7f4f; }
+.admin-state.warn { color: #b4532a; }
+.admin-state.soft { color: var(--d-brand-strong); }
+
+.admin-kids {
+  display: block;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 11.5px;
+  color: var(--d-ink-faint);
+}
+
+.saas-ok {
+  margin: 10px 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #e9f6ec;
+  border: 1px solid #b9e0c4;
+  color: #24663c;
+  font-size: 13px;
+  font-weight: 700;
+}

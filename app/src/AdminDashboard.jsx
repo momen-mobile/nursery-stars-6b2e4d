@@ -1,11 +1,15 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { t, isEn } from "./i18n.js";
-import { supabase, signOut } from "./cloud.js";
+import { supabase, signOut, adminActivatePayment, arError } from "./cloud.js";
 
 /* ============================================================
    لوحة المتابعة — مسار مستقل للأدمن: /#admin
    بتقرأ من دالة admin_metrics() على السيرفر، والدالة نفسها بترفض
    أى حد مش أدمن، فالحماية مش فى الواجهة بس.
+
+   التفعيل اليدوى (فودافون كاش / إنستاباى / كاش) بيمشى على
+   admin_activate_payment فى 0003، وبردو محمى على السيرفر:
+   حد مش أدمن بياخد not_admin.
    ============================================================ */
 
 const AR = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
@@ -15,10 +19,13 @@ const num = (v) => String(v);
 const METHOD_LABEL = {
   vodafone_cash: "فودافون كاش",
   instapay: "إنستاباى",
-  card: "كارت",
   cash: "كاش",
+  card: "كارت",
+  bank: "تحويل بنكى",
   unknown: "غير محدد",
 };
+
+const METHODS = ["vodafone_cash", "instapay", "cash", "card", "bank"];
 
 const money = (cents) => {
   const egp = Math.round((Number(cents) || 0) / 100);
@@ -36,10 +43,38 @@ const when = (iso) => {
   }).format(d);
 };
 
+const day = (iso) => {
+  if (!iso) return "—";
+  return new Intl.DateTimeFormat(isEn() ? "en-GB" : "ar-EG", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  }).format(new Date(iso));
+};
+
+/* حالة الأسرة بكلمة واحدة، عشان الأدمن يعرف يقرا الجدول بسرعة */
+function stateOf(u) {
+  if (u.status === "active" && u.plan && u.plan !== "trial") {
+    return u.current_period_end && new Date(u.current_period_end) < new Date()
+      ? { label: t("خلص ومتجددش"), tone: "warn" }
+      : { label: t("مشترك"), tone: "ok" };
+  }
+  if (u.status === "trialing") {
+    return u.trial_ends_at && new Date(u.trial_ends_at) < new Date()
+      ? { label: t("الأسبوع خلص"), tone: "warn" }
+      : { label: t("فى الأسبوع المجانى"), tone: "soft" };
+  }
+  return { label: t("منتهى"), tone: "warn" };
+}
+
 export default function AdminDashboard({ session }) {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [query, setQuery] = useState("");
+  const [act, setAct] = useState(null);
+  const [saving, setSaving] = useState(false);
+  const [note, setNote] = useState(null);
 
   const load = useCallback(async () => {
     setBusy(true);
@@ -53,6 +88,52 @@ export default function AdminDashboard({ session }) {
   useEffect(() => {
     if (session) load();
   }, [session, load]);
+
+  const prices = (data && data.prices) || {};
+
+  const openActivate = (parentId, email, plan) => {
+    setNote(null);
+    setAct({
+      parentId,
+      email,
+      plan: plan === "monthly" || plan === "yearly" ? plan : "yearly",
+      method: "vodafone_cash",
+      amount: "",
+      ref: "",
+    });
+  };
+
+  const submitActivation = async () => {
+    if (!act) return;
+    setSaving(true);
+    setNote(null);
+    try {
+      const res = await adminActivatePayment({
+        parentId: act.parentId,
+        plan: act.plan,
+        method: act.method,
+        amountCents: act.amount ? Math.round(Number(act.amount) * 100) : null,
+        ref: act.ref,
+      });
+      setNote({
+        ok: true,
+        text: t("اتفعّل: {e} — لحد {d}", { e: act.email, d: day(res && res.current_period_end) }),
+      });
+      setAct(null);
+      await load();
+    } catch (e) {
+      setNote({ ok: false, text: arError(e.message) });
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const users = useMemo(() => {
+    const list = (data && data.users) || [];
+    const q = query.trim().toLowerCase();
+    if (!q) return list;
+    return list.filter((u) => String(u.email || "").toLowerCase().includes(q));
+  }, [data, query]);
 
   if (!session) {
     return (
@@ -89,6 +170,7 @@ export default function AdminDashboard({ session }) {
     { label: t("فى الأسبوع المجانى"), value: num(data.free_week || 0) },
     { label: t("مشتركين"), value: num(data.paying || 0) },
     { label: t("إيراد الشهر"), value: money(data.month_income_cents) },
+    { label: t("طلبات مستنية"), value: num(data.pending_count || 0) },
   ];
 
   return (
@@ -113,6 +195,100 @@ export default function AdminDashboard({ session }) {
           </div>
         ))}
       </section>
+
+      {note && <div className={note.ok ? "saas-ok" : "saas-err"}>{note.text}</div>}
+
+      {/* ---------- طلبات الدفع المستنية ---------- */}
+      <section className="admin-card">
+        <h2 className="admin-h2">{t("طلبات مستنية التفعيل")}</h2>
+        {(data.requests || []).length === 0 ? (
+          <p className="admin-empty">{t("مفيش طلبات مستنية")}</p>
+        ) : (
+          <div className="admin-table">
+            <div className="admin-tr admin-th five">
+              <span>{t("الإيميل")}</span>
+              <span>{t("الخطة")}</span>
+              <span>{t("المبلغ")}</span>
+              <span>{t("الوقت")}</span>
+              <span />
+            </div>
+            {data.requests.map((r) => (
+              <div className="admin-tr five" key={r.payment_id}>
+                <span className="admin-email" dir="ltr">{r.email}</span>
+                <span>{t(r.plan === "yearly" ? "سنوى" : "شهرى")}</span>
+                <span>{money(r.amount_cents)}</span>
+                <span>{when(r.created_at)}</span>
+                <span>
+                  <button
+                    className="admin-btn small"
+                    onClick={() => openActivate(r.parent_id, r.email, r.plan)}
+                  >
+                    {t("فعّل")}
+                  </button>
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+
+      {/* ---------- نموذج التفعيل ---------- */}
+      {act && (
+        <section className="admin-card admin-activate">
+          <h2 className="admin-h2">{t("تفعيل دفعة — {e}", { e: act.email })}</h2>
+          <div className="admin-form">
+            <label className="admin-field">
+              <span>{t("الخطة")}</span>
+              <select value={act.plan} onChange={(e) => setAct({ ...act, plan: e.target.value })}>
+                <option value="yearly">{t("سنوى")}</option>
+                <option value="monthly">{t("شهرى")}</option>
+              </select>
+            </label>
+            <label className="admin-field">
+              <span>{t("طريقة الدفع")}</span>
+              <select value={act.method} onChange={(e) => setAct({ ...act, method: e.target.value })}>
+                {METHODS.map((m) => (
+                  <option key={m} value={m}>{t(METHOD_LABEL[m])}</option>
+                ))}
+              </select>
+            </label>
+            <label className="admin-field">
+              <span>{t("المبلغ (جنيه)")}</span>
+              <input
+                type="number"
+                inputMode="numeric"
+                dir="ltr"
+                placeholder={prices[act.plan] ? String(Math.round(prices[act.plan] / 100)) : ""}
+                value={act.amount}
+                onChange={(e) => setAct({ ...act, amount: e.target.value })}
+              />
+            </label>
+            <label className="admin-field">
+              <span>{t("رقم العملية / المرجع")}</span>
+              <input
+                type="text"
+                dir="ltr"
+                placeholder={t("اختيارى")}
+                value={act.ref}
+                onChange={(e) => setAct({ ...act, ref: e.target.value })}
+              />
+            </label>
+          </div>
+          <p className="admin-hint">
+            {t("سايب المبلغ فاضى = سعر الخطة على السيرفر ({p} جنيه).", {
+              p: prices[act.plan] ? Math.round(prices[act.plan] / 100) : "—",
+            })}
+          </p>
+          <div className="admin-actions">
+            <button className="admin-btn" onClick={submitActivation} disabled={saving}>
+              {saving ? t("بنفعّل…") : t("فعّل الاشتراك")}
+            </button>
+            <button className="admin-btn ghost" onClick={() => setAct(null)} disabled={saving}>
+              {t("إلغاء")}
+            </button>
+          </div>
+        </section>
+      )}
 
       <section className="admin-card">
         <h2 className="admin-h2">{t("طرق الدفع")}</h2>
@@ -156,26 +332,62 @@ export default function AdminDashboard({ session }) {
       </section>
 
       <section className="admin-card">
-        <h2 className="admin-h2">{t("المستخدمين")}</h2>
+        <div className="admin-card-head">
+          <h2 className="admin-h2">{t("الأسر والاشتراكات")}</h2>
+          <input
+            className="admin-search"
+            type="search"
+            placeholder={t("دوّر بالإيميل")}
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+        </div>
         <div className="admin-table">
-          <div className="admin-tr admin-th">
+          <div className="admin-tr admin-th five">
             <span>{t("الإيميل")}</span>
-            <span>{t("الاشتراك")}</span>
+            <span>{t("الحالة")}</span>
+            <span>{t("لحد")}</span>
             <span>{t("آخر دخول")}</span>
+            <span />
           </div>
-          {(data.users || []).map((u, i) => (
-            <div className="admin-tr" key={i}>
-              <span className="admin-email" dir="ltr">{u.email}</span>
-              <span>
-                {u.plan === "yearly" || u.plan === "monthly"
-                  ? `${t(u.plan === "yearly" ? "سنوى" : "شهرى")}${u.canceling ? " · " + t("هيتوقف فى آخر المدة") : ""}`
+          {users.length === 0 ? (
+            <p className="admin-empty">{t("مفيش نتايج")}</p>
+          ) : (
+            users.map((u, i) => {
+              const st = stateOf(u);
+              const until =
+                st.label === t("مشترك")
+                  ? day(u.current_period_end)
                   : u.status === "trialing"
-                  ? t("فى الأسبوع المجانى")
-                  : t("منتهى")}
-              </span>
-              <span>{u.last_sign_in_at ? when(u.last_sign_in_at) : t("لسه ما دخلش")}</span>
-            </div>
-          ))}
+                  ? day(u.trial_ends_at)
+                  : "—";
+              return (
+                <div className="admin-tr five" key={u.parent_id || i}>
+                  <span className="admin-email" dir="ltr">
+                    {u.email}
+                    {(u.children || []).length > 0 && (
+                      <em className="admin-kids">{(u.children || []).join(" · ")}</em>
+                    )}
+                  </span>
+                  <span className={`admin-state ${st.tone}`}>
+                    {st.label}
+                    {u.canceling ? ` · ${t("هيتوقف فى آخر المدة")}` : ""}
+                    {u.pending_plan ? ` · ${t("طلب مستنى")}` : ""}
+                  </span>
+                  <span>{until}</span>
+                  <span>{u.last_sign_in_at ? when(u.last_sign_in_at) : t("لسه ما دخلش")}</span>
+                  <span>
+                    <button
+                      className="admin-btn small"
+                      onClick={() => openActivate(u.parent_id, u.email, u.pending_plan)}
+                    >
+                      {t("فعّل")}
+                    </button>
+                  </span>
+                </div>
+              );
+            })
+          )}
         </div>
       </section>
 
