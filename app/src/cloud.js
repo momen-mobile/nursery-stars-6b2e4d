@@ -79,8 +79,56 @@ export async function createChild({ name, birthYear }) {
   return data;
 }
 
-export async function choosePlan(plan) {
+/**
+ * اختيار الخطة بقى "طلب دفع"، مش تفعيل.
+ * الدالة على السيرفر (choose_plan فى 0003) بتسجّل صف payments بحالة pending
+ * وبترجّع تفاصيل الطلب. الاشتراك نفسه بيتفعّل من الأدمن بس.
+ */
+export async function requestPlan(plan) {
   const { data, error } = await supabase.rpc("choose_plan", { p_plan: plan });
+  if (error) throw error;
+  return data;
+}
+
+/** آخر طلب دفع معلّق للأسرة الحالية، أو null. */
+export async function fetchPendingRequest() {
+  const { data, error } = await supabase
+    .from("payments")
+    .select("id,amount_cents,currency,status,created_at,raw")
+    .eq("status", "pending")
+    .order("created_at", { ascending: false })
+    .limit(1);
+  if (error) throw error;
+  const row = (data || [])[0];
+  if (!row) return null;
+  return {
+    id: row.id,
+    amount_cents: row.amount_cents,
+    currency: row.currency,
+    status: row.status,
+    created_at: row.created_at,
+    plan: row.raw?.plan ?? null,
+  };
+}
+
+/** أسعار الخطط من السيرفر (جدول plan_prices)، والواجهة مش بتحتفظ بأرقام. */
+export async function fetchPrices() {
+  const { data, error } = await supabase.from("plan_prices").select("plan,amount_cents,currency");
+  if (error) throw error;
+  const out = {};
+  for (const row of data || []) out[row.plan] = row.amount_cents;
+  return out;
+}
+
+/** تفعيل دفعة يدوية — للأدمن بس، والدالة نفسها بترفض أى حد تانى. */
+export async function adminActivatePayment({ parentId, plan, method, amountCents, ref }) {
+  const { data, error } = await supabase.rpc("admin_activate_payment", {
+    p_parent_id: parentId,
+    p_plan: plan,
+    p_method: method,
+    p_amount_cents: amountCents ?? null,
+    p_ref: ref || null,
+  });
   if (error) throw error;
   return data;
 }
@@ -96,5 +144,10 @@ export function arError(message) {
     return "حاولت كتير فى وقت قصير. استنى دقيقة وجرب تانى.";
   if (m.includes("failed to fetch") || m.includes("network")) return "النت مش واصل. اتأكد من الاتصال وجرب تانى.";
   if (m.includes("permission denied") || m.includes("row-level")) return "مش قادرين نوصل لبياناتك دلوقتى. جرب تانى.";
+  if (m.includes("not_admin")) return "الحساب ده مش أدمن.";
+  if (m.includes("invalid method")) return "اختار طريقة دفع من القائمة.";
+  if (m.includes("invalid amount")) return "المبلغ مش مظبوط.";
+  if (m.includes("no such family")) return "الأسرة دى مش موجودة.";
+  if (m.includes("no price for plan")) return "سعر الخطة مش متسجل على السيرفر.";
   return "حصلت مشكلة عندنا. جرب تانى بعد شوية.";
 }
