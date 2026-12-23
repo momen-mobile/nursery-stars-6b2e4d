@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { MENU_MEALS, DAILY_STORIES, DUAS, QURAN_SURAHS, CONFIG, DAILY_CHECKLIST } from "./content.js";
+import { MENU_MEALS, DAILY_STORIES, DUAS, QURAN_SURAHS, CONFIG, DAILY_CHECKLIST, kid, fillName } from "./content.js";
 import { say, playSequence, stopAll, sfx, unlockAudio } from "./audio.js";
 import QURAN_TEXT from "./quranText.json";
 import Ill from "./Ill.jsx";
@@ -73,7 +73,7 @@ export function MenuTab() {
   return (
     <div className={"tabpage menu-page" + (plate.length > 0 ? " has-plate" : "")}>
       <div className="tab-head-row">
-        <h2 className="h2">{t("منيو {x}", { x: t(CONFIG.childName) })}</h2>
+        <h2 className="h2">{t("منيو {x}", { x: kid() })}</h2>
         <button
           className={"mode-pill" + (pickMode ? " on" : "")}
           onClick={() => {
@@ -272,7 +272,7 @@ export function DailyTab() {
       const doneCount = Object.values(next).filter(Boolean).length;
       if (doneCount === DAILY_CHECKLIST.length) {
         sfx.win();
-        say("praise_5", t("شاطر يا {x}! خلصت كل عادات اليوم", { x: t(CONFIG.childName) }));
+        say("praise_5", t("شاطر يا {x}! خلصت كل عادات اليوم", { x: kid() }));
       } else {
         say("check_" + h.id, h.title);
       }
@@ -287,7 +287,7 @@ export function DailyTab() {
 
   return (
     <div className="tabpage daily-page">
-      <h2 className="h2">{t("حياة {x} اليومية", { x: t(CONFIG.childName) })}</h2>
+      <h2 className="h2">{t("حياة {x} اليومية", { x: kid() })}</h2>
 
       <section className="meal checklist-box">
         <div className="tab-head-row">

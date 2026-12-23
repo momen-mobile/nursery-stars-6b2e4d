@@ -6,7 +6,7 @@
 
 const CONFIG = {
   // اسم الطفل — بيظهر في الكلام والمدح بس. مش في عنوان الصفحة.
-  childName: "تميم",
+  childName: "",
 
   // الجملة اللي بتتقال على شاشة البداية
   greeting: "يلا بينا نذاكر يا تميم",
@@ -40,20 +40,32 @@ const LEVEL_HINTS = {
   6: "إنجليزي وقصص أصعب شوية",
 };
 
-// المدح — بيتقال بالاسم
+/* اسم الطفل الحقيقى، ولو لسه مش معروف بنستخدم كلمة محايدة.
+   ممنوع يتحط اسم طفل جاهز فى النصوص: كل اسم بيتقرا من حساب الأسرة. */
+const NEUTRAL_KID = "طفلك";
+export function kid() {
+  const n = String(CONFIG.childName || "").trim();
+  return n || NEUTRAL_KID;
+}
+/** بيملا {x} باسم الطفل الحقيقى. */
+export function fillName(line) {
+  return String(line).replace(/\{x\}/g, kid());
+}
+
+// المدح — بيتقال بالاسم (بيتملى وقت العرض)
 const PRAISE = [
-  "شاطر يا " + CONFIG.childName,
-  "برافو عليك يا " + CONFIG.childName,
-  "عاش يا " + CONFIG.childName,
-  "تحية كبيرة يا " + CONFIG.childName,
-  "إنت بطل يا " + CONFIG.childName,
+  "شاطر يا {x}",
+  "برافو عليك يا {x}",
+  "عاش يا {x}",
+  "تحية كبيرة يا {x}",
+  "إنت بطل يا {x}",
 ];
 
 // التصحيح — بيرجع يحاول تاني على نفس السؤال
 const CORRECTION = [
-  "ركز يا " + CONFIG.childName + "، الإجابة دي مش صح",
-  "استنى يا " + CONFIG.childName + "، جرب تاني",
-  "قربت يا " + CONFIG.childName + "، جرب كمان مرة",
+  "ركز يا {x}، الإجابة دي مش صح",
+  "استنى يا {x}، جرب تاني",
+  "قربت يا {x}، جرب كمان مرة",
 ];
 
 const COLORS = [
@@ -423,7 +435,7 @@ const PERSONAL = [
 
 // جمل بيقولها هو — زرار واحد بعد ما يسمعها
 const SAY_IT = [
-  { key: "q_say_name", prompt: "اسمك إيه؟ قول معايا: أنا تميم" },
+  { key: "q_say_name", prompt: "اسمك إيه؟ قول معايا: أنا {x}" },
   { key: "q_say_age", prompt: "عندك كام سنة؟ قول معايا: عندي تلات سنين" },
   { key: "q_say_please", prompt: "لو عايز حاجة تقول إيه؟ قول معايا: لو سمحت" },
 ];
@@ -451,7 +463,7 @@ const STORIES = [
   },
   {
     id: "bird",
-    lines: ["تميم كان بيلعب في الحديقة", "شاف عصفورة صغيرة على الأرض", "العصفورة طارت على الشجرة"],
+    lines: ["{x} كان بيلعب في الحديقة", "شاف عصفورة صغيرة على الأرض", "العصفورة طارت على الشجرة"],
     question: "العصفورة طارت فين؟",
     answerId: "tree",
     options: [
@@ -462,8 +474,8 @@ const STORIES = [
   },
   {
     id: "food",
-    lines: ["ماما عملت أكل سخن", "تميم أكل وشبع", "غسل إيده وبقى نضيف"],
-    question: "تميم عمل إيه بعد الأكل؟",
+    lines: ["ماما عملت أكل سخن", "{x} أكل وشبع", "غسل إيده وبقى نضيف"],
+    question: "{x} عمل إيه بعد الأكل؟",
     answerId: "wash",
     options: [
       { id: "wash", kind: "emoji", emoji: "🧼", label: "غسل إيده" },
@@ -485,7 +497,7 @@ const MATCH_ASKS = {
   count: "وصّل كل رقم بالعدد بتاعه",
 };
 
-const MATCH_DONE = "شاطر يا " + CONFIG.childName + "! خلصت التوصيل كله";
+const MATCH_DONE = "شاطر يا {x}! خلصت التوصيل كله";
 
 // توزيع أنواع الأسئلة على المستويات (التكرار = وزن أكبر)
 const TYPE_PLAN = {

@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import { CONFIG } from "./content.js";
+import { CONFIG, kid, fillName } from "./content.js";
 import { SKILL_GROUPS, loadStats, clearStats } from "./settings.js";
 import { ENV_STORE, ENV_SETUP, ENV_QUESTIONS, PRACTICAL_ACTIVITIES } from "./practical.js";
 import Ill from "./Ill.jsx";
@@ -354,7 +354,7 @@ export default function ParentModal({ settings, onUpdateSettings, totalStars, on
             </section>
 
             <section className="parent-sec">
-              <h3 className="h3">{t("صورة {x}", { x: t(CONFIG.childName) })}</h3>
+              <h3 className="h3">{t("صورة {x}", { x: kid() })}</h3>
               <div className="photo-actions">
                 <label className="mini-btn">
                   {t("تغيير الصورة من الجهاز")}

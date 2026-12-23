@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ANIMALS, COLORS, CONFIG, JOBS, NUM_WORDS, PRAISE } from "./content.js";
+import { ANIMALS, COLORS, CONFIG, JOBS, NUM_WORDS, PRAISE, kid, fillName } from "./content.js";
 import { say, sfx, stopAll, unlockAudio } from "./audio.js";
 import { NavIcon } from "./NavIcons.jsx";
 import Ill from "./Ill.jsx";
@@ -79,7 +79,7 @@ function PuzzleGame({ onBack }) {
     if (next.every((v, i) => v === i)) {
       setSolved(true);
       sfx.win();
-      const line = PRAISE[Math.floor(Math.random() * PRAISE.length)];
+      const line = fillName(PRAISE[Math.floor(Math.random() * PRAISE.length)]);
       say("praise_1", t("{line}! ركّبت صورة {x}", { line: t(line), x: t(pic.name) }));
     }
   };
@@ -105,7 +105,7 @@ function PuzzleGame({ onBack }) {
       )}
 
       <p className="hint" style={{ textAlign: "center" }}>
-        {solved ? t("برافو يا {x}! خلّصت الصورة 🎉", { x: t(CONFIG.childName) }) : t("دوس على قطعتين عشان تبدّل مكانهم وتركّب الصورة")}
+        {solved ? t("برافو يا {x}! خلّصت الصورة 🎉", { x: kid() }) : t("دوس على قطعتين عشان تبدّل مكانهم وتركّب الصورة")}
       </p>
 
       <div className="puzzle-board" style={{ gridTemplateColumns: `repeat(${grid}, 1fr)` }}>
@@ -194,7 +194,7 @@ function MemoryGame({ onBack }) {
           setWon(true);
           setTimeout(() => {
             sfx.win();
-            say("praise_5", t("شاطر يا {x}! لقيت كل الكروت", { x: t(CONFIG.childName) }));
+            say("praise_5", t("شاطر يا {x}! لقيت كل الكروت", { x: kid() }));
           }, 450);
         }
       } else {
@@ -215,7 +215,7 @@ function MemoryGame({ onBack }) {
         <button className={"mode-pill" + (pairCount === 6 ? " on" : "")} onClick={() => setup(6)}>{t("بطل (١٢ كارت)")}</button>
       </div>
       <p className="hint" style={{ textAlign: "center" }}>
-        {won ? t("برافو يا {x}! ذاكرتك قوية ⭐", { x: t(CONFIG.childName) }) : t("اقلب الكروت ولاقي كل اتنين شبه بعض")}
+        {won ? t("برافو يا {x}! ذاكرتك قوية ⭐", { x: kid() }) : t("اقلب الكروت ولاقي كل اتنين شبه بعض")}
       </p>
       <div className={"mem-grid " + (pairCount === 6 ? "g4" : "g3")}>
         {cards.map((c, idx) => {
@@ -266,7 +266,7 @@ function BalloonPopGame({ onBack }) {
       setPoppedId(b.id);
       sfx.correct();
       setScore((s) => s + 1);
-      say("praise_" + (1 + (score % PRAISE.length)), PRAISE[score % PRAISE.length]);
+      say("praise_" + (1 + (score % PRAISE.length)), fillName(PRAISE[score % PRAISE.length]));
       setTimeout(nextRound, 1100);
     } else {
       sfx.wrong();
@@ -512,7 +512,7 @@ function SizeSortGame({ onBack }) {
       setPicked(next);
       if (next.length === 4) {
         sfx.win();
-        say("praise_3", t("شاطر يا {x}! رتّبتهم من الصغير للكبير", { x: t(CONFIG.childName) }));
+        say("praise_3", t("شاطر يا {x}! رتّبتهم من الصغير للكبير", { x: kid() }));
       }
     } else {
       sfx.wrong();
@@ -533,7 +533,7 @@ function SizeSortGame({ onBack }) {
         <h2 className="h2">{t("رتّب من الصغير للكبير")}</h2>
         <span className="icon ghost" />
       </div>
-      <p className="prompt">{done ? t("برافو يا {x}! ⭐", { x: t(CONFIG.childName) }) : t("دوس على أصغر واحد الأول")}</p>
+      <p className="prompt">{done ? t("برافو يا {x}! ⭐", { x: kid() }) : t("دوس على أصغر واحد الأول")}</p>
       <div className="sort-row">
         {order.map((sz) => {
           const isPicked = picked.includes(sz);
@@ -621,7 +621,7 @@ export default function GamesTab() {
 
   return (
     <div className="tabpage">
-      <h2 className="h2">{t("ألعاب {x}", { x: t(CONFIG.childName) })}</h2>
+      <h2 className="h2">{t("ألعاب {x}", { x: kid() })}</h2>
       <p className="hint">{t("اختار اللعبة اللي تحب تلعبها دلوقتي")}</p>
       <div className="games-hub-grid">
         {games.map((g, i) => (

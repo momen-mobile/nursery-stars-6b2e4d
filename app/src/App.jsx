@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { AnimatePresence, motion } from "framer-motion";
 import { newQuestion, GENERATORS, TOPIC_MODES } from "./game.js";
 import { BRAND } from "./brand.js";
-import { CONFIG, LEVEL_NAMES, LEVEL_HINTS, PRAISE, CORRECTION, MATCH_DONE, SHAPE_SVG } from "./content.js";
+import { CONFIG, LEVEL_NAMES, LEVEL_HINTS, PRAISE, CORRECTION, MATCH_DONE, SHAPE_SVG, kid, fillName } from "./content.js";
 import { say, playSequence, stopSequence, stopAll, unlockAudio, probeClips, sfx, setSfxEnabled, clipsInfo, audioState } from "./audio.js";
 import { BottomNav, MenuTab, DailyTab, QuranTab } from "./tabs.jsx";
 import { KnowledgeScreen } from "./knowledge.jsx";
@@ -438,7 +438,7 @@ export default function App() {
         setQ(qq);
         setPicked(null);
         setWrongCount(0);
-        say(qq.key, qq.prompt);
+        say(qq.key, fillName(qq.prompt));
       }
     }
     window.__app = { clipsInfo, audioState };
@@ -464,8 +464,8 @@ export default function App() {
     setPicked(null);
     setWrongCount(0);
     setToast("");
-    if (next.storyKeys) playSequence(next.storyKeys, () => say(next.key, next.prompt));
-    else say(next.key, next.prompt);
+    if (next.storyKeys) playSequence(next.storyKeys, () => say(next.key, fillName(next.prompt)));
+    else say(next.key, fillName(next.prompt));
     return next;
   }, []);
 
@@ -519,7 +519,7 @@ export default function App() {
     sfx.correct();
     if (q) recordStat(q.type, true);
     const idx = Math.floor(Math.random() * PRAISE.length);
-    const line = PRAISE[idx];
+    const line = fillName(PRAISE[idx]);
     setToast(line);
     say("praise_" + (idx + 1), line);
     const c = correct + 1;
@@ -535,7 +535,7 @@ export default function App() {
     sfx.wrong();
     if (q) recordStat(q.type, false);
     const idx = Math.floor(Math.random() * CORRECTION.length);
-    const line = CORRECTION[idx];
+    const line = fillName(CORRECTION[idx]);
     setToast(line);
     say("corr_" + (idx + 1), line);
     setWrongCount((w) => w + 1);
@@ -557,8 +557,8 @@ export default function App() {
 
   const matchComplete = useCallback(() => {
     if (q) recordStat(q.type, true);
-    setToast(MATCH_DONE);
-    say("match_done", MATCH_DONE);
+    setToast(fillName(MATCH_DONE));
+    say("match_done", fillName(MATCH_DONE));
     const c = correct + 1;
     setCorrect(c);
     clearTimeout(timer.current);
@@ -642,9 +642,9 @@ export default function App() {
               <div className="home-grid">
                 {[
                   { id: "levels", label: "التمارين", sub: "٦ مستويات ومواضيع", icon: "levels", color: "#ff6b6b" },
-                  { id: "hands", label: "شغل بإيدك", sub: "١٢ نشاط بإيد تميم", icon: "sorting", color: "#7a9e3a" },
+                  { id: "hands", label: "شغل بإيدك", sub: t("١٢ نشاط بإيد {x}", { x: kid() }), icon: "sorting", color: "#7a9e3a" },
                   { id: "games", label: "الألعاب والبازل", sub: "بازل وذاكرة وتلوين", icon: "games", color: "#8a54d6" },
-                  { id: "daily", label: "حياة تميم", sub: "وضوء وصلاة وترتيب", icon: "daily", color: "#f08c2b" },
+                  { id: "daily", label: t("حياة {x}", { x: kid() }), sub: "وضوء وصلاة وترتيب", icon: "daily", color: "#f08c2b" },
                   { id: "menu", label: "المنيو", sub: "فطار وغدا وعشا وحلو", icon: "menu", color: "#3aa64b" },
                   { id: "quran", label: "القرآن", sub: "تلاوة من قناة داوود", icon: "quran", color: "#2a9d8f" },
                   { id: "know", label: "معرفة", sub: "موضوعات الحضانة", icon: "levels", color: "#8a54d6" },
@@ -774,8 +774,8 @@ export default function App() {
                 title={t(topic ? topic.label : LEVEL_NAMES[level])}
                 showRepeat
                 onRepeat={() => {
-                  if (q.storyKeys) playSequence(q.storyKeys, () => say(q.key, q.prompt));
-                  else say(q.key, q.prompt);
+                  if (q.storyKeys) playSequence(q.storyKeys, () => say(q.key, fillName(q.prompt)));
+                  else say(q.key, fillName(q.prompt));
                 }}
               />
               <div className="dots">
@@ -783,7 +783,7 @@ export default function App() {
                   <span key={i} className={"dot" + (i < correct ? " done" : "")} />
                 ))}
               </div>
-              <p className="prompt">{q.prompt}</p>
+              <p className="prompt">{fillName(q.prompt)}</p>
               {q.board && q.board.kind === "items" && (
                 <div className="board">
                   {Array.from({ length: q.board.n }, (_, i) => (
@@ -871,7 +871,7 @@ export default function App() {
                 transition={{ type: "spring", stiffness: 320, damping: 22 }}
               >
                 <div className="win-star"><Ill e="⭐" forceIcon /></div>
-                <h2 className="h2">{t("شاطر يا {x}!", { x: t(CONFIG.childName) })}</h2>
+                <h2 className="h2">{t("شاطر يا {x}!", { x: kid() })}</h2>
                 <p className="win-sub">
                   {t("خلصت {x} وخدت نجمة. عندك {n} نجمة", {
                     x: topic ? t("تمرين {x}", { x: t(topic.label) }) : t(LEVEL_NAMES[level]),
