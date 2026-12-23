@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { newQuestion, GENERATORS, TOPIC_MODES } from "./game.js";
-import { preloadImages, questionImages } from "./images.js";
+import { preloadImages, questionImages } from "./preload.js";
 import { BRAND } from "./brand.js";
 import { CONFIG, LEVEL_NAMES, LEVEL_HINTS, PRAISE, CORRECTION, MATCH_DONE, SHAPE_SVG, kid, fillName } from "./content.js";
 import { say, playSequence, stopSequence, stopAll, unlockAudio, probeClips, sfx, setSfxEnabled, clipsInfo, audioState } from "./audio.js";
