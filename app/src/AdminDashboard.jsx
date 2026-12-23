@@ -25,7 +25,9 @@ const METHOD_LABEL = {
   unknown: "غير محدد",
 };
 
-const METHODS = ["vodafone_cash", "instapay", "cash", "card", "bank"];
+// الإنستاباي بس هى الطريقة المتاحة للأهل؛ METHOD_LABEL بيفضل فيه باقى الأسماء
+// علشان الطلبات القديمة والإجماليات التاريخية تتعرض صح.
+const METHODS = ["instapay"];
 
 const money = (cents) => {
   const egp = Math.round((Number(cents) || 0) / 100);
@@ -97,7 +99,7 @@ export default function AdminDashboard({ session }) {
       parentId,
       email,
       plan: plan === "monthly" || plan === "yearly" ? plan : "yearly",
-      method: "vodafone_cash",
+      method: "instapay",
       amount: "",
       ref: "",
     });
