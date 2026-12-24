@@ -1,0 +1,264 @@
+{
+ "title": "الْوَعْيُ الْبَصَرِيُّ",
+ "tag": "KG1 · الْوَحْدَةُ الْأُولَى: التَّهْيِئَةُ",
+ "cover": "/kg1/img2/p9-jungle.jpg",
+ "back": "/kg1/",
+ "voice": true,
+ "storyVoice": false,
+ "voiceComplete": true,
+ "blocks": [
+  {
+   "type": "match",
+   "heading": "نَشَاطٌ ١: أَصِلُ كُلَّ صُورَةٍ بِاللَّوْنِ الْمُطَابِقِ لَهَا:",
+   "concept": "كل فاكهة ليها لون. دوس على الفاكهة، وبعدين دوس على لونها.",
+   "hint": "التفاحة دي خضرا، والبرتقانة برتقاني، والموزة صفرا، والفراولة حمرا.",
+   "pairs": [
+    [
+     "/kg1/img2/p7-apple.jpg",
+     "/kg1/img2/p7-c_green.jpg"
+    ],
+    [
+     "/kg1/img2/p7-orange.jpg",
+     "/kg1/img2/p7-c_orange.jpg"
+    ],
+    [
+     "/kg1/img2/p7-banana.jpg",
+     "/kg1/img2/p7-c_yellow.jpg"
+    ],
+    [
+     "/kg1/img2/p7-strawberry.jpg",
+     "/kg1/img2/p7-c_red.jpg"
+    ]
+   ],
+   "id": "b1"
+  },
+  {
+   "type": "mcq",
+   "single": true,
+   "heading": "نَشَاطٌ ٢: أَنْظُرُ، وَأَرْسُمُ دَائِرَةً حَوْلَ الشَّكْلِ الْمُشَابِهِ:",
+   "concept": "بص كويس على الصورة اللي فوق، ودوّر على اللي شبهها بالظبط.",
+   "hint": "دوّر على نجمة البحر اللي شبهها.",
+   "items": [
+    {
+     "prompt": "فين الشكل اللي شبه ده؟",
+     "img": "/kg1/img2/p7-star_t.jpg",
+     "options": [
+      "/kg1/img2/p7-star.jpg",
+      "/kg1/img2/p7-shell.jpg",
+      "/kg1/img2/p7-oyster.jpg"
+     ],
+     "answer": "/kg1/img2/p7-star.jpg"
+    }
+   ],
+   "id": "b2"
+  },
+  {
+   "type": "match",
+   "heading": "نَشَاطٌ ٣: أَصِلُ كُلَّ صُورَةٍ بِظِلِّهَا الصَّحِيحِ:",
+   "concept": "كل حيوان ليه ضِل رمادي شبه شكله. دوس على الحيوان، وبعدين على ضِلّه.",
+   "hint": "بص على الودان والديل: الأرنب ودانه طويلة، والقطة ديلها طويل.",
+   "pairs": [
+    [
+     "/kg1/img2/p8-rabbit.jpg",
+     "/kg1/img2/p8-s_rabbit.jpg"
+    ],
+    [
+     "/kg1/img2/p8-cat.jpg",
+     "/kg1/img2/p8-s_cat.jpg"
+    ],
+    [
+     "/kg1/img2/p8-dog.jpg",
+     "/kg1/img2/p8-s_dog.jpg"
+    ]
+   ],
+   "id": "b3"
+  },
+  {
+   "type": "mcq",
+   "single": true,
+   "heading": "نَشَاطٌ ٤: أُحَدِّدُ الصُّورَةَ الْمُخْتَلِفَةَ، ثُمَّ أُلَوِّنُهَا:",
+   "concept": "فيه صورتين شبه بعض، وصورة واحدة مختلفة. دوس على الصورة المختلفة.",
+   "hint": "دوّر على الصورة اللي مش شبه التانيين.",
+   "items": [
+    {
+     "prompt": "أَيُّ صُورَةٍ مُخْتَلِفَةٌ؟",
+     "options": [
+      "/kg1/img2/p8-shirt1.jpg",
+      "/kg1/img2/p8-shirt2.jpg",
+      "/kg1/img2/p8-cap.jpg"
+     ],
+     "answer": "/kg1/img2/p8-cap.jpg"
+    },
+    {
+     "prompt": "أَيُّ صُورَةٍ مُخْتَلِفَةٌ؟",
+     "options": [
+      "/kg1/img2/p8-ruler2.jpg",
+      "/kg1/img2/p8-pencil.jpg",
+      "/kg1/img2/p8-ruler1.jpg"
+     ],
+     "answer": "/kg1/img2/p8-pencil.jpg"
+    }
+   ],
+   "id": "b4"
+  },
+  {
+   "type": "multi",
+   "heading": "نَشَاطٌ ٥: أَبْحَثُ عَنِ الْأَشْيَاءِ التَّالِيَةِ فِي الصُّورَةِ، وَأَضَعُ عَلَامَةَ (✓) عِنْدَمَا أَجِدُهَا:",
+   "concept": "دوّر في الصورة الكبيرة على الأربع حيوانات دول. كل ما تلاقي واحد، دوس عليه، وفي الآخر دوس «تأكّد».",
+   "hint": "بص كويس تحت الشجرة وجنب الحجارة.",
+   "image": "/kg1/img2/p9-jungle.jpg",
+   "items": [
+    {
+     "img": "/kg1/img2/p9-f_turtle.jpg",
+     "ok": true
+    },
+    {
+     "img": "/kg1/img2/p9-f_bird.jpg",
+     "ok": true
+    },
+    {
+     "img": "/kg1/img2/p9-f_monkey.jpg",
+     "ok": true
+    },
+    {
+     "img": "/kg1/img2/p9-f_ladybug.jpg",
+     "ok": true
+    }
+   ],
+   "id": "b5"
+  },
+  {
+   "type": "mcq",
+   "single": true,
+   "heading": "نَشَاطٌ ٦: أَضَعُ دَائِرَةً حَوْلَ الْكَائِنِ الْأَصْغَرِ:",
+   "concept": "كل صورة فيها حيوان كبير وابنه الصغير. دوس على الصغير.",
+   "hint": "الصغير هو اللي حجمه أقل.",
+   "items": [
+    {
+     "prompt": "أَيُّهُمَا الْأَصْغَرُ؟",
+     "options": [
+      "/kg1/img2/p10-duck.jpg",
+      "/kg1/img2/p10-duckling.jpg"
+     ],
+     "answer": "/kg1/img2/p10-duckling.jpg"
+    },
+    {
+     "prompt": "أَيُّهُمَا الْأَصْغَرُ؟",
+     "options": [
+      "/kg1/img2/p10-lion.jpg",
+      "/kg1/img2/p10-cub.jpg"
+     ],
+     "answer": "/kg1/img2/p10-cub.jpg"
+    },
+    {
+     "prompt": "أَيُّهُمَا الْأَصْغَرُ؟",
+     "options": [
+      "/kg1/img2/p10-elephant.jpg",
+      "/kg1/img2/p10-baby_el.jpg"
+     ],
+     "answer": "/kg1/img2/p10-baby_el.jpg"
+    },
+    {
+     "prompt": "أَيُّهُمَا الْأَصْغَرُ؟",
+     "options": [
+      "/kg1/img2/p10-hen.jpg",
+      "/kg1/img2/p10-chick.jpg"
+     ],
+     "answer": "/kg1/img2/p10-chick.jpg"
+    }
+   ],
+   "id": "b6"
+  },
+  {
+   "type": "mcq",
+   "single": true,
+   "heading": "نَشَاطٌ ٧: أُلَوِّنُ الصُّورَةَ الْأَطْوَلَ:",
+   "concept": "دلوقتي هندوّر على الأطول. دوس على الصورة الأطول.",
+   "hint": "الأطول هو اللي أعلى من التاني.",
+   "items": [
+    {
+     "prompt": "أَيُّهُمَا الْأَطْوَلُ؟",
+     "options": [
+      "/kg1/img2/p10-pencil_short.jpg",
+      "/kg1/img2/p10-pencil_long.jpg"
+     ],
+     "answer": "/kg1/img2/p10-pencil_long.jpg"
+    },
+    {
+     "prompt": "أَيُّهُمَا الْأَطْوَلُ؟",
+     "options": [
+      "/kg1/img2/p10-girl_tall.jpg",
+      "/kg1/img2/p10-girl_short.jpg"
+     ],
+     "answer": "/kg1/img2/p10-girl_tall.jpg"
+    }
+   ],
+   "id": "b7"
+  },
+  {
+   "type": "match",
+   "heading": "نَشَاطٌ ٨: أَصِلُ؛ لِأُكَوِّنَ شَكْلَ كُلِّ حَيَوَانٍ:",
+   "concept": "كل حيوان اتقسم نصين! دوس على راس الحيوان، وبعدين على باقي جسمه.",
+   "hint": "بص على لون الجلد: الفيل رمادي، والفهد أصفر بنُقط سودا، والزرافة فيها بُقع بني.",
+   "pairs": [
+    [
+     "/kg1/img2/p11-h_elephant.jpg",
+     "/kg1/img2/p11-b_elephant.jpg"
+    ],
+    [
+     "/kg1/img2/p11-h_cheetah.jpg",
+     "/kg1/img2/p11-b_cheetah.jpg"
+    ],
+    [
+     "/kg1/img2/p11-h_giraffe.jpg",
+     "/kg1/img2/p11-b_giraffe.jpg"
+    ]
+   ],
+   "id": "b8"
+  },
+  {
+   "type": "sort",
+   "heading": "نَشَاطٌ ٩: أَصِلُ الْأَجْزَاءَ النَّاقِصَةَ؛ لِأُكْمِلَ شَكْلَ الْوَجْهِ:",
+   "concept": "الولد ده وشّه ناقص حاجات! دوس على كل جزء ناقص، وبعدين دوس على الوش عشان نكمّله.",
+   "hint": "الوش محتاج مناخير وعينين وودن.",
+   "bins": [
+    "/kg1/img2/p11-face.jpg"
+   ],
+   "items": [
+    {
+     "text": "/kg1/img2/p11-nose.jpg",
+     "bin": "/kg1/img2/p11-face.jpg"
+    },
+    {
+     "text": "/kg1/img2/p11-eyes.jpg",
+     "bin": "/kg1/img2/p11-face.jpg"
+    },
+    {
+     "text": "/kg1/img2/p11-ear.jpg",
+     "bin": "/kg1/img2/p11-face.jpg"
+    }
+   ],
+   "id": "b9"
+  }
+ ],
+ "clips": [
+  "b1",
+  "b2",
+  "b2-1",
+  "b3",
+  "b4",
+  "b4-1",
+  "b4-2",
+  "b5",
+  "b6",
+  "b6-1",
+  "b6-2",
+  "b6-3",
+  "b6-4",
+  "b7",
+  "b7-1",
+  "b7-2",
+  "b8",
+  "b9"
+ ]
+}

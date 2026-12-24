@@ -1,0 +1,37 @@
+[
+ {
+  "slug": "l1",
+  "title": "آدَابُ قَاعَةِ النَّشَاطِ",
+  "cover": "/kg1/img2/p6-cover6.jpg"
+ },
+ {
+  "slug": "l2",
+  "title": "الْوَعْيُ الْبَصَرِيُّ",
+  "cover": "/kg1/img2/p9-jungle.jpg"
+ },
+ {
+  "slug": "l3",
+  "title": "الْوَعْيُ الصَّوْتِيُّ",
+  "cover": "/kg1/img2/p13-rooster.jpg"
+ },
+ {
+  "slug": "l4",
+  "title": "مَهَارَاتُ الْإِدْرَاكِ",
+  "cover": "/kg1/img2/p16-play.jpg"
+ },
+ {
+  "slug": "l5",
+  "title": "الِاسْتِعْدَادُ لِلْكِتَابَةِ",
+  "cover": "/kg1/img2/p22-maze.jpg"
+ },
+ {
+  "slug": "l6",
+  "title": "مَهَارَةُ التَّحَدُّثِ",
+  "cover": "/kg1/img2/p25-farm.jpg"
+ },
+ {
+  "slug": "l7",
+  "title": "التَّمْهِيدُ لِتَعَلُّمِ الْحُرُوفِ الْعَرَبِيَّةِ",
+  "cover": "/kg1/img2/p28-clay3.jpg"
+ }
+]

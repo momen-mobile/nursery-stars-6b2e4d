@@ -1,0 +1,66 @@
+{
+ "title": "الْوَعْيُ الْبَصَرِيُّ",
+ "tag": "KG2 · الْوَحْدَةُ الْأُولَى: التَّهْيِئَةُ",
+ "cover": "/kg2/img/p6-diff.jpg",
+ "back": "/kg2/",
+ "voice": true,
+ "storyVoice": false,
+ "voiceComplete": true,
+ "blocks": [
+  {
+   "type": "match",
+   "heading": "نَشَاطٌ ١: أَصِلُ كُلَّ صُورَةٍ بِالظِّلِّ الصَّحِيحِ لَهَا:",
+   "concept": "كل فاكهة ليها ضِل رمادي شبه شكلها بالظبط. دوس على الفاكهة، وبعدين دوس على ضِلّها.",
+   "hint": "بص على الشكل: البرتقانة مدوّرة، والتفاحة ليها عود فوق، والفراولة تحت رفيعة.",
+   "pairs": [
+    [
+     "/kg2/img/p6-orange.jpg",
+     "/kg2/img/p6-s_orange.jpg"
+    ],
+    [
+     "/kg2/img/p6-apple.jpg",
+     "/kg2/img/p6-s_apple.jpg"
+    ],
+    [
+     "/kg2/img/p6-strawberry.jpg",
+     "/kg2/img/p6-s_strawberry.jpg"
+    ]
+   ],
+   "id": "b1"
+  },
+  {
+   "type": "multi",
+   "heading": "نَشَاطٌ ٢: أَبْحَثُ، وَأَضَعُ دَائِرَةً حَوْلَ ثَلَاثَةِ اخْتِلَافَاتٍ بَيْنَ الصُّورَتَيْنِ:",
+   "concept": "الصورتين دول شبه بعض، بس فيه تلات حاجات مختلفة! دوس على الحاجات اللي مش موجودة في الصورتين، وفي الآخر دوس «تأكّد».",
+   "hint": "بص فوق في السما، وتحت جنب الفيل، وبص على الطفل: ولد ولا بنت؟",
+   "image": "/kg2/img/p6-diff.jpg",
+   "items": [
+    {
+     "img": "/kg2/img/p6-bird.jpg",
+     "ok": true
+    },
+    {
+     "img": "/kg2/img/p6-rabbit.jpg",
+     "ok": false
+    },
+    {
+     "img": "/kg2/img/p6-bag.jpg",
+     "ok": true
+    },
+    {
+     "img": "/kg2/img/p6-elephant.jpg",
+     "ok": false
+    },
+    {
+     "img": "/kg2/img/p6-girl.jpg",
+     "ok": true
+    }
+   ],
+   "id": "b2"
+  }
+ ],
+ "clips": [
+  "b1",
+  "b2"
+ ]
+}

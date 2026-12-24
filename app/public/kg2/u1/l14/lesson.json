@@ -1,0 +1,65 @@
+{
+ "title": "أَنَا أُعَبِّرُ",
+ "tag": "KG2 · الْوَحْدَةُ الْأُولَى: غِذَائِي",
+ "cover": "/kg2/u1/img/p42-table.jpg",
+ "back": "/kg2/u1/",
+ "voice": true,
+ "storyVoice": false,
+ "voiceComplete": true,
+ "blocks": [
+  {
+   "type": "open",
+   "speak": true,
+   "single": true,
+   "heading": "نَشَاطٌ ١: أَتَحَدَّثُ عَنِ الْمَائِدَةِ الصِّحِّيَّةِ:",
+   "concept": "بص على السفرة دي! عليها أكل كتير صحي. قول بصوتك: فيها فواكه إيه؟ وخضار إيه؟ وألبان إيه؟",
+   "items": [
+    {
+     "prompt": "الْفَوَاكِهُ",
+     "img": "/kg2/u1/img/p42-table.jpg"
+    },
+    {
+     "prompt": "الْخَضْرَاوَاتُ",
+     "img": "/kg2/u1/img/p42-table.jpg"
+    },
+    {
+     "prompt": "مُنْتَجَاتُ الْأَلْبَانِ",
+     "img": "/kg2/u1/img/p42-table.jpg"
+    }
+   ],
+   "id": "b1"
+  },
+  {
+   "type": "open",
+   "speak": true,
+   "single": true,
+   "heading": "نَشَاطٌ ٢: أَصِفُ كُلَّ صُورَةٍ:",
+   "concept": "بص على كل صورة، وقول بصوتك: مين فيها؟ وبيعملوا إيه؟",
+   "items": [
+    {
+     "prompt": "أَصِفُ الصُّورَةَ",
+     "img": "/kg2/u1/img/p42-d1.jpg"
+    },
+    {
+     "prompt": "أَصِفُ الصُّورَةَ",
+     "img": "/kg2/u1/img/p42-d2.jpg"
+    },
+    {
+     "prompt": "أَصِفُ الصُّورَةَ",
+     "img": "/kg2/u1/img/p42-d3.jpg"
+    }
+   ],
+   "id": "b2"
+  }
+ ],
+ "clips": [
+  "b1",
+  "b1-1",
+  "b1-2",
+  "b1-3",
+  "b2",
+  "b2-1",
+  "b2-2",
+  "b2-3"
+ ]
+}

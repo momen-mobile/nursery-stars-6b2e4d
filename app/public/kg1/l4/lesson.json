@@ -1,0 +1,223 @@
+{
+ "title": "مَهَارَاتُ الْإِدْرَاكِ",
+ "tag": "KG1 · الْوَحْدَةُ الْأُولَى: التَّهْيِئَةُ",
+ "cover": "/kg1/img2/p16-play.jpg",
+ "back": "/kg1/",
+ "voice": true,
+ "storyVoice": false,
+ "voiceComplete": true,
+ "blocks": [
+  {
+   "type": "sort",
+   "heading": "نَشَاطٌ ١: أَصِلُ الصُّورَةَ بِمَكَانِهَا الصَّحِيحِ:",
+   "concept": "فيه بنت قاعدة تاكل على السفرة، وبنت بتلعب على السجادة. كل حاجة ودّيها مكانها: الأكل للسفرة، واللعب للسجادة.",
+   "hint": "الأكل والشرب مكانهم السفرة، واللعب مكانها السجادة.",
+   "bins": [
+    "/kg1/img2/p16-eat.jpg",
+    "/kg1/img2/p16-play.jpg"
+   ],
+   "items": [
+    {
+     "text": "/kg1/img2/p16-apple.jpg",
+     "bin": "/kg1/img2/p16-eat.jpg"
+    },
+    {
+     "text": "/kg1/img2/p16-sandwich.jpg",
+     "bin": "/kg1/img2/p16-eat.jpg"
+    },
+    {
+     "text": "/kg1/img2/p16-water.jpg",
+     "bin": "/kg1/img2/p16-eat.jpg"
+    },
+    {
+     "text": "/kg1/img2/p16-ball.jpg",
+     "bin": "/kg1/img2/p16-play.jpg"
+    },
+    {
+     "text": "/kg1/img2/p16-teddy.jpg",
+     "bin": "/kg1/img2/p16-play.jpg"
+    },
+    {
+     "text": "/kg1/img2/p16-horse.jpg",
+     "bin": "/kg1/img2/p16-play.jpg"
+    }
+   ],
+   "id": "b1"
+  },
+  {
+   "type": "order",
+   "single": true,
+   "heading": "نَشَاطٌ ٢: أُرَتِّبُ الصُّوَرَ حَسَبَ الْوَقْتِ:",
+   "concept": "إيه اللي بيحصل الأول؟ بنصحى من النوم، وبعدين نغسل وشّنا، وبعدين نروح المدرسة. رتّب الصور.",
+   "hint": "الأول النوم، وبعده غسيل الوش، وبعده المدرسة.",
+   "items": [
+    {
+     "prompt": "دوس على الصور بالترتيب: الأول، وبعدين، وفي الآخر",
+     "parts": [
+      "/kg1/img2/p16-sleep.jpg",
+      "/kg1/img2/p16-wash.jpg",
+      "/kg1/img2/p16-school.jpg"
+     ]
+    }
+   ],
+   "id": "b2"
+  },
+  {
+   "type": "order",
+   "single": true,
+   "heading": "نَشَاطٌ ٣: أُلَاحِظُ، وَأُلَوِّنُ بِنَفْسِ النَّمَطِ:",
+   "concept": "الصور بتتكرر بنظام: واحدة، وبعدها التانية، وبعدها الأولى تاني. إيه اللي ييجي بعد كده؟",
+   "hint": "بص على أول صورة في الصف: هي اللي بتيجي بعد آخر صورة.",
+   "items": [
+    {
+     "prompt": "إيه اللي ييجي بعد كده؟",
+     "img": "/kg1/img2/p17-row1.jpg",
+     "parts": [
+      "/kg1/img2/p17-apple.jpg",
+      "/kg1/img2/p17-orange.jpg"
+     ]
+    },
+    {
+     "prompt": "إيه اللي ييجي بعد كده؟",
+     "img": "/kg1/img2/p17-row2.jpg",
+     "parts": [
+      "/kg1/img2/p17-car.jpg",
+      "/kg1/img2/p17-ball.jpg"
+     ]
+    },
+    {
+     "prompt": "إيه اللي ييجي بعد كده؟",
+     "img": "/kg1/img2/p17-row3.jpg",
+     "parts": [
+      "/kg1/img2/p17-tomato.jpg",
+      "/kg1/img2/p17-cucumber.jpg"
+     ]
+    }
+   ],
+   "id": "b3"
+  },
+  {
+   "type": "mcq",
+   "single": true,
+   "heading": "نَشَاطٌ ٤: أَضَعُ عَلَامَةَ (✓) عِنْدَ النَّتِيجَةِ الْمُنَاسِبَةِ لِكُلِّ صُورَةٍ:",
+   "concept": "لما نعمل حاجة كويسة بيحصل حاجة حلوة. بص على الصورة، وقول هيحصل إيه بعد كده.",
+   "hint": "لما نشيل الورق من الأرض بتبقى نضيفة، ولما نسقي الزرع بيكبر ويورّد.",
+   "items": [
+    {
+     "prompt": "هيحصل إيه بعد كده؟",
+     "img": "/kg1/img2/p17-girl_leaves.jpg",
+     "options": [
+      "/kg1/img2/p17-messy.jpg",
+      "/kg1/img2/p17-clean.jpg"
+     ],
+     "answer": "/kg1/img2/p17-clean.jpg"
+    },
+    {
+     "prompt": "هيحصل إيه بعد كده؟",
+     "img": "/kg1/img2/p17-boy_water.jpg",
+     "options": [
+      "/kg1/img2/p17-bloom.jpg",
+      "/kg1/img2/p17-wilted.jpg"
+     ],
+     "answer": "/kg1/img2/p17-bloom.jpg"
+    }
+   ],
+   "id": "b4"
+  },
+  {
+   "type": "mcq",
+   "single": true,
+   "heading": "نَشَاطٌ ٥: أُلَوِّنُ الْأَدَاةَ الْمُنَاسِبَةَ:",
+   "concept": "كل واحد في شغله بيستعمل أداة. دوس على الأداة اللي بيستعملها.",
+   "hint": "الدكتور بيسمع القلب بالسماعة، والمدرّسة بتكتب بالقلم، والطباخ بيقلّب بالمعلقة.",
+   "items": [
+    {
+     "prompt": "الدكتور بيستعمل إيه؟",
+     "img": "/kg1/img2/p18-doctor.jpg",
+     "options": [
+      "/kg1/img2/p18-hammer.jpg",
+      "/kg1/img2/p18-stetho.jpg"
+     ],
+     "answer": "/kg1/img2/p18-stetho.jpg"
+    },
+    {
+     "prompt": "المدرّسة بتستعمل إيه؟",
+     "img": "/kg1/img2/p18-teacher.jpg",
+     "options": [
+      "/kg1/img2/p18-ladder.jpg",
+      "/kg1/img2/p18-pen.jpg"
+     ],
+     "answer": "/kg1/img2/p18-pen.jpg"
+    },
+    {
+     "prompt": "الطبّاخ بيستعمل إيه؟",
+     "img": "/kg1/img2/p18-chef.jpg",
+     "options": [
+      "/kg1/img2/p18-spoon.jpg",
+      "/kg1/img2/p18-helmet.jpg"
+     ],
+     "answer": "/kg1/img2/p18-spoon.jpg"
+    }
+   ],
+   "id": "b5"
+  },
+  {
+   "type": "match",
+   "heading": "نَشَاطٌ ٦: أَصِلُ وَسِيلَةَ الْمُوَاصَلَاتِ بِمَكَانِهَا الْمُنَاسِبِ:",
+   "concept": "الطيارة بتطير في السما، والمركب بتمشي في البحر، والعربية بتمشي على الطريق. دوس على كل واحدة وبعدين على مكانها.",
+   "hint": "فين بتطير الطيارة؟ وفين بتعوم المركب؟",
+   "pairs": [
+    [
+     "/kg1/img2/p19-plane.jpg",
+     "/kg1/img2/p19-sky.jpg"
+    ],
+    [
+     "/kg1/img2/p19-ship.jpg",
+     "/kg1/img2/p19-sea.jpg"
+    ],
+    [
+     "/kg1/img2/p19-car.jpg",
+     "/kg1/img2/p19-road.jpg"
+    ]
+   ],
+   "id": "b6"
+  },
+  {
+   "type": "order",
+   "single": true,
+   "heading": "نَشَاطٌ ٧: أُرَتِّبُ الصُّوَرَ:",
+   "concept": "الولد ده رسم صورة حلوة. إيه اللي عمله الأول؟ رتّب الصور.",
+   "hint": "الأول جاب ورقة فاضية، وبعدين رسم، وفي الآخر ورّانا رسمته.",
+   "items": [
+    {
+     "prompt": "دوس على الصور بالترتيب",
+     "parts": [
+      "/kg1/img2/p19-paper.jpg",
+      "/kg1/img2/p19-drawing.jpg",
+      "/kg1/img2/p19-show.jpg"
+     ]
+    }
+   ],
+   "id": "b7"
+  }
+ ],
+ "clips": [
+  "b1",
+  "b2",
+  "b2-1",
+  "b3",
+  "b3-1",
+  "b3-2",
+  "b3-3",
+  "b4",
+  "b4-1",
+  "b4-2",
+  "b5",
+  "b5-1",
+  "b5-2",
+  "b5-3",
+  "b6",
+  "b7",
+  "b7-1"
+ ]
+}
