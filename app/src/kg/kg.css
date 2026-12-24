@@ -1092,3 +1092,12 @@ body.kg-playing .app.has-dock { padding-bottom: 0 !important; }
   .kg-engine.kg-engine .gnav .step-where { white-space: nowrap; min-width: max-content; font-size: 12px; }
   .kg-engine.kg-engine .kg-stagewrap { margin-bottom: 4px; }
 }
+
+/* 740px+ landscape: tight header/nav gaps so the draw canvas gets real height */
+@media (orientation: landscape) and (min-width: 740px) {
+  .kg-engine.kg-engine .kg-player > .gbar { margin-bottom: 0; }
+  .kg-engine.kg-engine .kg-player > .kg-stagewrap { margin-top: 0; margin-bottom: 0; }
+  .kg-engine.kg-engine .kg-player > .gnav { margin-top: 0; padding: 0 0 4px; }
+  .kg-engine.kg-engine .kg-view:has(.drawwrap) { grid-template-columns: minmax(0, 1fr) 140px; }
+  .kg-engine.kg-engine .kg-view:has(.drawwrap) > .palette { flex-direction: row; flex-wrap: wrap; align-content: flex-start; justify-content: center; gap: 6px; }
+}
