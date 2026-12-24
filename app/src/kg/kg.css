@@ -684,3 +684,14 @@ body.kg-playing .app.has-dock { padding-bottom: 0 !important; }
   .kg-engine.kg-engine .concept .go { min-height: 40px; padding: 8px 24px; }
   .kg-engine.kg-engine .storywrap > .round.small { width: 40px; height: 40px; }
 }
+
+/* لاندسكيب: صف الأزرار يفضل ملزوق في آخر الكارت، والباليتة تبقى صف واحد بتمرير */
+@media (orientation: landscape) and (max-height: 600px) {
+  .kg-engine.kg-engine .stage-card > .row.center,
+  .kg-engine.kg-engine .kg-view > .row.center {
+    position: sticky; bottom: -2px; z-index: 4; background: #fff;
+    padding: 4px 0 2px; margin-top: auto; flex-wrap: nowrap; }
+  .kg-engine.kg-engine .palette { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start;
+    gap: 8px; margin: 4px 0; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
+  .kg-engine.kg-engine .palette [data-c] { width: 38px; height: 38px; flex: 0 0 auto; }
+}
