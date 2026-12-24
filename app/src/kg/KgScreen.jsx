@@ -74,6 +74,17 @@ function Guide({ kind }) {
     "letter-hah": <g><path d="M70 140 Q150 215 230 140" {...stroke} /></g>,
     "letter-jeem": <g><path d="M70 130 Q150 205 230 130" {...stroke} /><circle cx="150" cy="205" r="9" fill="#c9b79a" /></g>,
     "letter-dal": <g><path d="M95 110 Q120 190 200 190" {...stroke} /></g>,
+    "letter-kha": <g><circle cx="150" cy="130" r="40" {...stroke} /><path d="M110 175 Q150 205 190 175" {...stroke} /><circle cx="150" cy="210" r="8" fill="#c9b79a" /></g>,
+    "letter-teh": <g><path d="M70 140 Q150 215 230 140" {...stroke} /><path d="M135 120 H 165" {...stroke} /><circle cx="150" cy="100" r="8" fill="#c9b79a" /></g>,
+    "letter-lam": <g><path d="M150 70 V 200 Q150 235 115 235" {...stroke} /></g>,
+    "letter-seen": <g><path d="M60 165 Q80 135 100 165 Q120 195 140 165 Q160 135 180 165 Q200 195 220 165" {...stroke} /></g>,
+    "letter-noon": <g><circle cx="150" cy="140" r="40" {...stroke} /><circle cx="150" cy="205" r="8" fill="#c9b79a" /></g>,
+    "flower": <g><circle cx="150" cy="120" r="34" {...stroke} /><path d="M150 154 V 240" {...stroke} /><path d="M150 200 Q110 190 100 160" {...stroke} /><path d="M150 215 Q190 205 200 175" {...stroke} /></g>,
+    "leaf": <g><path d="M90 200 Q150 60 220 110 Q170 230 90 200" {...stroke} /><path d="M100 195 Q150 150 205 120" {...stroke} /></g>,
+    "seed": <g><path d="M110 240 V 150" {...stroke} /><path d="M110 150 Q150 110 190 150" {...stroke} /><path d="M60 240 H 240" {...stroke} /></g>,
+    "sunmoon": <g><circle cx="105" cy="120" r="42" {...stroke} /><path d="M200 90 A 40 40 0 1 0 200 170 A 30 30 0 1 1 200 90" {...stroke} /></g>,
+    "sea": <g><path d="M40 150 Q80 120 120 150 Q160 180 200 150 Q240 120 280 150" {...stroke} /><path d="M40 200 Q80 170 120 200 Q160 230 200 200 Q240 170 280 200" {...stroke} /></g>,
+    "fish": <g><ellipse cx="150" cy="150" rx="70" ry="40" {...stroke} /><path d="M220 150 L 265 115 V 185 Z" {...stroke} /></g>,
   };
   return (
     <svg className="kg-guide" viewBox="0 0 300 300" aria-hidden="true">

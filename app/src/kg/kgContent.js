@@ -4,6 +4,7 @@
    الرسم كله إيموجي من مكتبة التطبيق (om/) أو SVG بنعمله هنا — مفيش أي صورة من بره. */
 
 import { KG1_U2 } from "./kgU2.js";
+import { KG1_U3 } from "./kgU3.js";
 
 export const KG_TYPES = {
   story: "قصة مسموعة",
@@ -285,7 +286,7 @@ export const KG_YEARS = [
     units: [
       KG1_U1,
       KG1_U2,
-      { id: "u3", title: "الوحدة الثالثة: الطبيعة من حولي", book: "ص ٦٣ لـ ٩٣", color: "#3aa6a6", soon: true, lessons: [] },
+      KG1_U3,
     ],
   },
   {
