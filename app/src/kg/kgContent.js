@@ -5,6 +5,7 @@
 
 import { KG1_U2 } from "./kgU2.js";
 import { KG1_U3 } from "./kgU3.js";
+import { KG2_U0 } from "./kgKG2.js";
 
 export const KG_TYPES = {
   story: "قصة مسموعة",
@@ -294,7 +295,7 @@ export const KG_YEARS = [
     label: "KG2",
     sub: "رياض الأطفال ٢",
     units: [
-      { id: "u0", title: "التهيئة", book: "ص ٥ لـ ١٠", color: "#8a54d6", soon: true, lessons: [] },
+      KG2_U0,
       { id: "u1", title: "الوحدة الأولى: غذائي", book: "ص ١١ لـ ٤٣", color: "#e0662b", soon: true, lessons: [] },
       { id: "u2", title: "الوحدة الثانية: أدواتي وألعابي", book: "ص ٤٥ لـ ٧٦", color: "#3a7bd5", soon: true, lessons: [] },
       { id: "u3", title: "الوحدة الثالثة: وسائل المواصلات", book: "ص ٧٨ لـ ١٠٨", color: "#2a9d8f", soon: true, lessons: [] },
