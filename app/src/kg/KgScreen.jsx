@@ -94,11 +94,15 @@ function Cell({ v, className = "" }) {
 }
 
 /* ---------- قصة ---------- */
-function StoryView({ sc, base, onDone }) {
+function StoryView({ sc, base, onDone, has }) {
   const scenes = sc.b.scenes || [];
   const [i, setI] = useState(0);
   const cur = scenes[i] || { img: "", text: "" };
-  const play = (k = i) => playUrl(sc.b.audio || `${base}S${k + 1}.m4a`, (scenes[k] || {}).text);
+  const play = (k = i) => {
+    const nm = "S" + (k + 1);
+    const ok = sc.b.audio || (has && has(nm));
+    playUrl(ok ? (sc.b.audio || `${base}${nm}.m4a`) : "", (scenes[k] || {}).text);
+  };
   useEffect(() => { play(0); }, [sc.b.id]);
   return (
     <div className="kg-screen-body">
@@ -122,7 +126,7 @@ function StoryView({ sc, base, onDone }) {
 }
 
 /* ---------- كلمات وصور ---------- */
-function VocabView({ sc, base, onDone }) {
+function VocabView({ sc, base, onDone, has }) {
   const [seen, setSeen] = useState({});
   const items = sc.b.items || [];
   const all = items.every((_, i) => seen[i]);
@@ -132,7 +136,7 @@ function VocabView({ sc, base, onDone }) {
       <div className="kg-grid">
         {items.map((it, i) => (
           <button key={i} className={"kg-card img" + (seen[i] ? " on" : "")}
-            onClick={() => { sfx.tap(); setSeen((p) => ({ ...p, [i]: true })); playUrl(`${base}${sc.b.id}-${i + 1}.m4a`, it.word); }}>
+            onClick={() => { sfx.tap(); setSeen((p) => ({ ...p, [i]: true })); const nm = `${sc.b.id}-${i + 1}`; if (!has || has(nm)) playUrl(`${base}${nm}.m4a`, it.word); }}>
             <Cell v={it.img} />
             {it.word && <span className="kg-word">{it.word}</span>}
           </button>
@@ -365,10 +369,11 @@ function DrawView({ sc, onDone }) {
 }
 
 /* ---------- كلام مفتوح ---------- */
-function OpenView({ sc, base, onDone }) {
+function OpenView({ sc, base, onDone, has }) {
   const it = sc.it || {};
   const [txt, setTxt] = useState("");
-  const qAudio = `${base}${sc.b.id}-${sc.i + 1}.m4a`;
+  const qName = `${sc.b.id}-${sc.i + 1}`;
+  const qAudio = (!has || has(qName)) ? `${base}${qName}.m4a` : "";
   return (
     <div className="kg-screen-body">
       <p className="kg-ask">{it.prompt || sc.b.heading}</p>
@@ -395,6 +400,9 @@ function OpenView({ sc, base, onDone }) {
 function Player({ lesson, unitPath, onExit, onFinish }) {
   const slug = lesson.slug;
   const base = `${unitPath}/${slug}/v/`;
+  const clips = useMemo(() => new Set(lesson.clips || []), [lesson]);
+  const has = (name) => clips.has(name);
+  const clipName = (b, n) => b.id + (PER_ITEM.includes(b.type) && (b.items || []).length > 1 ? "-" + (n + 1) : "");
   const screens = useMemo(() => screensOf(lesson), [lesson]);
   const total = screens.filter((s) => SCORED.includes(s.b.type)).length;
   const [i, setI] = useState(0);
@@ -413,10 +421,11 @@ function Player({ lesson, unitPath, onExit, onFinish }) {
   };
   useEffect(() => {
     if (!sc) return;
-    lastUrl.current = `${base}${sc.b.id}${PER_ITEM.includes(sc.b.type) && (sc.b.items || []).length > 1 ? "-" + (sc.i + 1) : ""}.m4a`;
-    playUrl(lastUrl.current, sc.b.concept);
+    const name = clipName(sc.b, sc.i);
+    lastUrl.current = has(name) ? `${base}${name}.m4a` : "";
+    playUrl(lastUrl.current, has(name) ? sc.b.concept : "");
   }, [i]);
-  const replay = () => { sfx.tap(); playUrl(lastUrl.current, sc.b.concept); };
+  const replay = () => { sfx.tap(); if (lastUrl.current) playUrl(lastUrl.current, sc.b.concept); };
   const V = { story: StoryView, vocab: VocabView, mcq: ChoiceView, multi: MultiView, match: MatchView, sort: SortView, order: OrderView, draw: DrawView, open: OpenView, rate: OpenView }[sc.b.type] || OpenView;
   return (
     <div className="kg-player">
@@ -429,7 +438,7 @@ function Player({ lesson, unitPath, onExit, onFinish }) {
       </div>
       <AnimatePresence mode="wait">
         <motion.div key={i} initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }}>
-          <V sc={sc} base={base} onDone={done} />
+          <V sc={sc} base={base} onDone={done} has={has} />
         </motion.div>
       </AnimatePresence>
       <p className="kg-hint kg-concept">{sc.b.concept}</p>
