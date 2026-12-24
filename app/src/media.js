@@ -23,14 +23,14 @@ export const SOCIAL_SECTIONS = [
     ],
     topics: [
       { k: "من فيسبوك وانستجرام", items: [
-        { c: "86BG", p: "fb", u: "https://www.facebook.com/nouralsabahkindergarten/videos/1009624585522652/", t: "نشاط حركي حسّي", d: "نشاط من الروضة بيجمع الحركة واللمس، لتنمية الإحساس والتركيز عند الطفل.", n: "أدوات من الروضة", a: "روضة نور الصباح", l: "ar" },
+        { c: "86BG", p: "fb", u: "https://www.facebook.com/nouralsabahkindergarten/videos/1009624585522652/", t: "نشاط حركي حسّي", d: "نشاط من الحضانة بيجمع الحركة واللمس، لتنمية الإحساس والتركيز عند الطفل.", n: "أدوات من الحضانة", a: "روضة نور الصباح", l: "ar" },
         { c: "6SYW", p: "fb", u: "https://www.facebook.com/masha.garden.nursery/videos/1200986655716101/", t: "نشاط يدوي", d: "نشاط يدوي بسيط من يوم الحضانة، الطفل بيعمله بإيده من الأول للآخر.", n: "أدوات بسيطة من البيت", a: "Masha Garden Nursery", l: "ar" },
         { c: "Y94U", p: "fb", u: "https://www.facebook.com/NadjibaMegaache/videos/1533673098619275/", t: "مهارات ما قبل الكتابة", d: "تمارين بتمهّد إيد الطفل للكتابة قبل ما يمسك القلم.", n: "أدوات من البيت", a: "Nadjiba Megaache", l: "ar" },
         { c: "2PT7", p: "ig", u: "https://www.instagram.com/reel/DcgOtimueU8/", t: "Favourite practical life activities", d: "A run through the practical life activities children come back to again and again.", n: "Everyday kitchen and home items", a: "Our Montessori Life", l: "en" },
         { c: "L287", p: "ig", u: "https://www.instagram.com/reel/DbZ0ka6s4LA/", t: "Practical life at home", d: "One practical life activity set up at home, from pouring to wiping.", n: "A tray and a jug", a: "little_rey_montessori", l: "en" },
         { c: "NV2X", p: "ig", u: "https://www.instagram.com/reel/DfkEk32JioN/", t: "Pouring, the classic", d: "Pouring from a jug into a cup, the first practical life exercise.", n: "Jug + cup + tray", a: "The Montessori Way", l: "en" },
         { c: "XC3L", p: "ig", u: "https://www.instagram.com/reel/DTELwi9GCFT/", t: "Practical life is fun", d: "Practical life work the way children meet it in a Montessori room.", n: "Montessori room materials", a: "Guidepost Montessori", l: "en" },
-        { c: "D9QB", p: "fb", u: "https://www.facebook.com/nouralsabahkindergarten/videos/1124336079969126/", t: "مهارات حركية دقيقة", d: "نشاط من الروضة لتنمية المهارات الحركية الدقيقة والتآزر البصري الحركي بخطوات صغيرة.", n: "أدوات بسيطة من البيت", a: "روضة نور الصباح" },
+        { c: "D9QB", p: "fb", u: "https://www.facebook.com/nouralsabahkindergarten/videos/1124336079969126/", t: "مهارات حركية دقيقة", d: "نشاط من الحضانة لتنمية المهارات الحركية الدقيقة والتآزر البصري الحركي بخطوات صغيرة.", n: "أدوات بسيطة من البيت", a: "روضة نور الصباح" },
         { c: "4AMR", p: "fb", u: "https://www.facebook.com/chamaci.ch/videos/949010625496053/", t: "نشاط مونتيسوري مسلي", d: "نشاط فني بالورق والألوان الطفل بيعمله بإيده من الأول للآخر.", n: "ورق مقوى + ألوان + صمغ", a: "Chamaci" },
         { c: "NN9F", p: "fb", u: "https://www.facebook.com/MarwaRakhaArticles/videos/1114027238099900/", t: "يعني إيه بيئة منظمة", d: "مروة رخا تشرح البيئة المنظمة في المونتيسوري وإزاي تظبطيها في البيت.", n: "رفوف قليلة + أدوات الطفل", a: "مروة رخا - Montessori Egypt" },
         { c: "ME25", p: "fb", u: "https://www.facebook.com/MarwaRakhaArticles/videos/2279059722883733/", t: "البيئة والاستقلال", d: "إزاي بيئة البيت بتخلي الطفل يعمل حاجاته بنفسه بدل ما يستنى حد.", n: "رف في متناول الطفل", a: "مروة رخا - Montessori Egypt" },
@@ -146,7 +146,7 @@ export const SOCIAL_SECTIONS = [
         { c: "7LTL", p: "fb", u: "https://www.facebook.com/61584717124587/videos/1936858404142628/", t: "Learn the alphabet", d: "Letters shown one by one with their sound, for the first time.", n: "Nothing", a: "Fun learning", l: "en" },
         { c: "LTPM", p: "fb", u: "https://www.facebook.com/NadjibaMegaache/videos/1693364369195176/", t: "كتابة الحروف العربية", d: "نشاط كتابة الحروف العربية: الطفل بيكتب الحرف بإيده بعد ما يشوفه.", n: "ورقة + قلم", a: "Nadjiba Megaache", l: "ar" },
         { c: "UVJ2", p: "fb", u: "https://www.facebook.com/NadjibaMegaache/videos/30199394529646780/", t: "ألصق الحرف", d: "نشاط لصق الحرف اللي بيبدأ بيه اسم الحاجة، ربط الحرف بالصوت.", n: "ورق + صمغ + صور", a: "Nadjiba Megaache", l: "ar" },
-        { c: "24XV", p: "fb", u: "https://www.facebook.com/nouralsabahkindergarten/videos/2568488403677661/", t: "مراجعة الحروف", d: "مراجعة حروف في الروضة مع أطفال KG3، حرف حرف.", n: "بطاقات حروف", a: "روضة نور الصباح", l: "ar" },
+        { c: "24XV", p: "fb", u: "https://www.facebook.com/nouralsabahkindergarten/videos/2568488403677661/", t: "مراجعة الحروف", d: "مراجعة حروف في الحضانة مع أطفال KG3، حرف حرف.", n: "بطاقات حروف", a: "روضة نور الصباح", l: "ar" },
         { c: "UJQM", p: "ig", u: "https://www.instagram.com/reel/DdyuXjgTQRA/", t: "A to Z phonics", d: "Letter sounds from A to Z, with the action that goes with each.", n: "Nothing, just watch and join in", a: "Preschool Fun Time", l: "en" },
         { c: "ZSRL", p: "ig", u: "https://www.instagram.com/reel/DeYcmsLzsbQ/", t: "A to Z letter sounds", d: "Every letter with its sound, said slowly.", n: "Nothing", a: "Sharmi's Learning Hub", l: "en" },
         { c: "NQ3W", p: "ig", u: "https://www.instagram.com/reel/DfC4MjEh3_D/", t: "The letter S", d: "A preschool class meeting the letter S and its sound.", n: "Nothing", a: "Novira Preschool", l: "en" },
@@ -199,14 +199,14 @@ export const SOCIAL_SECTIONS = [
       { k: "من فيسبوك وانستجرام", items: [
         { c: "AJFY", p: "fb", u: "https://www.facebook.com/nouralsabahkindergarten/videos/1196297879725772/", t: "نشاط حركي إيقاعي", d: "نشاط حركة على إيقاع، بيظبط التوازن والإحساس بالجسم.", n: "مساحة للحركة", a: "روضة نور الصباح", l: "ar" },
         { c: "D72E", p: "fb", u: "https://www.facebook.com/nouralsabahkindergarten/videos/3279944895529680/", t: "نشاط حركي تفاعلي", d: "نشاط حركة جماعي بيتفاعل فيه الأطفال مع بعض.", n: "مساحة للحركة", a: "روضة نور الصباح", l: "ar" },
-        { c: "ND5C", p: "fb", u: "https://www.facebook.com/nouralsabahkindergarten/videos/29052160194482767/", t: "نتعلم في روضة نور الصباح", d: "لقطة من يوم تعليمي في الروضة: الأطفال بيتعلموا وبيتحركوا.", n: "لا حاجة", a: "روضة نور الصباح", l: "ar" },
+        { c: "ND5C", p: "fb", u: "https://www.facebook.com/nouralsabahkindergarten/videos/29052160194482767/", t: "نتعلم في روضة نور الصباح", d: "لقطة من يوم تعليمي في الحضانة: الأطفال بيتعلموا وبيتحركوا.", n: "لا حاجة", a: "روضة نور الصباح", l: "ar" },
         { c: "YE4K", p: "fb", u: "https://www.facebook.com/masha.garden.nursery/videos/1521901726481763/", t: "تسلاية آخر النهار", d: "تسلاية حركة آخر النهار بتفضّي طاقة الطفل قبل ما يمشي.", n: "مساحة للحركة", a: "Masha Garden Nursery", l: "ar" },
         { c: "MUP9", p: "fb", u: "https://www.facebook.com/nouralsabahkindergarten/videos/1189737570669628/", t: "نشاط الاتجاهات", d: "فوق وتحت: الطفل بيحدد الاتجاه بجسمه.", n: "مساحة للحركة", a: "روضة نور الصباح", l: "ar" },
         { c: "4ERP", p: "fb", u: "https://www.facebook.com/61584546638843/videos/1103619115655525/", t: "نشاط حركي قصير", d: "عشر ثواني نشاط حركي داخل الحضانة، سهل تقلده في البيت.", n: "مساحة فاضية", a: "الأكاديمية مونتيسوري" },
       ] },
       { k: "المشي على الخط", items: [
         { c: "X2P8", p: "yt", u: "https://www.youtube.com/watch?v=ofe6WGrtn7Q", t: "المشي على الخط", d: "نشاط حركة كبرى: المشي على خط لاصق أو حبل.", n: "شريط لاصق أو حبل", a: "MarriedtotheFarm" },
-        { c: "DWCF", p: "yt", u: "https://www.youtube.com/watch?v=Yuizyo_0pKU", t: "المشي على خط مستقيم", d: "تطبيق نشاط المشي على الخط في الروضة.", n: "شريط لاصق", a: "روضة مواهب وأفكار" },
+        { c: "DWCF", p: "yt", u: "https://www.youtube.com/watch?v=Yuizyo_0pKU", t: "المشي على خط مستقيم", d: "تطبيق نشاط المشي على الخط في الحضانة.", n: "شريط لاصق", a: "روضة مواهب وأفكار" },
         { c: "7UT2", p: "yt", u: "https://www.youtube.com/watch?v=KiC2lT7v2Os", t: "حركة مع موسيقى", d: "حركة مع موسيقى: تفريغ طاقة وضبط إيقاع.", n: "موسيقى + مساحة", a: "روضة بيتي الثاني" },
       ] },
       { k: "توازن وتمارين", items: [
@@ -315,7 +315,7 @@ export const CLAY_SECTIONS = [
     ],
     topics: [
       { k: "من فيسبوك وانستجرام", items: [
-        { c: "XQ4M", p: "fb", u: "https://www.facebook.com/nouralsabahkindergarten/videos/1135342752699727/", t: "نشاط العدد ٤", d: "نشاط عن العدد أربعة في الروضة: الطفل بيعد وبيحط العدد الصح.", n: "أدوات عد بسيطة", a: "روضة نور الصباح", l: "ar" },
+        { c: "XQ4M", p: "fb", u: "https://www.facebook.com/nouralsabahkindergarten/videos/1135342752699727/", t: "نشاط العدد ٤", d: "نشاط عن العدد أربعة في الحضانة: الطفل بيعد وبيحط العدد الصح.", n: "أدوات عد بسيطة", a: "روضة نور الصباح", l: "ar" },
         { c: "USPZ", p: "fb", u: "https://www.facebook.com/61584717124587/videos/1462873919345845/", t: "Counting song", d: "Counting out loud in a song, one number after another.", n: "Nothing, just watch and sing", a: "Fun learning", l: "en" },
         { c: "KGFZ", p: "ig", u: "https://www.instagram.com/reel/DgmtW4WJ3-w/", t: "Counting: number 5", d: "Counting up to five with objects in hand.", n: "Small objects to count", a: "Kids Park", l: "en" },
         { c: "HV6L", p: "ig", u: "https://www.instagram.com/reel/DcQuKmNzxp_/", t: "Listen and respond: numbers", d: "A number game where the child listens and moves.", n: "Nothing", a: "Teacher Innovation Ideas", l: "en" },
