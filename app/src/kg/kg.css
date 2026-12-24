@@ -974,3 +974,16 @@ body.kg-playing .app.has-dock { padding-bottom: 0 !important; }
   .kg-engine.kg-engine .kg-view:has(.drawwrap) > .go { position: relative; z-index: 6; background: #fff; }
   .kg-engine.kg-engine .kg-view:has(.drawwrap) > .drawwrap { z-index: 1; }
 }
+
+/* زر الإجراء: كان النص أبيض على خلفية بيضا (لأن قاعدة اللزق حطّت background:#fff) */
+@media (orientation: landscape) and (max-height: 600px) {
+  .kg-engine.kg-engine .stage-card > .go, .kg-engine.kg-engine .kg-view > .go {
+    background: var(--leaf); color: #fff; border: 0; border-radius: 999px;
+    padding: 6px 20px; min-height: 40px; font-size: 13px; font-weight: 800; }
+  .kg-engine.kg-engine .stage-card > .go:disabled, .kg-engine.kg-engine .kg-view > .go:disabled { opacity: .55; }
+}
+
+@media (orientation: landscape) and (max-height: 600px) {
+  .kg-engine.kg-engine .kg-view:has(.drawwrap) > .go { background: var(--leaf); color: #fff; }
+  .kg-engine.kg-engine .kg-view:has(.drawwrap) > .go:disabled { opacity: .55; }
+}
