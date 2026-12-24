@@ -823,3 +823,11 @@ body.kg-playing .app.has-dock { padding-bottom: 0 !important; }
   .kg-engine.kg-engine .vocab .vcard .opic { max-height: none; }
   .kg-engine.kg-engine .vocab .vcard b, .kg-engine.kg-engine .vocab .vcard span { font-size: 11px; }
 }
+
+/* زر إجراء فاضي ما يبانش (كان بيطلع مستطيل أبيض بإطار أخضر) */
+.kg-engine .go:empty, .kg-engine .nbtn:empty, .kg-engine .mini:empty { display: none !important; }
+
+@media (orientation: landscape) and (max-height: 340px) {
+  .kg-engine.kg-engine .stage-card > .go, .kg-engine.kg-engine .kg-view > .go {
+    position: static; background: transparent; margin: 4px auto 0; }
+}
