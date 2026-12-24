@@ -298,3 +298,14 @@ body.kg-playing .app.has-dock { padding-bottom: 0 !important; }
 .kg-engine .concept { display:flex; flex-direction:column; justify-content:center; }
 .kg-engine .concept .go { margin:0; }
 .kg-engine .concept .bulb { display:none; }
+
+/* الكارت مالى المساحة بين الشريطين، والمحتوى من فوق ببادنج */
+.kg-engine .kg-player { display:flex; flex-direction:column; min-height:calc(100svh - 26px); }
+.kg-engine .kg-stagewrap { flex:1 1 auto; display:flex; }
+.kg-engine .kg-stagewrap > .stage-card { flex:1 1 auto; min-height:0; display:flex; flex-direction:column; justify-content:flex-start; padding:22px 16px 26px; }
+.kg-engine .concept { justify-content:flex-start; }
+.kg-engine .stage-card > h2:first-child, .kg-engine .stage-card .kg-view > *:first-child { margin-top:0; }
+.kg-engine .stage-card .kg-view { gap:12px; }
+
+.kg-engine .kg-player > .stage-card { flex:1 1 auto; }
+.kg-engine .kg-player > .stage-card.start { justify-content:flex-start; }

@@ -95,7 +95,7 @@ function Cell({ v, className = "" }) {
 }
 
 /* ---------- قصة ---------- */
-function StoryView({ sc, base, onDone, has }) {
+function StoryView({ sc, base, onDone, has, onStep }) {
   const scenes = sc.b.scenes || [];
   const [i, setI] = useState(0);
   const cur = scenes[i] || { img: "", text: "" };
@@ -105,6 +105,7 @@ function StoryView({ sc, base, onDone, has }) {
     playUrl(ok ? (sc.b.audio || `${base}${nm}.m4a`) : "", (scenes[k] || {}).text);
   };
   useEffect(() => { play(0); }, [sc.b.id]);
+  useEffect(() => { onStep && onStep(i, scenes.length); }, [i, scenes.length]);
   return (
     <div className="kg-view">
       <h2>{sc.b.heading}</h2>
@@ -407,6 +408,7 @@ function Player({ lesson, unitPath, starTotal, onExit, onFinish }) {
   const [i, setI] = useState(0);
   const [opened, setOpened] = useState(false);
   const [solved, setSolved] = useState({});
+  const [sub, setSub] = useState({ k: 0, n: 1 });
   const sc = screens[i];
   const got = screens.filter((s, k) => SCORED.includes(s.b.type) && solved[k]).length;
   const lastUrl = useRef("");
@@ -427,6 +429,8 @@ function Player({ lesson, unitPath, starTotal, onExit, onFinish }) {
   const replay = () => { sfx.tap(); if (lastUrl.current) playUrl(lastUrl.current, sc.b.concept); };
   const V = { story: StoryView, vocab: VocabView, mcq: ChoiceView, multi: MultiView, match: MatchView, sort: SortView, order: OrderView, draw: DrawView, open: OpenView, rate: OpenView }[sc.b.type] || OpenView;
   const scored = SCORED.includes(sc.b.type);
+  const nItems = (PER_ITEM.includes(sc.b.type) && (sc.b.items || []).length) || 1;
+  const counter = sub.n > 1 ? ar(sub.k + 1) + " / " + ar(sub.n) : (nItems > 1 ? ar(sc.i + 1) + " / " + ar(nItems) : ar(i + 1) + " / " + ar(screens.length));
   const canNext = !scored || solved[i];
   const concept = sc.b.concept || sc.b.tapText || "";
   return (
@@ -440,11 +444,9 @@ function Player({ lesson, unitPath, starTotal, onExit, onFinish }) {
         <button className="back" onClick={() => { sfx.tap(); onExit(); }} aria-label="رجوع">→</button>
       </div>
 
-      <AnimatePresence mode="wait">
-        <motion.div key={i + (opened ? "o" : "c")} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -14 }}>
+        <div className="kg-stagewrap" key={i + (opened ? "o" : "c")}>
           {!opened ? (
             <div className="stage-card concept">
-              <div className="bulb">💡</div>
               <h2><span>{KIND[sc.b.type] || ""}</span>{sc.b.heading || lesson.title}</h2>
               {concept && <p className="say">{concept}</p>}
               <div className="row center" style={{ marginTop: 10 }}>
@@ -454,17 +456,14 @@ function Player({ lesson, unitPath, starTotal, onExit, onFinish }) {
             </div>
           ) : (
             <div className="stage-card">
-              <V sc={sc} base={base} onDone={done} has={has} />
+              <V sc={sc} base={base} onDone={done} has={has} onStep={(k, n) => setSub({ k, n })} />
             </div>
           )}
-        </motion.div>
-      </AnimatePresence>
+        </div>
 
       <div className="gnav">
-        {opened ? (
-          <button className="nbtn next skip" onClick={() => { sfx.tap(); jump(i + 1); }}>تخطّي</button>
-        ) : <span className="nbtn next skip" style={{ visibility: "hidden" }}>تخطّي</span>}
-        <span className="where">{ar(i + 1)} / {ar(screens.length)}</span>
+        <button className="nbtn next skip" onClick={() => { sfx.tap(); jump(i + 1); }}>تخطّي</button>
+        <span className="where">{counter}</span>
         <button className={"nbtn circle " + (canNext ? "next ready" : "next")} disabled={!canNext}
           onClick={() => { sfx.tap(); if (!opened) setOpened(true); else jump(i + 1); }} aria-label="التالي">▶</button>
       </div>
@@ -588,7 +587,7 @@ export default function KgScreen({ onExit }) {
       <div className="kg-wrap kg-engine">
         {err && <p className="hintbox">{err}</p>}
         {!started ? (
-          <>
+          <div className="kg-player">
             <div className="gbar">
               <span className="gstars">⭐ {ar(Object.values(stars).reduce((a, b) => a + b, 0))}</span>
               <div className="gmeta"><b>{view.unit.title}</b></div>
@@ -600,7 +599,7 @@ export default function KgScreen({ onExit }) {
               <h1>{lesson.title}</h1>
               <button className="bigplay" onClick={() => { sfx.tap(); setStarted(true); }}>يلا نلعب</button>
             </div>
-          </>
+          </div>
         ) : (
           <Player lesson={lesson} unitPath={lesson.unitPath} starTotal={Object.values(stars).reduce((a, b) => a + b, 0)}
             onExit={back} onFinish={finish} />
