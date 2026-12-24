@@ -767,3 +767,34 @@ body.kg-playing .app.has-dock { padding-bottom: 0 !important; }
   .kg-engine.kg-engine .cards.pics .opic { max-height: 12vh; }
   .kg-engine.kg-engine .cards .opic { max-height: 12vh; }
 }
+
+@media (orientation: landscape) and (max-height: 340px) {
+  .kg-engine.kg-engine .vocab { grid-auto-columns: minmax(64px, 1fr); }
+  .kg-engine.kg-engine .vcard { min-width: 64px; }
+}
+
+/* صف صور المفردات/التحدث: الليبل كامل والصف يدخل في الكارت */
+@media (orientation: landscape) and (max-height: 340px) {
+  .kg-engine.kg-engine .vocab { grid-auto-columns: minmax(70px, 1fr); align-items: start; }
+  .kg-engine.kg-engine .vocab .vcard { overflow: visible; height: auto; min-height: 0; padding: 2px;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-start; }
+  .kg-engine.kg-engine .vocab .vcard .opic { max-height: 13vh; width: 100%; }
+  .kg-engine.kg-engine .vocab .vcard b, .kg-engine.kg-engine .vocab .vcard span { font-size: 11px; line-height: 1.15; }
+}
+
+@media (orientation: landscape) and (max-height: 340px) {
+  .kg-engine.kg-engine .vocab { height: auto; max-height: none; align-content: start; }
+  .kg-engine.kg-engine .kg-view { align-content: start; }
+}
+
+@media (orientation: landscape) and (max-height: 340px) {
+  .kg-engine.kg-engine .vocab .vcard .opic { max-height: 9vh; }
+  .kg-engine.kg-engine .vocab .vcard { overflow: hidden; }
+  .kg-engine.kg-engine .kg-view { grid-auto-rows: min-content; }
+}
+
+@media (orientation: landscape) and (max-height: 340px) {
+  .kg-engine.kg-engine .vocab { grid-auto-columns: minmax(0, 1fr); gap: 4px; }
+  .kg-engine.kg-engine .vocab .vcard { min-width: 0; }
+  .kg-engine.kg-engine .vocab .vcard b, .kg-engine.kg-engine .vocab .vcard span { font-size: 10px; white-space: nowrap; }
+}
