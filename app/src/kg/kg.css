@@ -1101,3 +1101,11 @@ body.kg-playing .app.has-dock { padding-bottom: 0 !important; }
   .kg-engine.kg-engine .kg-view:has(.drawwrap) { grid-template-columns: minmax(0, 1fr) 140px; }
   .kg-engine.kg-engine .kg-view:has(.drawwrap) > .palette { flex-direction: row; flex-wrap: wrap; align-content: flex-start; justify-content: center; gap: 6px; }
 }
+
+/* landscape: reference thumb must not stretch; cards pics must fit the card; hintbox must not collapse */
+@media (orientation: landscape) {
+  .kg-engine.kg-engine .kg-view:has(.drawwrap) > .drawmain > .drawref { object-fit: contain !important; height: auto; }
+  .kg-engine.kg-engine .cards.pics { flex-wrap: wrap; justify-content: center; gap: 4px 6px; max-width: 100%; }
+  .kg-engine.kg-engine .cards.pics > * { flex: 0 1 auto; max-width: 46%; }
+  .kg-engine.kg-engine .hintbox { height: auto !important; min-height: 20px; max-height: none; line-height: 1.35; font-size: 12px; overflow: visible; }
+}
