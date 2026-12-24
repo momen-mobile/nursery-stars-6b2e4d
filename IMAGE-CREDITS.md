@@ -1,7 +1,7 @@
 # Image credits
 
-Every photo added in this pass was downloaded from Pixabay and is stored inside this repository (nothing is hotlinked).
-Pixabay asks that the source be credited, so each photo lists its contributor and the Pixabay page it came from.
+Every photo added in this pass was downloaded from Pixabay (or, where noted, Pexels) and is stored inside this repository (nothing is hotlinked).
+Both sources ask that the photo be credited, so each row lists its contributor and the page it came from.
 
 | File | Contributor | Source |
 | --- | --- | --- |
@@ -70,6 +70,7 @@ Pixabay asks that the source be credited, so each photo lists its contributor an
 | `assets/img/weather/rainy.jpg` | analogicus | https://pixabay.com/photos/raindrop-window-glass-glass-pane-3283946/ |
 | `assets/img/weather/snowy.jpg` | NickyPe | https://pixabay.com/photos/winter-snow-trees-frost-9168141/ |
 | `assets/img/weather/sunny.jpg` | jplenio | https://pixabay.com/photos/sun-sky-blue-sunlight-sunbeam-3588618/ |
+| `assets/img/food/pancake.jpg` | Ash Craig (Pexels) | https://www.pexels.com/photo/376464/ |
 
 The five photos in `assets/img/faces/` are stock stand-ins for the feelings step of the معرفة section. They are there so the step works now; the plan is to replace each one with a photo of Tamim himself, and the step reads one image per feeling (`KNOW_FACES[].img`), so a swap is a file swap plus a row here. All five are colour, one child, plain or soft background, and none reads as real distress.
 
