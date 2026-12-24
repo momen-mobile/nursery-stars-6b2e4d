@@ -798,3 +798,28 @@ body.kg-playing .app.has-dock { padding-bottom: 0 !important; }
   .kg-engine.kg-engine .vocab .vcard { min-width: 0; }
   .kg-engine.kg-engine .vocab .vcard b, .kg-engine.kg-engine .vocab .vcard span { font-size: 10px; white-space: nowrap; }
 }
+
+/* صف المفردات: كروت بعرض كافٍ + تمرير أفقي، والارتفاع ثابت يكفي الصورة والاسم */
+@media (orientation: landscape) and (max-height: 340px) {
+  .kg-engine.kg-engine .vocab { grid-auto-columns: minmax(64px, 1fr); overflow-x: auto; overflow-y: hidden;
+    height: 62px; align-items: stretch; }
+  .kg-engine.kg-engine .vocab .vcard { height: 62px; overflow: hidden; }
+  .kg-engine.kg-engine .vocab .vcard .opic { flex: 1 1 auto; min-height: 0; max-height: none; width: 100%; object-fit: contain; }
+}
+
+@media (orientation: landscape) and (max-height: 340px) {
+  .kg-engine.kg-engine .vocab .vcard b, .kg-engine.kg-engine .vocab .vcard span { flex: 0 0 auto; }
+  .kg-engine.kg-engine .vocab .vcard .opic { flex: 1 1 auto; }
+}
+
+/* صف أزرار فاضي ما ياخدش مساحة */
+.kg-engine .row.center:empty,
+.kg-engine .row.center:not(:has(button)) { display: none !important; }
+
+/* كروت المفردات/التحدث أكبر لطفل الحضانة */
+@media (orientation: landscape) and (max-height: 340px) {
+  .kg-engine.kg-engine .vocab { grid-auto-columns: minmax(80px, 1fr); height: 100px; overflow-x: auto; overflow-y: hidden; }
+  .kg-engine.kg-engine .vocab .vcard { height: 100px; min-width: 80px; }
+  .kg-engine.kg-engine .vocab .vcard .opic { max-height: none; }
+  .kg-engine.kg-engine .vocab .vcard b, .kg-engine.kg-engine .vocab .vcard span { font-size: 11px; }
+}
