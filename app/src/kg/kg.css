@@ -886,3 +886,46 @@ body.kg-playing .app.has-dock { padding-bottom: 0 !important; }
   .kg-engine.kg-engine .palette .mini { min-height: 40px; }
   .kg-engine.kg-engine .tile { min-width: 44px; min-height: 44px; }
 }
+
+/* شاشة الرسم على 568: نشيل سطر السؤال ونصغّر اللوحة عشان زر «خلصت» يفضل جوه الكارت */
+@media (orientation: landscape) and (max-height: 340px) {
+  .kg-engine.kg-engine .kg-view:has(.drawwrap) > .question { display: none; }
+  .kg-engine.kg-engine .drawwrap { max-height: 9vh; }
+  .kg-engine.kg-engine .drawwrap img, .kg-engine.kg-engine .drawwrap canvas { max-height: 9vh; }
+}
+
+@media (orientation: landscape) and (max-height: 340px) {
+  .kg-engine.kg-engine .kg-view:has(.drawwrap) .question,
+  .kg-engine.kg-engine .stage-card:has(.drawwrap) > .question { display: none !important; }
+}
+
+@media (orientation: landscape) and (max-height: 340px) {
+  .kg-engine.kg-engine .kg-view:has(.drawwrap) .question {
+    display: block !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    max-width: 100%; font-size: 12px; margin: 0 0 1px; }
+}
+
+@media (orientation: landscape) and (max-height: 340px) {
+  .kg-engine.kg-engine .drawwrap { max-height: 8vh; }
+  .kg-engine.kg-engine .drawwrap img, .kg-engine.kg-engine .drawwrap canvas { max-height: 8vh; }
+  .kg-engine.kg-engine .kg-view:has(.drawwrap) .question { margin: 0; }
+}
+
+@media (orientation: landscape) and (max-height: 340px) {
+  .kg-engine.kg-engine .stage-card { padding-bottom: 0; }
+  .kg-engine.kg-engine .gnav { margin-top: 0; padding: 0; }
+  .kg-engine.kg-engine .kg-view { gap: 0; }
+}
+
+@media (orientation: landscape) and (max-height: 340px) {
+  .kg-engine.kg-engine .stage-card { padding-top: 4px; }
+  .kg-engine.kg-engine .kg-view > .go, .kg-engine.kg-engine .stage-card > .go { margin: 0 auto; }
+}
+
+@media (orientation: landscape) and (max-height: 600px) {
+  .kg-engine.kg-engine .mini { white-space: nowrap; overflow: visible; }
+  .kg-engine.kg-engine .stage-card.start h1 { line-height: 1.4; max-height: none; }
+  .kg-engine.kg-engine .bins { gap: 4px; }
+  .kg-engine.kg-engine .bin { min-height: 40px; padding: 3px; }
+  .kg-engine.kg-engine .hintbox { font-size: 10px; line-height: 1.35; }
+}
