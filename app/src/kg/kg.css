@@ -660,3 +660,27 @@ body.kg-playing .app.has-dock { padding-bottom: 0 !important; }
   .kg-engine .kg-view:has(.storywrap) .storywrap > .round.small { grid-column: 2; grid-row: 3; align-self: start; justify-self: start; }
   .kg-engine .kg-view:has(.storywrap) > .row.center { grid-column: 2; grid-row: 4; justify-content: flex-start; margin: 0; }
 }
+
+/* ===== الموبايل بالعرض: تمارين مضغوطة عشان تبان كاملة جوه الكارت ===== */
+@media (orientation: landscape) and (max-height: 600px) {
+  .kg-engine.kg-engine .stage-card > h2, .kg-engine.kg-engine .kg-view > h2, .kg-engine.kg-engine .question {
+    font-size: clamp(13px, 2.2vw, 17px); line-height: 1.35; margin: 0 0 4px; }
+  .kg-engine.kg-engine .match { gap: 5px 8px; align-content: start; }
+  .kg-engine.kg-engine .match .col { gap: 5px; }
+  .kg-engine.kg-engine .match .ans.m { padding: 2px; min-height: 0; border-width: 2px; }
+  .kg-engine.kg-engine .match .opic { max-height: 16vh; padding: 2px; border-radius: 10px; }
+  .kg-engine.kg-engine .answers { gap: 6px; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); }
+  .kg-engine.kg-engine .answers.pics .ans { padding: 3px; }
+  .kg-engine.kg-engine .answers .ans .opic, .kg-engine.kg-engine .answers .opic { max-height: 17vh; }
+  .kg-engine.kg-engine .qimg, .kg-engine.kg-engine .stage-card .qimg { max-height: 22vh; }
+  .kg-engine.kg-engine .qimgwrap { gap: 6px; }
+  .kg-engine.kg-engine .vocab .opic { max-height: 17vh; }
+  .kg-engine.kg-engine .vocab .vcard { padding: 4px; }
+  .kg-engine.kg-engine .bin .opic { max-height: 14vh; }
+  .kg-engine.kg-engine .pool .tile .opic { max-height: 13vh; }
+  .kg-engine.kg-engine .hintbox { font-size: 11px; line-height: 1.45; padding: 4px 8px; margin: 4px 0 0; }
+  .kg-engine.kg-engine .ans { border-width: 2px; box-shadow: 0 2px 0 #eadfcb; padding: 6px; }
+  .kg-engine.kg-engine .concept .chead .spk { width: 40px; height: 40px; min-width: 40px; }
+  .kg-engine.kg-engine .concept .go { min-height: 40px; padding: 8px 24px; }
+  .kg-engine.kg-engine .storywrap > .round.small { width: 40px; height: 40px; }
+}
