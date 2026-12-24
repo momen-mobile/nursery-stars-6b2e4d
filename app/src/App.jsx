@@ -648,7 +648,7 @@ export default function App() {
                   { id: "menu", label: "المنيو", sub: "فطار وغدا وعشا وحلو", icon: "menu", color: "#3aa64b" },
                   { id: "quran", label: "القرآن", sub: "تلاوة من قناة داوود", icon: "quran", color: "#2a9d8f" },
                   { id: "know", label: "معرفة", sub: "موضوعات الحضانة", icon: "levels", color: "#8a54d6" },
-                  { id: "kg", label: "الروضة", sub: "KG1 و KG2 — عربي", icon: "levels", color: "#e0662b" },
+                  { id: "kg", label: "الحضانة", sub: "KG1 و KG2 — عربي", icon: "levels", color: "#e0662b" },
                 ].map((c) => (
                   <motion.button
                     key={c.id}

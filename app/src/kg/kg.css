@@ -201,3 +201,12 @@
   .kg-drawbody { min-height: 74vh; }
   .kg-drawwrap { max-width: min(680px, 74vh); }
 }
+
+/* landscape phone: keep the confirm button above the bottom nav */
+@media (orientation: landscape) and (max-height: 560px) {
+  .kg-stage { padding: 2px; }
+  .kg-stage .kg-art, .kg-stage .kg-emoji { max-height: 52px; }
+  .kg-grid.small .kg-card { height: 56px; }
+  .kg-screen-body { overflow-y: auto; padding-bottom: 6px; }
+  .kg-wrap { padding-bottom: 84px; }
+}

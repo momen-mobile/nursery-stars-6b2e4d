@@ -454,7 +454,7 @@ export default function KgScreen({ onExit }) {
   if (view.name === "years") {
     return (
       <div className="kg-wrap">
-        {top("الروضة")}
+        {top("الحضانة")}
         <p className="kg-lead">منهج اللغة العربية — نفس ترتيب الوحدات والدروس، وألعاب على الشاشة.</p>
         <div className="kg-years">
           {KG_YEARS.map((y) => {
