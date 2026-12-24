@@ -362,12 +362,12 @@ function DrawView({ sc, onDone }) {
           <Img src={sc.b.image} className="drawbg" />
           <canvas ref={cv} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerLeave={up} />
         </div>
+        <Img src={sc.b.image} className="drawref" />
       </div>
       <div className="palette">
         {colours.map((c) => (
           <button key={c} style={{ background: c }} className={c === col ? "on" : ""} onClick={() => { sfx.tap(); setCol(c); }} aria-label="لون" />
         ))}
-        <Img src={sc.b.image} className="drawref" />
       </div>
       <button className="mini" onClick={wipe}>امسح</button>
       <button className="go" disabled={inked < 8} onClick={() => { sfx.correct(); playUrl("/arabic/v/bravo1.m4a"); onDone(); }}>
