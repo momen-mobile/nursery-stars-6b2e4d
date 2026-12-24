@@ -877,3 +877,12 @@ body.kg-playing .app.has-dock { padding-bottom: 0 !important; }
   .kg-engine.kg-engine .drawwrap { max-height: 12vh; overflow: hidden; }
   .kg-engine.kg-engine .drawwrap img, .kg-engine.kg-engine .drawwrap canvas { max-height: 12vh; }
 }
+
+/* أزرار الألوان 40×40 في كل اللاندسكيب مش بس 568 */
+@media (orientation: landscape) and (max-height: 600px) {
+  .kg-engine.kg-engine .palette > button { width: 40px; height: 40px; min-width: 40px; border-radius: 50%;
+    border: 3px solid #fff; box-shadow: 0 2px 0 rgba(0,0,0,.2); flex: 0 0 auto; }
+  .kg-engine.kg-engine .palette > button.on { border-color: #2B2118; transform: scale(1.08); }
+  .kg-engine.kg-engine .palette .mini { min-height: 40px; }
+  .kg-engine.kg-engine .tile { min-width: 44px; min-height: 44px; }
+}
