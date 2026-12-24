@@ -98,6 +98,7 @@ function Cell({ v, className = "" }) {
 function StoryView({ sc, base, onDone, has, onStep }) {
   const scenes = sc.b.scenes || [];
   const [i, setI] = useState(0);
+  const [zoom, setZoom] = useState(false);
   const cur = scenes[i] || { img: "", text: "" };
   const play = (k = i) => {
     const nm = "S" + (k + 1);
@@ -110,10 +111,16 @@ function StoryView({ sc, base, onDone, has, onStep }) {
     <div className="kg-view">
       <h2>{sc.b.heading} <span className="where story-where">{ar(i + 1)} من {ar(scenes.length)}</span></h2>
       <div className="storywrap">
-        <div className="stage"><Img src={cur.img} /></div>
+        <div className="stage" onClick={() => cur.img && setZoom(true)}><Img src={cur.img} /></div>
         <p className="text">{cur.text}</p>
         <button className="round small" onClick={() => play()} aria-label="اسمع">🔊</button>
       </div>
+      {zoom && cur.img && (
+        <button className="kg-zoom" onClick={() => setZoom(false)} aria-label="اقفل">
+          <img className="kg-zoom-img" src={mirror(cur.img)} alt=""
+            style={{ maxWidth: "94vw", maxHeight: "92vh", width: "auto", height: "auto", objectFit: "contain", borderRadius: "12px" }} />
+        </button>
+      )}
       <div className="row center">
         <button className="nbtn" disabled={i === 0} onClick={() => { sfx.tap(); setI(i - 1); play(i - 1); }}>→ اللي فات</button>
         {i < scenes.length - 1
