@@ -1016,3 +1016,55 @@ body.kg-playing .app.has-dock { padding-bottom: 0 !important; }
   .kg-engine.kg-engine .pool .tile { padding: 2px 8px; font-size: 12px; }
   .kg-engine.kg-engine .hintbox { font-size: 9px; line-height: 1.15; padding: 1px 5px; max-height: 26px; overflow: hidden; }
 }
+
+@media (orientation: landscape) and (max-height: 420px) {
+  .kg-engine.kg-engine .match .opic { max-height: 11vh; }
+  .kg-engine.kg-engine .match .ans.m { border-width: 1px; }
+  .kg-engine.kg-engine .match { gap: 2px 6px; }
+  .kg-engine.kg-engine .hintbox { max-height: 20px; overflow: hidden; }
+}
+
+@media (orientation: landscape) and (max-height: 420px) {
+  .kg-engine.kg-engine .hintbox { max-height: none; font-size: 9px; line-height: 1.1; }
+  .kg-engine.kg-engine .stage-card { padding-top: 2px; padding-bottom: 2px; }
+  .kg-engine.kg-engine .bin .opic { max-height: 10vh; }
+  .kg-engine.kg-engine .bin b { font-size: 11px; }
+  .kg-engine.kg-engine .cards.pics { width: 100%; max-width: 100%; }
+}
+
+/* اللاندسكيب: مساحة الرسم فاضية — الصورة المرجعية بره الكانفس في عمود صغير */
+@media (orientation: landscape) and (max-height: 600px) {
+  .kg-engine.kg-engine .kg-view:has(.drawwrap) > .drawmain {
+    grid-column: 1; grid-row: 2; display: flex; gap: 6px; min-height: 0; align-items: stretch; }
+  .kg-engine.kg-engine .kg-view:has(.drawwrap) > .drawmain > .drawwrap {
+    flex: 1 1 auto; min-width: 0; margin: 0; max-height: none; height: auto; }
+  .kg-engine.kg-engine .kg-view:has(.drawwrap) > .drawmain > .drawref {
+    display: block; flex: 0 0 46px; width: 46px; height: auto; max-height: 100%;
+    object-fit: contain; align-self: center; border-radius: 10px; background: #fff; }
+  .kg-engine.kg-engine .kg-view:has(.drawwrap) .drawwrap .drawbg { display: none !important; }
+}
+.kg-engine .drawref { display: none; }
+
+@media (orientation: landscape) and (max-height: 600px) {
+  .kg-engine.kg-engine .kg-view:has(.drawwrap) > .drawmain > .drawwrap { height: 100%; }
+  .kg-engine.kg-engine .kg-view:has(.drawwrap) > .drawmain > .drawwrap canvas { max-height: none; height: 100%; width: 100%; }
+}
+
+@media (orientation: landscape) and (max-height: 340px) {
+  .kg-engine.kg-engine .kg-view:has(.drawwrap) > .drawmain { min-height: 94px; }
+  .kg-engine.kg-engine .kg-view:has(.drawwrap) > .drawmain > .drawwrap { min-height: 94px; }
+  .kg-engine.kg-engine .kg-view:has(.drawwrap) > .drawmain > .drawref { flex: 0 0 40px; width: 40px; }
+}
+
+@media (orientation: landscape) and (max-height: 600px) {
+  .kg-engine.kg-engine .kg-view:has(.drawwrap) > .palette .drawref {
+    display: block; width: 40px; height: auto; max-height: 40px; object-fit: contain;
+    border-radius: 8px; background: #fff; margin-top: 2px; }
+  .kg-engine.kg-engine .kg-view:has(.drawwrap) > .drawmain > .drawwrap {
+    border: 2px dashed #d9d2c4; border-radius: 14px; background: #fff; }
+}
+
+@media (orientation: landscape) and (max-height: 600px) {
+  .kg-engine.kg-engine .kg-view:has(.drawwrap) > .palette .drawref { max-height: 34px; margin-top: 0; }
+  .kg-engine.kg-engine .kg-view:has(.drawwrap) > .palette { gap: 4px; }
+}
