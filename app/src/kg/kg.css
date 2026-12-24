@@ -1135,5 +1135,7 @@ body.kg-playing .app.has-dock { padding-bottom: 0 !important; }
 
 /* landscape round 4: give the cards row room by trimming the question image when cards are present */
 @media (orientation: landscape) {
-  .kg-engine.kg-engine .kg-view:has(.cards.pics) > .qimgwrap > .qimg { height: min(72px, 22vh) !important; width: auto !important; max-width: 100% !important; object-fit: contain !important; }
+  .kg-engine.kg-engine .kg-view:has(.cards.pics) > .qimgwrap > .qimg { height: min(70px, 21vh) !important; width: auto !important; max-width: 100% !important; object-fit: contain !important; }
+  .kg-engine.kg-engine .kg-view:has(.cards.pics) .cards.pics > * { max-height: 84px !important; }
+  .kg-engine.kg-engine .kg-view:has(.cards.pics) .cards.pics > * > img { max-height: 52px !important; object-fit: contain !important; }
 }
