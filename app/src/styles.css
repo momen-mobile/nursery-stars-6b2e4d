@@ -2086,3 +2086,32 @@ body {
   .media-card, .media-card .media-desc { max-height: none; }
   .media-grid { align-items: start; }
 }
+
+/* ===== البار السفلى: الليبلات مش بتتقصّ رأسيًا (ارتفاع كافى + line-height) ===== */
+@media (orientation: landscape) and (max-height: 600px) {
+  .bottom-nav {
+    padding: 5px 4px 6px;
+    overflow: visible;
+    align-items: stretch;
+  }
+  .bnav-btn {
+    min-height: 52px;
+    padding: 3px 1px 5px;
+    gap: 2px;
+    justify-content: flex-start;
+  }
+  .bnav-icon, .bnav-icon svg { width: 20px; height: 20px; }
+  .bnav-label {
+    font-size: 10.5px;
+    line-height: 1.35;
+    max-width: 100%;
+    overflow: visible;
+    text-overflow: clip;
+    padding-bottom: 1px;
+  }
+  .app.has-dock .screen {
+    padding-bottom: calc(76px + var(--safe-bottom));
+    scroll-padding-bottom: calc(76px + var(--safe-bottom));
+  }
+  .plate-tray, .app.has-dock .plate-tray { bottom: calc(70px + var(--safe-bottom)); }
+}
