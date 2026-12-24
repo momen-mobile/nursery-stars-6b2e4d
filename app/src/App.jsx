@@ -8,6 +8,7 @@ import { KnowledgeScreen } from "./knowledge.jsx";
 import HandsScreen from "./hands.jsx";
 import GamesTab from "./GamesTab.jsx";
 import MediaTab from "./MediaTab.jsx";
+import KgScreen from "./kg/KgScreen.jsx";
 import { NavIcon } from "./NavIcons.jsx";
 import Ill, { VisualModeContext } from "./Ill.jsx";
 import ParentModal from "./ParentModal.jsx";
@@ -647,6 +648,7 @@ export default function App() {
                   { id: "menu", label: "المنيو", sub: "فطار وغدا وعشا وحلو", icon: "menu", color: "#3aa64b" },
                   { id: "quran", label: "القرآن", sub: "تلاوة من قناة داوود", icon: "quran", color: "#2a9d8f" },
                   { id: "know", label: "معرفة", sub: "موضوعات الحضانة", icon: "levels", color: "#8a54d6" },
+                  { id: "kg", label: "الروضة", sub: "KG1 و KG2 — عربي", icon: "levels", color: "#e0662b" },
                 ].map((c) => (
                   <motion.button
                     key={c.id}
@@ -658,6 +660,7 @@ export default function App() {
                       unlockAudio();
                       if (c.id === "know") setScreen("know");
                       else if (c.id === "hands") setScreen("hands");
+                      else if (c.id === "kg") setScreen("kg");
                       else navigateDock(c.id);
                     }}
                   >
@@ -673,6 +676,7 @@ export default function App() {
           {screen === "know" && (
             <KnowledgeScreen key="know" onExit={() => setScreen("home")} />
           )}
+          {screen === "kg" && <KgScreen key="kg" onExit={() => setScreen("home")} />}
           {screen === "hands" && (
             <HandsScreen key="hands" onExit={() => setScreen("home")} />
           )}
