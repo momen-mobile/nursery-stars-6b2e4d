@@ -1140,9 +1140,9 @@ body.kg-playing .app.has-dock { padding-bottom: 0 !important; }
   .kg-engine.kg-engine .kg-view:has(.cards.pics) .cards.pics > * > img { max-height: 52px !important; object-fit: contain !important; }
 }
 
-/* landscape round 5: hintbox must sit inside the card — let the view shrink, not the card overflow */
+/* landscape round 5: hintbox must sit inside the card — the view column gives up the space */
 @media (orientation: landscape) {
-  .kg-engine.kg-engine .stage-card:has(.hintbox) { display: flex !important; flex-direction: column; }
-  .kg-engine.kg-engine .stage-card:has(.hintbox) > .kg-view { flex: 1 1 auto !important; min-height: 0 !important; }
-  .kg-engine.kg-engine .stage-card:has(.hintbox) > .hintbox { flex: 0 0 auto !important; margin-bottom: 2px !important; }
+  .kg-engine.kg-engine .kg-view:has(.hintbox) { display: flex !important; flex-direction: column !important; overflow: hidden; }
+  .kg-engine.kg-engine .kg-view:has(.hintbox) > .hintbox { flex: 0 0 auto !important; margin-bottom: 0 !important; }
+  .kg-engine.kg-engine .kg-view:has(.hintbox) > *:not(.hintbox) { flex: 0 1 auto; min-height: 0; }
 }
