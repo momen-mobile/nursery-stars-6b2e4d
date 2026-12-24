@@ -12,6 +12,16 @@ const AR = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
 const ar = (n) => String(n).split("").map((c) => (AR[+c] === undefined ? c : AR[+c])).join("");
 const shuffle = (a) => a.map((v) => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map((x) => x[1]);
 
+/* كل مسار من مسارات المحتوى بيتحسب على أساس مكان التطبيق نفسه،
+   لأن الموقع بيتقدّم من تحت مسار (…/nursery-stars-6b2e4d/) مش من جذر الدومين. */
+const mirror = (p) => {
+  if (!p) return p;
+  const s = String(p);
+  if (/^(https?:|data:|blob:)/i.test(s)) return s;
+  try { return new URL(s.replace(/^\/+/, ""), document.baseURI).href; } catch { return s; }
+};
+const isImg = (v) => typeof v === "string" && /\.(jpe?g|png|webp|svg|gif|avif)$/i.test(v);
+
 const YEARS = [
   { id: "kg1", label: "KG1", sub: "حضانة ١", units: [
     { path: "/kg1", id: "u1", title: "الوحدة الأولى: التهيئة", color: "#e0662b" },
@@ -36,11 +46,12 @@ const PER_ITEM = ["mcq", "order", "open", "rate"];
 
 const CACHE = new Map();
 async function getJSON(url) {
-  if (CACHE.has(url)) return CACHE.get(url);
-  const r = await fetch(url, { cache: "force-cache" });
-  if (!r.ok) throw new Error("HTTP " + r.status + " " + url);
+  const full = mirror(url);
+  if (CACHE.has(full)) return CACHE.get(full);
+  const r = await fetch(full, { cache: "force-cache" });
+  if (!r.ok) throw new Error("HTTP " + r.status + " " + full);
   const j = await r.json();
-  CACHE.set(url, j);
+  CACHE.set(full, j);
   return j;
 }
 
@@ -49,13 +60,13 @@ function playUrl(url, fallback) {
   if (!url) { if (fallback) speak(fallback); return; }
   try {
     if (!AUD) AUD = new Audio();
-    AUD.pause(); AUD.src = url; AUD.currentTime = 0;
+    AUD.pause(); AUD.src = mirror(url); AUD.currentTime = 0;
     const pr = AUD.play();
     if (pr && pr.catch) pr.catch(() => { if (fallback) speak(fallback); });
   } catch { if (fallback) speak(fallback); }
 }
 
-/* شاشة واحدة لكل عنصر في الأنواع اللي فيها أسئلة، وشاشة لكل بلوك في الباقي */
+/* شاشة لكل عنصر في الأنواع اللي فيها أسئلة، وشاشة لكل بلوك في الباقي */
 function screensOf(lesson) {
   const out = [];
   (lesson.blocks || []).forEach((b) => {
@@ -72,7 +83,14 @@ function Img({ src, className = "", alt = "" }) {
   const [bad, setBad] = useState(false);
   if (!src) return null;
   if (bad) return <span className={"kg-photo ph " + className} aria-label={alt}>🖼</span>;
-  return <img className={"kg-photo " + className} src={src} alt={alt} loading="lazy" draggable="false" onError={() => setBad(true)} />;
+  return <img className={"kg-photo " + className} src={mirror(src)} alt={alt} loading="lazy" draggable="false" onError={() => setBad(true)} />;
+}
+
+/* الخانة: صورة من المحتوى، أو نص (حرف/مقطع) لما المحتوى نص */
+function Cell({ v, className = "" }) {
+  if (v === undefined || v === null || v === "") return null;
+  if (isImg(v)) return <Img src={v} className={className} />;
+  return <span className={"kg-celltext " + className}>{v}</span>;
 }
 
 /* ---------- قصة ---------- */
@@ -115,7 +133,7 @@ function VocabView({ sc, base, onDone }) {
         {items.map((it, i) => (
           <button key={i} className={"kg-card img" + (seen[i] ? " on" : "")}
             onClick={() => { sfx.tap(); setSeen((p) => ({ ...p, [i]: true })); playUrl(`${base}${sc.b.id}-${i + 1}.m4a`, it.word); }}>
-            <Img src={it.img} />
+            <Cell v={it.img} />
             {it.word && <span className="kg-word">{it.word}</span>}
           </button>
         ))}
@@ -128,7 +146,7 @@ function VocabView({ sc, base, onDone }) {
 }
 
 /* ---------- اختيار من متعدد ---------- */
-function ChoiceView({ sc, base, onDone }) {
+function ChoiceView({ sc, onDone }) {
   const it = sc.it || {};
   const [picked, setPicked] = useState(null);
   const tap = (o) => {
@@ -136,14 +154,15 @@ function ChoiceView({ sc, base, onDone }) {
     if (o === it.answer) { sfx.correct(); setPicked(o); setTimeout(onDone, 800); }
     else { sfx.wrong(); playUrl("/arabic/v/retry.m4a"); setPicked(o); setTimeout(() => setPicked(null), 700); }
   };
+  const opts = it.options || [];
   return (
     <div className="kg-screen-body">
       <p className="kg-ask">{it.prompt || sc.b.heading}</p>
-      {it.img && <div className="kg-stage"><Img src={it.img} className="q" /></div>}
-      <div className={"kg-options " + ((it.options || []).length > 2 ? "cols-3" : "cols-2")}>
-        {(it.options || []).map((o) => (
+      {it.img && <div className="kg-stage"><Cell v={it.img} className="q" /></div>}
+      <div className={"kg-options " + (opts.length > 2 ? "cols-3" : "cols-2")}>
+        {opts.map((o) => (
           <button key={o} className={"kg-opt img" + (picked === o ? (o === it.answer ? " right" : " wrong") : "")} onClick={() => tap(o)}>
-            <Img src={o} />
+            <Cell v={o} />
           </button>
         ))}
       </div>
@@ -169,7 +188,7 @@ function MultiView({ sc, onDone }) {
         {items.map((it, i) => (
           <button key={i} className={"kg-card img" + (on[i] ? " on" : "") + (res === "no" && it.ok ? " hint" : "")}
             onClick={() => { sfx.tap(); setOn((p) => ({ ...p, [i]: !p[i] })); }}>
-            <Img src={it.img} />
+            <Cell v={it.img} />
           </button>
         ))}
       </div>
@@ -182,7 +201,7 @@ function MultiView({ sc, onDone }) {
 /* ---------- توصيل ---------- */
 function MatchView({ sc, onDone }) {
   const pairs = sc.b.pairs || [];
-  const right = useMemo(() => shuffle(pairs.map((p, i) => ({ src: p[1], i }))), [sc.b.id]);
+  const right = useMemo(() => shuffle(pairs.map((p, i) => ({ v: p[1], i }))), [sc.b.id]);
   const [sel, setSel] = useState(null);
   const [done, setDone] = useState([]);
   const [wrong, setWrong] = useState(null);
@@ -203,7 +222,7 @@ function MatchView({ sc, onDone }) {
             <button key={i} className={"kg-opt img" + (sel === i ? " sel" : "") + (done.includes(i) ? " right" : "")}
               style={done.includes(i) ? { background: hues[done.indexOf(i) % hues.length] } : null}
               onClick={() => { sfx.tap(); setSel(i); }}>
-              <Img src={p[0]} />
+              <Cell v={p[0]} />
             </button>
           ))}
         </div>
@@ -212,7 +231,7 @@ function MatchView({ sc, onDone }) {
             <button key={r.i} className={"kg-opt img" + (done.includes(r.i) ? " right" : "") + (wrong === r.i ? " wrong" : "")}
               style={done.includes(r.i) ? { background: hues[done.indexOf(r.i) % hues.length] } : null}
               onClick={() => tapR(r.i)}>
-              <Img src={r.src} />
+              <Cell v={r.v} />
             </button>
           ))}
         </div>
@@ -246,15 +265,15 @@ function SortView({ sc, onDone }) {
       <div className="kg-pool">
         {pool.map((it) => (
           <button key={it.i} className={"kg-card img tiny" + (sel === it.i ? " sel" : "")} onClick={() => { sfx.tap(); setSel(it.i); }}>
-            <Img src={it.text} />
+            <Cell v={it.text || it.img} />
           </button>
         ))}
       </div>
       <div className="kg-bins">
         {bins.map((b) => (
           <button key={b} className={"kg-bin" + (sel !== null ? " ready" : "")} onClick={() => put(b)}>
-            <Img src={b} className="binbg" />
-            <span className="kg-bin-in">{(inBin[b] || []).map((x, k) => <Img key={k} src={x.text} className="inchip" />)}</span>
+            {isImg(b) ? <Img src={b} className="binbg" /> : <b className="kg-bin-name">{b}</b>}
+            <span className="kg-bin-in">{(inBin[b] || []).map((x, k) => <Cell key={k} v={x.text || x.img} className="inchip" />)}</span>
           </button>
         ))}
       </div>
@@ -265,7 +284,7 @@ function SortView({ sc, onDone }) {
 /* ---------- ترتيب ---------- */
 function OrderView({ sc, onDone }) {
   const parts = (sc.it && sc.it.parts) || [];
-  const [pool, setPool] = useState(() => shuffle(parts.map((p, i) => ({ src: p, i }))));
+  const [pool, setPool] = useState(() => shuffle(parts.map((p, i) => ({ v: p, i }))));
   const [slots, setSlots] = useState([]);
   const tap = (it) => {
     if (it.i === slots.length) {
@@ -281,14 +300,14 @@ function OrderView({ sc, onDone }) {
       <div className="kg-slots">
         {parts.map((_, i) => (
           <div key={i} className={"kg-slot" + (slots[i] ? " full" : "")}>
-            {slots[i] ? <Img src={slots[i].src} /> : <span className="kg-num">{ar(i + 1)}</span>}
+            {slots[i] ? <Cell v={slots[i].v} /> : <span className="kg-num">{ar(i + 1)}</span>}
           </div>
         ))}
       </div>
       <div className="kg-pool">
         {pool.map((it) => (
           <button key={it.i} className="kg-card img tiny" onClick={() => tap(it)}>
-            <Img src={it.src} />
+            <Cell v={it.v} />
           </button>
         ))}
       </div>
@@ -349,6 +368,7 @@ function DrawView({ sc, onDone }) {
 function OpenView({ sc, base, onDone }) {
   const it = sc.it || {};
   const [txt, setTxt] = useState("");
+  const qAudio = `${base}${sc.b.id}-${sc.i + 1}.m4a`;
   return (
     <div className="kg-screen-body">
       <p className="kg-ask">{it.prompt || sc.b.heading}</p>
@@ -357,12 +377,12 @@ function OpenView({ sc, base, onDone }) {
       {(it.ideas || []).length > 0 && (
         <div className="kg-ideas">
           {it.ideas.map((idea, k) => (
-            <button key={k} className="kg-idea" onClick={() => playUrl(`${base}${sc.b.id}-${sc.i + 1}.m4a`, idea)}>{idea}</button>
+            <button key={k} className="kg-idea" onClick={() => playUrl(qAudio, idea)}>{idea}</button>
           ))}
         </div>
       )}
       <div className="kg-row">
-        <button className="kg-btn ghost" onClick={() => playUrl(`${base}${sc.b.id}-${sc.i + 1}.m4a`, it.prompt || sc.b.heading)}>🔊 اسمع السؤال</button>
+        <button className="kg-btn ghost" onClick={() => playUrl(qAudio, it.prompt || sc.b.heading)}>🔊 اسمع السؤال</button>
         <button className="kg-btn go" onClick={() => { sfx.tap(); onDone(); }}>
           {txt.trim().length > 3 ? "تمام ✓" : "قلت إجابتي ✓"}
         </button>
@@ -381,6 +401,7 @@ function Player({ lesson, unitPath, onExit, onFinish }) {
   const [solved, setSolved] = useState({});
   const sc = screens[i];
   const got = screens.filter((s, k) => SCORED.includes(s.b.type) && solved[k]).length;
+  const lastUrl = useRef("");
   const done = () => {
     if (solved[i]) return;
     const sv = { ...solved, [i]: true };
@@ -392,14 +413,17 @@ function Player({ lesson, unitPath, onExit, onFinish }) {
   };
   useEffect(() => {
     if (!sc) return;
-    playUrl(`${base}${sc.b.id}${PER_ITEM.includes(sc.b.type) && (sc.b.items || []).length > 1 ? "-" + (sc.i + 1) : ""}.m4a`, sc.b.concept);
+    lastUrl.current = `${base}${sc.b.id}${PER_ITEM.includes(sc.b.type) && (sc.b.items || []).length > 1 ? "-" + (sc.i + 1) : ""}.m4a`;
+    playUrl(lastUrl.current, sc.b.concept);
   }, [i]);
+  const replay = () => { sfx.tap(); playUrl(lastUrl.current, sc.b.concept); };
   const V = { story: StoryView, vocab: VocabView, mcq: ChoiceView, multi: MultiView, match: MatchView, sort: SortView, order: OrderView, draw: DrawView, open: OpenView, rate: OpenView }[sc.b.type] || OpenView;
   return (
     <div className="kg-player">
       <div className="kg-pbar"><i style={{ width: ((i + (solved[i] ? 1 : 0)) / screens.length) * 100 + "%" }} /></div>
       <div className="kg-pmeta">
         <button className="kg-mini" onClick={onExit}>→ الدروس</button>
+        <button className="kg-mini" onClick={replay} aria-label="اسمع تاني">🔊</button>
         <span className="kg-type">{KIND[sc.b.type] || sc.b.type}</span>
         {total > 0 && <span className="kg-stars"><i>⭐</i><span>{ar(got)} من {ar(total)}</span></span>}
       </div>

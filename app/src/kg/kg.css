@@ -251,3 +251,9 @@
 .kg-lesson-body b { font-size: 15px; line-height: 1.45; white-space: normal; overflow-wrap: anywhere; }
 .kg-photo.ph.thumb { width: 48px; min-width: 48px; max-width: 48px; height: 48px; min-height: 0; flex: none; font-size: 18px; }
 .kg-photo.ph { max-width: 100%; }
+
+/* خانات نصية (حروف/مقاطع) جوه كروت الصور */
+.kg-celltext { font-size: 26px; font-weight: 900; color: #2b2118; line-height: 1.2; text-align: center; }
+.kg-card .kg-celltext, .kg-opt .kg-celltext { font-size: 24px; }
+.kg-slot .kg-celltext { font-size: 20px; }
+.kg-bin-name { display: block; font-weight: 800; color: #2b2118; position: relative; z-index: 1; }
