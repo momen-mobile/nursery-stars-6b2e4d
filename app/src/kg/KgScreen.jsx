@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { speak, sfx, unlockAudio } from "../audio.js";
 import { NavIcon } from "../NavIcons.jsx";
 import "./kg.css";
+import "./theirs.css";
 
 /* ---------- الأساسيات ---------- */
 const STORE = "tamim-kg-v2";
@@ -82,8 +83,8 @@ function screensOf(lesson) {
 function Img({ src, className = "", alt = "" }) {
   const [bad, setBad] = useState(false);
   if (!src) return null;
-  if (bad) return <span className={"kg-photo ph " + className} aria-label={alt}>🖼</span>;
-  return <img className={"kg-photo " + className} src={mirror(src)} alt={alt} loading="lazy" draggable="false" onError={() => setBad(true)} />;
+  if (bad) return <span className={"opic ph " + className} aria-label={alt}>🖼</span>;
+  return <img className={"opic " + className} src={mirror(src)} alt={alt} loading="lazy" draggable="false" onError={() => setBad(true)} />;
 }
 
 /* الخانة: صورة من المحتوى، أو نص (حرف/مقطع) لما المحتوى نص */
@@ -105,21 +106,19 @@ function StoryView({ sc, base, onDone, has }) {
   };
   useEffect(() => { play(0); }, [sc.b.id]);
   return (
-    <div className="kg-screen-body">
-      <h3 className="kg-h3">{sc.b.heading}</h3>
-      <div className="kg-story">
-        <Img src={cur.img} className="big" />
-        <p className="kg-text">{cur.text}</p>
-        <button className="kg-audio" onClick={() => play()}>
-          <NavIcon name="speaker" size={20} /> اسمع
-        </button>
+    <div className="kg-view">
+      <h2>{sc.b.heading}</h2>
+      <div className="storywrap">
+        <div className="stage"><Img src={cur.img} /></div>
+        <p className="text">{cur.text}</p>
+        <button className="round small" onClick={() => play()} aria-label="اسمع">🔊</button>
       </div>
-      <div className="kg-row">
-        <button className="kg-btn ghost" disabled={i === 0} onClick={() => { sfx.tap(); setI(i - 1); play(i - 1); }}>→ اللي فات</button>
-        <span className="kg-count">{ar(i + 1)} من {ar(scenes.length)}</span>
+      <div className="row center">
+        <button className="nbtn" disabled={i === 0} onClick={() => { sfx.tap(); setI(i - 1); play(i - 1); }}>→ اللي فات</button>
+        <span className="where">{ar(i + 1)} من {ar(scenes.length)}</span>
         {i < scenes.length - 1
-          ? <button className="kg-btn" onClick={() => { sfx.tap(); setI(i + 1); play(i + 1); }}>اللي بعده ←</button>
-          : <button className="kg-btn go" onClick={() => { sfx.tap(); onDone(); }}>خلصت ✓</button>}
+          ? <button className="nbtn" onClick={() => { sfx.tap(); setI(i + 1); play(i + 1); }}>اللي بعده ←</button>
+          : <button className="go" onClick={() => { sfx.tap(); onDone(); }}>خلصت ✓</button>}
       </div>
     </div>
   );
@@ -131,18 +130,18 @@ function VocabView({ sc, base, onDone, has }) {
   const items = sc.b.items || [];
   const all = items.every((_, i) => seen[i]);
   return (
-    <div className="kg-screen-body">
-      <p className="kg-ask">{sc.b.heading}</p>
-      <div className="kg-grid">
+    <div className="kg-view">
+      <p className="question">{sc.b.heading}</p>
+      <div className="vocab">
         {items.map((it, i) => (
-          <button key={i} className={"kg-card img" + (seen[i] ? " on" : "")}
+          <button key={i} className={"vcard" + (seen[i] ? " open" : "")}
             onClick={() => { sfx.tap(); setSeen((p) => ({ ...p, [i]: true })); const nm = `${sc.b.id}-${i + 1}`; if (!has || has(nm)) playUrl(`${base}${nm}.m4a`, it.word); }}>
             <Cell v={it.img} />
-            {it.word && <span className="kg-word">{it.word}</span>}
+            {it.word && <b>{it.word}</b>}
           </button>
         ))}
       </div>
-      <button className="kg-btn go" disabled={!all} onClick={() => { sfx.tap(); onDone(); }}>
+      <button className="go" disabled={!all} onClick={() => { sfx.tap(); onDone(); }}>
         {all ? "يلا نكمل ✓" : (sc.b.tapText || "دوس على كل صورة الأول")}
       </button>
     </div>
@@ -160,12 +159,12 @@ function ChoiceView({ sc, onDone }) {
   };
   const opts = it.options || [];
   return (
-    <div className="kg-screen-body">
-      <p className="kg-ask">{it.prompt || sc.b.heading}</p>
-      {it.img && <div className="kg-stage"><Cell v={it.img} className="q" /></div>}
-      <div className={"kg-options " + (opts.length > 2 ? "cols-3" : "cols-2")}>
+    <div className="kg-view">
+      <p className="question">{it.prompt || sc.b.heading}</p>
+      {it.img && <div className="qimgwrap"><Cell v={it.img} className="qimg" /></div>}
+      <div className="answers">
         {opts.map((o) => (
-          <button key={o} className={"kg-opt img" + (picked === o ? (o === it.answer ? " right" : " wrong") : "")} onClick={() => tap(o)}>
+          <button key={o} className={"ans" + (picked === o ? (o === it.answer ? " right" : " wrong") : "")} onClick={() => tap(o)}>
             <Cell v={o} />
           </button>
         ))}
@@ -185,19 +184,19 @@ function MultiView({ sc, onDone }) {
     else { sfx.wrong(); playUrl("/arabic/v/retry.m4a"); setRes("no"); }
   };
   return (
-    <div className="kg-screen-body">
-      <p className="kg-ask">{sc.b.heading}</p>
-      {sc.b.image && <div className="kg-stage"><Img src={sc.b.image} className="scene" /></div>}
-      <div className="kg-grid small">
+    <div className="kg-view">
+      <p className="question">{sc.b.heading}</p>
+      {sc.b.image && <div className="qimgwrap"><Img src={sc.b.image} className="qimg" /></div>}
+      <div className="cards pics">
         {items.map((it, i) => (
-          <button key={i} className={"kg-card img" + (on[i] ? " on" : "") + (res === "no" && it.ok ? " hint" : "")}
+          <button key={i} className={"card" + (on[i] ? " green" : "") + (res === "no" && it.ok ? " reveal" : "")}
             onClick={() => { sfx.tap(); setOn((p) => ({ ...p, [i]: !p[i] })); }}>
             <Cell v={it.img} />
           </button>
         ))}
       </div>
-      <button className="kg-btn go" onClick={check}>تأكّد ✓</button>
-      {res === "no" && <p className="kg-hint">{sc.b.hint || "بص على اللي بإطار أصفر وجرّب تاني."}</p>}
+      <button className="go" onClick={check}>تأكّد ✓</button>
+      {res === "no" && <p className="hintbox">{sc.b.hint || "بص على اللي بإطار أصفر وجرّب تاني."}</p>}
     </div>
   );
 }
@@ -218,21 +217,21 @@ function MatchView({ sc, onDone }) {
   };
   const hues = ["#ffe08a", "#bde6ff", "#c8ebc1", "#f9c9e0", "#e2d4ff"];
   return (
-    <div className="kg-screen-body">
-      <p className="kg-ask">{sc.b.heading}</p>
-      <div className="kg-match">
-        <div className="kg-col">
+    <div className="kg-view">
+      <p className="question">{sc.b.heading}</p>
+      <div className="match">
+        <div className="col">
           {pairs.map((p, i) => (
-            <button key={i} className={"kg-opt img" + (sel === i ? " sel" : "") + (done.includes(i) ? " right" : "")}
+            <button key={i} className={"ans m" + (sel === i ? " sel" : "") + (done.includes(i) ? " right" : "")}
               style={done.includes(i) ? { background: hues[done.indexOf(i) % hues.length] } : null}
               onClick={() => { sfx.tap(); setSel(i); }}>
               <Cell v={p[0]} />
             </button>
           ))}
         </div>
-        <div className="kg-col">
+        <div className="col">
           {right.map((r) => (
-            <button key={r.i} className={"kg-opt img" + (done.includes(r.i) ? " right" : "") + (wrong === r.i ? " wrong" : "")}
+            <button key={r.i} className={"ans m" + (done.includes(r.i) ? " right" : "") + (wrong === r.i ? " wrong" : "")}
               style={done.includes(r.i) ? { background: hues[done.indexOf(r.i) % hues.length] } : null}
               onClick={() => tapR(r.i)}>
               <Cell v={r.v} />
@@ -240,7 +239,7 @@ function MatchView({ sc, onDone }) {
           ))}
         </div>
       </div>
-      <p className="kg-hint">{sc.b.hint || "دوس على صورة من الشمال، وبعدين على اللي يطابقها من اليمين."}</p>
+      <p className="hintbox">{sc.b.hint || "دوس على صورة من الشمال، وبعدين على اللي يطابقها من اليمين."}</p>
     </div>
   );
 }
@@ -264,20 +263,20 @@ function SortView({ sc, onDone }) {
     } else { sfx.wrong(); }
   };
   return (
-    <div className="kg-screen-body">
-      <p className="kg-ask">{sc.b.heading}</p>
-      <div className="kg-pool">
+    <div className="kg-view">
+      <p className="question">{sc.b.heading}</p>
+      <div className="pool">
         {pool.map((it) => (
-          <button key={it.i} className={"kg-card img tiny" + (sel === it.i ? " sel" : "")} onClick={() => { sfx.tap(); setSel(it.i); }}>
+          <button key={it.i} className={"tile" + (sel === it.i ? " sel" : "")} onClick={() => { sfx.tap(); setSel(it.i); }}>
             <Cell v={it.text || it.img} />
           </button>
         ))}
       </div>
-      <div className="kg-bins">
+      <div className="bins">
         {bins.map((b) => (
-          <button key={b} className={"kg-bin" + (sel !== null ? " ready" : "")} onClick={() => put(b)}>
-            {isImg(b) ? <Img src={b} className="binbg" /> : <b className="kg-bin-name">{b}</b>}
-            <span className="kg-bin-in">{(inBin[b] || []).map((x, k) => <Cell key={k} v={x.text || x.img} className="inchip" />)}</span>
+          <button key={b} className={"bin" + (sel !== null ? " ready" : "")} onClick={() => put(b)}>
+            {isImg(b) ? <Img src={b} className="binbg" /> : <b>{b}</b>}
+            <span className="in">{(inBin[b] || []).map((x, k) => <Cell key={k} v={x.text || x.img} className="inchip" />)}</span>
           </button>
         ))}
       </div>
@@ -299,18 +298,18 @@ function OrderView({ sc, onDone }) {
     } else { sfx.wrong(); }
   };
   return (
-    <div className="kg-screen-body">
-      <p className="kg-ask">{(sc.it && sc.it.prompt) || sc.b.heading}</p>
-      <div className="kg-slots">
+    <div className="kg-view">
+      <p className="question">{(sc.it && sc.it.prompt) || sc.b.heading}</p>
+      <div className="slots">
         {parts.map((_, i) => (
-          <div key={i} className={"kg-slot" + (slots[i] ? " full" : "")}>
-            {slots[i] ? <Cell v={slots[i].v} /> : <span className="kg-num">{ar(i + 1)}</span>}
+          <div key={i} className={"slot" + (slots[i] ? " full" : "")}>
+            {slots[i] ? <Cell v={slots[i].v} /> : <span className="where">{ar(i + 1)}</span>}
           </div>
         ))}
       </div>
-      <div className="kg-pool">
+      <div className="pool">
         {pool.map((it) => (
-          <button key={it.i} className="kg-card img tiny" onClick={() => tap(it)}>
+          <button key={it.i} className="tile" onClick={() => tap(it)}>
             <Cell v={it.v} />
           </button>
         ))}
@@ -349,19 +348,19 @@ function DrawView({ sc, onDone }) {
   const wipe = () => { const c = cv.current; c.getContext("2d").clearRect(0, 0, c.width, c.height); setInked(0); };
   const colours = ["#e53935", "#1e88e5", "#43a047", "#fb8c00", "#8e24aa", "#2b2118"];
   return (
-    <div className="kg-screen-body kg-drawbody">
-      <p className="kg-ask">{sc.b.heading}</p>
-      <div className="kg-drawwrap">
+    <div className="kg-view">
+      <p className="question">{sc.b.heading}</p>
+      <div className="drawwrap">
         <Img src={sc.b.image} className="drawbg" />
         <canvas ref={cv} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerLeave={up} />
       </div>
-      <div className="kg-palette">
+      <div className="palette">
         {colours.map((c) => (
           <button key={c} style={{ background: c }} className={c === col ? "on" : ""} onClick={() => { sfx.tap(); setCol(c); }} aria-label="لون" />
         ))}
-        <button className="kg-wipe" onClick={wipe}>امسح</button>
+        <button className="mini" onClick={wipe}>امسح</button>
       </div>
-      <button className="kg-btn go" disabled={inked < 8} onClick={() => { sfx.correct(); playUrl("/arabic/v/bravo1.m4a"); onDone(); }}>
+      <button className="go" disabled={inked < 8} onClick={() => { sfx.correct(); playUrl("/arabic/v/bravo1.m4a"); onDone(); }}>
         {inked < 8 ? "ارسم بصباعك الأول ✍️" : "خلصت ✓"}
       </button>
     </div>
@@ -375,20 +374,20 @@ function OpenView({ sc, base, onDone, has }) {
   const qName = `${sc.b.id}-${sc.i + 1}`;
   const qAudio = (!has || has(qName)) ? `${base}${qName}.m4a` : "";
   return (
-    <div className="kg-screen-body">
-      <p className="kg-ask">{it.prompt || sc.b.heading}</p>
-      {it.img && <div className="kg-stage"><Img src={it.img} className="scene" /></div>}
-      <textarea className="kg-ta" value={txt} onChange={(e) => setTxt(e.target.value)} placeholder="اكتب اللي عايز تقوله… أو قوله بصوتك للي جانبك" />
+    <div className="kg-view">
+      <p className="question">{it.prompt || sc.b.heading}</p>
+      {it.img && <div className="qimgwrap"><Img src={it.img} className="qimg" /></div>}
+      <textarea  value={txt} onChange={(e) => setTxt(e.target.value)} placeholder="اكتب اللي عايز تقوله… أو قوله بصوتك للي جانبك" />
       {(it.ideas || []).length > 0 && (
-        <div className="kg-ideas">
+        <div className="ideas">
           {it.ideas.map((idea, k) => (
-            <button key={k} className="kg-idea" onClick={() => playUrl(qAudio, idea)}>{idea}</button>
+            <button key={k} className="chip" onClick={() => playUrl(qAudio, idea)}>{idea}</button>
           ))}
         </div>
       )}
-      <div className="kg-row">
-        <button className="kg-btn ghost" onClick={() => playUrl(qAudio, it.prompt || sc.b.heading)}>🔊 اسمع السؤال</button>
-        <button className="kg-btn go" onClick={() => { sfx.tap(); onDone(); }}>
+      <div className="row center">
+        <button className="nbtn" onClick={() => playUrl(qAudio, it.prompt || sc.b.heading)}>🔊 اسمع السؤال</button>
+        <button className="go" onClick={() => { sfx.tap(); onDone(); }}>
           {txt.trim().length > 3 ? "تمام ✓" : "قلت إجابتي ✓"}
         </button>
       </div>
@@ -397,7 +396,7 @@ function OpenView({ sc, base, onDone, has }) {
 }
 
 /* ---------- المشغّل ---------- */
-function Player({ lesson, unitPath, onExit, onFinish }) {
+function Player({ lesson, unitPath, starTotal, onExit, onFinish }) {
   const slug = lesson.slug;
   const base = `${unitPath}/${slug}/v/`;
   const clips = useMemo(() => new Set(lesson.clips || []), [lesson]);
@@ -406,18 +405,18 @@ function Player({ lesson, unitPath, onExit, onFinish }) {
   const screens = useMemo(() => screensOf(lesson), [lesson]);
   const total = screens.filter((s) => SCORED.includes(s.b.type)).length;
   const [i, setI] = useState(0);
+  const [opened, setOpened] = useState(false);
   const [solved, setSolved] = useState({});
   const sc = screens[i];
   const got = screens.filter((s, k) => SCORED.includes(s.b.type) && solved[k]).length;
   const lastUrl = useRef("");
+  const jump = (n) => { setOpened(false); if (n >= screens.length) onFinish(got, total); else setI(n); };
   const done = () => {
     if (solved[i]) return;
     const sv = { ...solved, [i]: true };
     setSolved(sv);
-    setTimeout(() => {
-      if (i + 1 >= screens.length) onFinish(screens.filter((s, k) => SCORED.includes(s.b.type) && sv[k]).length, total);
-      else setI(i + 1);
-    }, 700);
+    const g = screens.filter((s, k) => SCORED.includes(s.b.type) && sv[k]).length;
+    setTimeout(() => { setOpened(false); if (i + 1 >= screens.length) onFinish(g, total); else setI(i + 1); }, 700);
   };
   useEffect(() => {
     if (!sc) return;
@@ -427,21 +426,48 @@ function Player({ lesson, unitPath, onExit, onFinish }) {
   }, [i]);
   const replay = () => { sfx.tap(); if (lastUrl.current) playUrl(lastUrl.current, sc.b.concept); };
   const V = { story: StoryView, vocab: VocabView, mcq: ChoiceView, multi: MultiView, match: MatchView, sort: SortView, order: OrderView, draw: DrawView, open: OpenView, rate: OpenView }[sc.b.type] || OpenView;
+  const scored = SCORED.includes(sc.b.type);
+  const canNext = !scored || solved[i];
+  const concept = sc.b.concept || sc.b.tapText || "";
   return (
     <div className="kg-player">
-      <div className="kg-pbar"><i style={{ width: ((i + (solved[i] ? 1 : 0)) / screens.length) * 100 + "%" }} /></div>
-      <div className="kg-pmeta">
-        <button className="kg-mini" onClick={onExit}>→ الدروس</button>
-        <button className="kg-mini" onClick={replay} aria-label="اسمع تاني">🔊</button>
-        <span className="kg-type">{KIND[sc.b.type] || sc.b.type}</span>
-        {total > 0 && <span className="kg-stars"><i>⭐</i><span>{ar(got)} من {ar(total)}</span></span>}
+      <div className="gbar">
+        <span className="gstars">⭐ {ar(starTotal || 0)}</span>
+        <div className="gmeta">
+          <b>{lesson.title}</b>
+          <div className="pbar"><i style={{ width: ((i + (solved[i] ? 1 : 0)) / screens.length) * 100 + "%" }} /></div>
+        </div>
+        <button className="back" onClick={() => { sfx.tap(); onExit(); }} aria-label="رجوع">→</button>
       </div>
+
       <AnimatePresence mode="wait">
-        <motion.div key={i} initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }}>
-          <V sc={sc} base={base} onDone={done} has={has} />
+        <motion.div key={i + (opened ? "o" : "c")} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -14 }}>
+          {!opened ? (
+            <div className="stage-card concept">
+              <div className="bulb">💡</div>
+              <h2><span>{KIND[sc.b.type] || ""}</span>{sc.b.heading || lesson.title}</h2>
+              {concept && <p className="say">{concept}</p>}
+              <div className="row center" style={{ marginTop: 10 }}>
+                <button className="spk" onClick={replay} aria-label="اسمع الشرح">🔊</button>
+                <button className="go" onClick={() => { sfx.tap(); setOpened(true); }}>يلا نجرّب!</button>
+              </div>
+            </div>
+          ) : (
+            <div className="stage-card">
+              <V sc={sc} base={base} onDone={done} has={has} />
+            </div>
+          )}
         </motion.div>
       </AnimatePresence>
-      <p className="kg-hint kg-concept">{sc.b.concept}</p>
+
+      <div className="gnav">
+        {opened ? (
+          <button className="nbtn next skip" onClick={() => { sfx.tap(); jump(i + 1); }}>تخطّي</button>
+        ) : <span className="nbtn next skip" style={{ visibility: "hidden" }}>تخطّي</span>}
+        <span className="where">{ar(i + 1)} / {ar(screens.length)}</span>
+        <button className={"nbtn circle " + (canNext ? "next ready" : "next")} disabled={!canNext}
+          onClick={() => { sfx.tap(); if (!opened) setOpened(true); else jump(i + 1); }} aria-label="التالي">▶</button>
+      </div>
     </div>
   );
 }
@@ -452,8 +478,14 @@ export default function KgScreen({ onExit }) {
   const [stars, setStars] = useState(loadStars);
   const [lessons, setLessons] = useState(null);
   const [lesson, setLesson] = useState(null);
+  const [started, setStarted] = useState(false);
   const [err, setErr] = useState("");
   useEffect(() => { unlockAudio(); }, []);
+  useEffect(() => {
+    const on = view.name === "play";
+    document.body.classList.toggle("kg-playing", on);
+    return () => document.body.classList.remove("kg-playing");
+  }, [view.name]);
 
   const openUnit = async (year, unit) => {
     setView({ name: "lessons", year, unit });
@@ -468,6 +500,7 @@ export default function KgScreen({ onExit }) {
     try {
       const l = await getJSON(`${unit.path}/${row.slug}/lesson.json`);
       setLesson({ ...l, slug: row.slug, unitPath: unit.path, unitId: unit.id, yearId: year.id });
+      setStarted(false);
       setView({ name: "play", year, unit, row });
     } catch (e) { setErr("مش قادر أحمّل الدرس"); }
   };
@@ -530,7 +563,7 @@ export default function KgScreen({ onExit }) {
     return (
       <div className="kg-wrap">
         {top(unit.title, () => setView({ name: "units", year }))}
-        {err && <p className="kg-hint">{err}</p>}
+        {err && <p className="hintbox">{err}</p>}
         {!lessons && <p className="kg-lead">بجيب الدروس…</p>}
         <div className="kg-lessons">
           {(lessons || []).map((row, k) => {
@@ -550,11 +583,28 @@ export default function KgScreen({ onExit }) {
   }
 
   if (view.name === "play" && lesson) {
+    const back = () => setView({ name: "lessons", year: view.year, unit: view.unit });
     return (
-      <div className="kg-wrap">
-        {top(lesson.title, () => setView({ name: "lessons", year: view.year, unit: view.unit }))}
-        {err && <p className="kg-hint">{err}</p>}
-        <Player lesson={lesson} unitPath={lesson.unitPath} onExit={() => setView({ name: "lessons", year: view.year, unit: view.unit })} onFinish={finish} />
+      <div className="kg-wrap kg-engine">
+        {err && <p className="hintbox">{err}</p>}
+        {!started ? (
+          <>
+            <div className="gbar">
+              <span className="gstars">⭐ {ar(Object.values(stars).reduce((a, b) => a + b, 0))}</span>
+              <div className="gmeta"><b>{view.unit.title}</b></div>
+              <button className="back" onClick={() => { sfx.tap(); back(); }} aria-label="رجوع">→</button>
+            </div>
+            <div className="stage-card start">
+              {lesson.cover && <Img src={lesson.cover} className="cover" />}
+              <span className="tag">{lesson.tag || view.unit.title}</span>
+              <h1>{lesson.title}</h1>
+              <button className="bigplay" onClick={() => { sfx.tap(); setStarted(true); }}>يلا نلعب</button>
+            </div>
+          </>
+        ) : (
+          <Player lesson={lesson} unitPath={lesson.unitPath} starTotal={Object.values(stars).reduce((a, b) => a + b, 0)}
+            onExit={back} onFinish={finish} />
+        )}
       </div>
     );
   }
@@ -567,7 +617,7 @@ export default function KgScreen({ onExit }) {
         <div className="kg-trophy">{got >= max && max > 0 ? "🏆" : "👏"}</div>
         <h3 className="kg-h3">خلصت الدرس!</h3>
         <p className="kg-text">جبت {ar(got)} من {ar(max)}</p>
-        <button className="kg-btn go" onClick={() => setView({ name: "lessons", year: view.year, unit: view.unit })}>رجوع للدروس</button>
+        <button className="go" onClick={() => setView({ name: "lessons", year: view.year, unit: view.unit })}>رجوع للدروس</button>
       </div>
     </div>
   );

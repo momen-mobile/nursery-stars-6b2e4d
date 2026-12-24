@@ -1,0 +1,252 @@
+/* ============================================================
+   ملفهم الحقيقي arabic/engine.css (247 سطر) بعد ما حصرناه
+   جوه .kg-engine عشان مايلمسش باقي التطبيق. أي تعديل على
+   الستايل يتعمل في arabic/engine.css وبعدين يتولّد الملف ده.
+   ============================================================ */
+/* Shared look for every Arabic lesson page (driven by engine.js). */
+.kg-engine{ --ink:#2B2118; --sun:#FFC94D; --leaf:#43A047; --no:#E53935; --shadow:0 7px 0 rgba(43,33,24,.22); }
+.kg-engine *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+.kg-engine, .kg-engine{ margin:0; overflow-x:clip; }
+.kg-engine /* tablets: no double-tap zoom when a child taps fast, .kg-engine no rubber-band jumps from a fixed background */
+html{ touch-action:manipulation; -webkit-text-size-adjust:100%; background:#E8F6DE; }
+.kg-engine button, .kg-engine a, .kg-engine .card, .kg-engine .tile{ touch-action:manipulation; }
+.kg-engine{ font-family:"Baloo Bhaijaan 2", system-ui, sans-serif; color:var(--ink); background:linear-gradient(#E3F4FF 0 30%, #E8F6DE); min-height:100svh;
+  padding:max(14px, env(safe-area-inset-top)) 16px max(28px, env(safe-area-inset-bottom)); }
+.kg-engine #lesson{ max-width:860px; margin:0 auto; }
+.kg-engine .top{ display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+.kg-engine .back{ display:inline-grid; place-items:center; width:46px; height:46px; flex:0 0 auto; border-radius:16px; background:#fff; box-shadow:var(--shadow);
+  text-decoration:none; color:var(--ink); font-size:24px; font-weight:800; }
+.kg-engine h1{ margin:0; font-size:clamp(26px, 6.5vw, 40px); font-weight:800; line-height:1.3; }
+.kg-engine .tag{ display:inline-block; background:var(--sun); border-radius:999px; padding:2px 12px; font-size:14px; font-weight:800; }
+.kg-engine section{ background:#fff; border-radius:26px; box-shadow:var(--shadow); padding:16px; margin:18px 0; }
+.kg-engine h2{ margin:0 0 8px; font-size:clamp(19px, 4.8vw, 25px); font-weight:800; display:flex; align-items:center; gap:8px; line-height:1.4; }
+.kg-engine h2 .star{ margin-inline-start:auto; font-size:26px; opacity:.2; transition:opacity .3s, transform .3s; }
+.kg-engine h2 .star.on{ opacity:1; transform:scale(1.15); }
+.kg-engine .ins{ margin:0 0 10px; font-size:clamp(16px, 4.2vw, 19px); font-weight:700; line-height:1.8; }
+.kg-engine .goals{ margin:0; padding-inline-start:20px; font-weight:600; color:#5a4c3d; line-height:1.9; }
+.kg-engine .spk{ border:0; background:var(--sun); width:38px; height:38px; min-width:38px; border-radius:50%; font-size:18px; cursor:pointer; box-shadow:0 4px 0 rgba(43,33,24,.2);
+  display:inline-grid; place-items:center; padding:0; vertical-align:middle; margin-inline-end:6px; }
+.kg-engine .novoice .spk, .kg-engine .novoice .playb{ display:none; }
+.kg-engine .spk.on{ animation:pulse 1s ease-in-out infinite; }
+@keyframes pulse { 50% { transform:scale(1.12); } }
+
+.kg-engine /* story */
+.stage{ position:relative; border-radius:18px; overflow:hidden; background:#000; aspect-ratio:16/9; }
+.kg-engine .stage img, .kg-engine .stage video{ width:100%; height:100%; object-fit:cover; display:block; }
+.kg-engine .stage img.kb{ animation:kb 14s ease-in-out infinite alternate; }
+@keyframes kb { from { transform:scale(1.02) translate(0, 0); } to { transform:scale(1.12) translate(-2%, -1.5%); } }
+.kg-engine .stage .num{ position:absolute; top:10px; right:10px; background:#fff; border-radius:999px; padding:2px 12px; font-weight:800; font-size:15px; }
+.kg-engine .text{ font-family:"Amiri", serif; font-size:clamp(21px, 5vw, 27px); line-height:2.05; margin:12px 4px 6px; min-height:4.2em; }
+.kg-engine .controls{ display:flex; gap:10px; justify-content:center; align-items:center; margin-top:6px; }
+.kg-engine .round{ width:60px; height:60px; border-radius:50%; border:0; background:var(--sun); font-size:26px; box-shadow:var(--shadow); cursor:pointer; color:var(--ink); }
+.kg-engine .round.small{ width:50px; height:50px; background:#fff; border:3px solid #eee3cf; font-size:22px; }
+.kg-engine .round:disabled{ opacity:.35; }
+.kg-engine .dots{ display:flex; gap:6px; justify-content:center; margin-top:10px; flex-wrap:wrap; }
+.kg-engine .dots i{ width:12px; height:12px; border-radius:50%; background:#e6dccb; cursor:pointer; }
+.kg-engine .dots i.on{ background:var(--sun); transform:scale(1.25); }
+.kg-engine .note{ font-size:13.5px; color:#7b6a55; text-align:center; margin:8px 0 0; font-weight:600; }
+
+.kg-engine /* rule box, .kg-engine vocab */
+.rule{ background:#FFF7DD; border-radius:16px; padding:12px 14px; font-size:clamp(17px, 4.4vw, 20px); font-weight:700; line-height:1.9; }
+.kg-engine .ex{ list-style:none; padding:0; margin:10px 0 0; display:grid; gap:8px; }
+.kg-engine .ex li{ display:flex; align-items:center; gap:6px; background:#F4FAFF; border-radius:14px; padding:8px 10px; font-family:"Amiri", serif; font-size:clamp(19px, 4.6vw, 23px); }
+.kg-engine .vocab{ display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:10px; }
+.kg-engine .vcard{ border:3px solid #eadfcb; background:#fffaf0; border-radius:16px; padding:10px; cursor:pointer; font:inherit; color:var(--ink); display:grid; gap:4px; text-align:center; }
+.kg-engine .vcard b{ font-family:"Amiri", serif; font-size:24px; }
+.kg-engine .vcard span{ font-size:15px; font-weight:700; color:#3c6b2e; visibility:hidden; }
+.kg-engine .vcard.open span{ visibility:visible; } .kg-engine .vcard.open{ border-color:var(--leaf); }
+
+.kg-engine /* questions */
+.q{ border:3px solid #f1e8d8; border-radius:18px; padding:12px; margin:10px 0; }
+.kg-engine .q.solved{ border-color:#bfe3b8; }
+.kg-engine .q p{ margin:0 0 10px; font-size:clamp(17px, 4.4vw, 20px); font-weight:700; line-height:1.8; display:flex; align-items:flex-start; gap:4px; flex-wrap:wrap; }
+.kg-engine .qimg{ width:100%; max-width:320px; border-radius:12px; display:block; margin:4px 0 8px; }
+.kg-engine .row{ display:flex; gap:10px; flex-wrap:wrap; }
+.kg-engine .pick{ border:3px solid #eadfcb; background:#fffaf0; border-radius:16px; padding:8px 14px; font:700 17px "Baloo Bhaijaan 2"; cursor:pointer; color:var(--ink); }
+.kg-engine .pick.sel{ border-color:#1E88E5; background:#E3F2FD; }
+.kg-engine .pick.right{ background:#E3F5E1; border-color:var(--leaf); }
+.kg-engine .pick.wrong, .kg-engine .bin.wrong{ animation:wig .4s; border-color:var(--no); }
+@keyframes wig { 30% { transform:rotate(-4deg); } 60% { transform:rotate(3deg); } }
+.kg-engine .blank{ display:inline-block; min-width:70px; border-bottom:3px dashed #c9b48f; text-align:center; color:#b3a083; margin:0 4px; }
+.kg-engine .blank.filled{ color:var(--leaf); border-bottom-color:var(--leaf); }
+.kg-engine .why{ margin-top:8px; font-size:15.5px; font-weight:600; color:#3c6b2e; display:none; line-height:1.8; }
+.kg-engine .why.show{ display:block; }
+.kg-engine .match{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.kg-engine .match .col{ display:grid; gap:8px; align-content:start; }
+.kg-engine .slots{ min-height:52px; border:3px dashed #e3d6bf; border-radius:14px; padding:6px; display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
+.kg-engine .slot{ background:#E3F5E1; border-radius:12px; padding:6px 12px; font-weight:800; }
+.kg-engine .mini{ border:0; background:#f3ebdc; border-radius:999px; padding:4px 12px; font:700 14px "Baloo Bhaijaan 2"; cursor:pointer; margin-top:8px; color:var(--ink); }
+.kg-engine .bins{ display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:10px; margin-top:12px; }
+.kg-engine .bin{ border:3px solid #eadfcb; border-radius:16px; padding:10px; min-height:110px; cursor:pointer; background:#FFFDF7; }
+.kg-engine .bin b{ display:block; text-align:center; margin-bottom:6px; font-size:18px; }
+.kg-engine .bin .in{ display:flex; flex-wrap:wrap; gap:6px; }
+.kg-engine .cards{ display:grid; grid-template-columns:1fr; gap:10px; }
+@media (min-width:640px) { .kg-engine .cards{ grid-template-columns:1fr 1fr; } }
+.kg-engine .card{ border:4px solid #eadfcb; border-radius:18px; padding:12px; font:700 18px "Baloo Bhaijaan 2"; background:#fff; cursor:pointer; text-align:start; color:var(--ink);
+  display:flex; gap:8px; align-items:center; transition:background .2s; }
+.kg-engine .card.green{ background:#C8EBC1; border-color:var(--leaf); }
+.kg-engine .card .mark{ margin-inline-start:auto; font-size:22px; }
+.kg-engine textarea{ width:100%; min-height:84px; border:3px solid #eadfcb; border-radius:16px; padding:10px; font:600 18px "Baloo Bhaijaan 2"; color:var(--ink); resize:vertical; }
+.kg-engine .ideas{ display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+.kg-engine .chip{ border:0; background:#FFF1C9; border-radius:999px; padding:6px 12px; font:700 15px "Baloo Bhaijaan 2"; cursor:pointer; color:var(--ink); }
+.kg-engine .go{ display:block; margin:14px auto 0; border:0; border-radius:999px; background:var(--leaf); color:#fff; font:800 19px "Baloo Bhaijaan 2"; padding:10px 28px;
+  box-shadow:0 5px 0 #2e7031; cursor:pointer; }
+.kg-engine .result{ text-align:center; font-weight:800; font-size:18px; margin-top:10px; min-height:1.6em; }
+.kg-engine footer{ text-align:center; font-size:12.5px; font-weight:600; color:#7b6a55; margin-top:20px; line-height:1.9; }
+
+.kg-engine /* ---------- game mode (game.js): one step on the screen at a time ---------- */
+.gbar{ position:sticky; top:0; z-index:20; display:flex; align-items:center; gap:10px; max-width:860px; margin:0 auto 10px; padding:8px 0;
+  background:linear-gradient(#E3F4FF, rgba(227,244,255,.92)); }
+.kg-engine .gmeta{ flex:1; min-width:0; }
+.kg-engine .gmeta b{ display:block; font-size:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.kg-engine .pbar{ height:14px; border-radius:999px; background:#fff; box-shadow:inset 0 2px 0 rgba(0,0,0,.08); overflow:hidden; margin-top:4px; }
+.kg-engine .pbar i{ display:block; height:100%; width:0; background:linear-gradient(90deg, #43A047, #8BC34A); border-radius:999px; transition:width .5s ease; }
+.kg-engine .gstars{ background:#fff; border-radius:999px; padding:6px 12px; font-weight:800; font-size:18px; box-shadow:var(--shadow); white-space:nowrap; }
+.kg-engine .gstars.pop{ animation:pop .5s; }
+@keyframes pop { 40% { transform:scale(1.35); } }
+.kg-engine .stage-card{ max-width:860px; margin:0 auto; background:#fff; border-radius:28px; box-shadow:var(--shadow); padding:18px 16px 22px; min-height:58svh; overflow-anchor:none; }
+.kg-engine .gnav{ position:sticky; bottom:0; z-index:20; display:flex; align-items:center; justify-content:space-between; gap:10px; max-width:860px; margin:14px auto 0;
+  padding:10px 0 max(10px, env(safe-area-inset-bottom)); background:linear-gradient(rgba(232,246,222,.6), #E8F6DE); }
+.kg-engine .gnav[hidden]{ display:none; }
+.kg-engine .nbtn{ border:0; border-radius:999px; padding:12px 22px; font:800 19px "Baloo Bhaijaan 2"; cursor:pointer; background:#fff; color:var(--ink); box-shadow:var(--shadow); }
+.kg-engine .nbtn.next{ background:#d9d2c4; color:#fff; }
+.kg-engine .nbtn.next.ready{ background:var(--leaf); box-shadow:0 6px 0 #2e7031; }
+.kg-engine .nbtn.next.skip{ background:#fff; color:#7b6a55; border:3px dashed #d9d2c4; box-shadow:none; }
+.kg-engine .later{ display:grid; gap:10px; margin:14px auto; max-width:520px; }
+.kg-engine .later .go{ width:100%; font-size:17px; line-height:1.5; }
+@keyframes nudge { 50% { transform:translateX(-6px); } }
+.kg-engine .nbtn:disabled{ opacity:.4; animation:none; }
+.kg-engine .where{ font-weight:800; color:#7b6a55; }
+.kg-engine .sect{ margin:0 0 6px; font-size:14px; font-weight:800; color:#8a7a63; }
+.kg-engine .question{ font-size:clamp(21px, 5.4vw, 28px); font-weight:800; line-height:1.8; margin:6px 0 14px; display:flex; gap:6px; align-items:flex-start; flex-wrap:wrap; }
+.kg-engine .answers{ display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:12px; }
+.kg-engine .ans{ border:4px solid #eadfcb; background:#fffaf0; border-radius:20px; padding:14px 12px; font:800 clamp(19px, 4.8vw, 24px) "Baloo Bhaijaan 2"; cursor:pointer; color:var(--ink);
+  box-shadow:0 5px 0 #eadfcb; transition:transform .1s; }
+.kg-engine .ans:active{ transform:translateY(3px); box-shadow:0 2px 0 #eadfcb; }
+.kg-engine .ans.right{ background:#C8EBC1; border-color:var(--leaf); box-shadow:0 5px 0 #2e7031; animation:yes .5s; }
+@keyframes yes { 50% { transform:scale(1.08); } }
+.kg-engine .ans.wrong, .kg-engine .bin.wrong, .kg-engine .go.wrong{ animation:wig .45s; border-color:var(--no); }
+.kg-engine .ans.dim{ opacity:.35; }
+.kg-engine .ans.sel{ border-color:#1E88E5; background:#E3F2FD; }
+.kg-engine .tile{ padding:10px 16px; }
+.kg-engine .pool{ display:flex; flex-wrap:wrap; gap:10px; margin:8px 0; }
+.kg-engine .slots.solved{ border-color:var(--leaf); background:#F2FBEF; }
+.kg-engine .hintbox{ margin-top:14px; background:#FFF7DD; border-radius:16px; padding:10px 14px; font-weight:700; line-height:1.8; border-inline-start:6px solid var(--sun); }
+.kg-engine .hintbox[hidden], .kg-engine .why[hidden]{ display:none; }
+.kg-engine .stage-card .why{ display:block; margin-top:12px; font-size:17px; }
+.kg-engine .concept{ text-align:center; }
+.kg-engine .concept .bulb{ font-size:64px; line-height:1; animation:pop 1.2s ease-in-out infinite; }
+.kg-engine .concept h2{ justify-content:center; }
+.kg-engine .say{ font-size:clamp(19px, 4.8vw, 24px); font-weight:700; line-height:1.9; margin:8px 0 12px; }
+.kg-engine .concept .rule, .kg-engine .concept .ex{ text-align:start; }
+.kg-engine .start{ text-align:center; }
+.kg-engine .start .cover{ width:100%; border-radius:20px; aspect-ratio:16/9; object-fit:cover; margin-bottom:10px; }
+.kg-engine .start h1{ margin:8px 0 12px; }
+.kg-engine .goalsbox{ text-align:start; background:#F4FAFF; border-radius:16px; padding:8px 14px; margin:0 auto 14px; max-width:620px; }
+.kg-engine .goalsbox summary{ font-weight:800; cursor:pointer; }
+.kg-engine .goalsbox ul{ margin:6px 0 0; padding-inline-start:20px; line-height:1.9; font-weight:600; color:#5a4c3d; }
+.kg-engine .bigplay{ border:0; border-radius:999px; background:var(--leaf); color:#fff; font:800 clamp(24px, 6vw, 32px) "Baloo Bhaijaan 2"; padding:14px 40px;
+  box-shadow:0 7px 0 #2e7031; cursor:pointer; animation:nudge 1.6s ease-in-out infinite; }
+.kg-engine .trophy{ font-size:110px; line-height:1.1; animation:pop 1.4s ease-in-out infinite; }
+.kg-engine .row.center{ justify-content:center; }
+.kg-engine a.go{ text-decoration:none; display:inline-block; }
+.kg-engine .stage-card .qimg{ max-width:100%; width:560px; aspect-ratio:16/9; object-fit:cover; border-radius:18px; margin:0 auto 6px; }
+.kg-engine .spark{ position:fixed; width:12px; height:12px; border-radius:3px; pointer-events:none; z-index:60; animation:fly 1s ease-out forwards; }
+@keyframes fly { to { transform:translate(var(--dx), var(--dy)) rotate(540deg); opacity:0; } }
+.kg-engine .ans.glow{ animation:glow 1s ease-in-out infinite; border-color:var(--sun); }
+@keyframes glow { 50% { transform:scale(1.08); box-shadow:0 0 0 10px rgba(255,201,77,.55); } }
+.kg-engine .tile, .kg-engine .slots .slot{ font-family:"Amiri", serif; font-size:clamp(24px, 6vw, 30px); font-weight:700; line-height:1.6; padding:6px 18px; }
+.kg-engine /* one page per activity: each question is a small numbered card */
+.gqs{ display:grid; gap:14px; }
+.kg-engine .gq{ position:relative; border:3px solid #f1e8d8; border-radius:20px; padding:12px 14px 14px; padding-inline-start:46px; background:#fffdf8; }
+.kg-engine .gq::before{ content:attr(data-n); position:absolute; inset-inline-start:10px; top:12px; width:28px; height:28px; border-radius:50%; background:var(--sun);
+  display:grid; place-items:center; font-weight:800; font-size:16px; }
+.kg-engine .gq .question{ font-size:clamp(18px, 4.6vw, 23px); margin:0 0 10px; }
+.kg-engine .gq .answers{ grid-template-columns:repeat(auto-fit, minmax(120px, 1fr)); gap:10px; }
+.kg-engine .gq .ans{ padding:10px; font-size:clamp(17px, 4.3vw, 21px); }
+.kg-engine .gq .qimg{ width:100%; max-width:420px; }
+.kg-engine .gq textarea{ min-height:64px; }
+.kg-engine /* «أضع علامة ✓» as in the book: every choice card has a tick box that fills when chosen */
+.card::before{ content:""; flex:0 0 auto; width:34px; height:34px; border:3px solid #cbbfa8; border-radius:9px; background:#fff;
+  display:inline-grid; place-items:center; font:800 26px/1 system-ui, sans-serif; color:var(--leaf); }
+.kg-engine .card.green::before{ content:"✓"; border-color:var(--leaf); }
+.kg-engine /* تقييمات: choose المجموعة أ / ب / جـ */
+.groups{ display:grid; gap:12px; max-width:420px; margin:16px auto 4px; }
+.kg-engine .groups .grp{ width:100%; font-size:22px; padding:14px; }
+.kg-engine .passage{ font:400 22px/2.1 "Amiri", serif; background:#FFFAF0; border:3px solid #f1e8d8; border-radius:18px; padding:12px 16px; margin:6px 0 14px; }
+.kg-engine .stage-card .qimg.whole{ aspect-ratio:auto; object-fit:contain; width:min(100%, 620px); background:#BFE3F5; }   .kg-engine /* maps: show all of it */
+/* sort games: smaller tiles so the boxes stay close to the words on a phone */
+.pool:has(+ .bins){ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
+.kg-engine .pool:has(+ .bins) .tile{ font:700 17px/1.5 "Baloo Bhaijaan 2", system-ui, sans-serif; padding:7px 12px; min-height:0; }
+
+.kg-engine .soonvoice{ background:#FFF3C4; border:2px dashed #FFC94D; border-radius:14px; padding:8px 12px; font-weight:700; font-size:15px; margin:10px auto; max-width:460px; }
+.kg-engine /* KG: picture answers, .kg-engine drawing pages */
+.opic{ display:block; max-width:100%; max-height:clamp(90px, 22vh, 170px); margin:auto; border-radius:12px; object-fit:contain; }
+.kg-engine .answers.pics{ grid-template-columns:repeat(auto-fit, minmax(110px, 1fr)) !important; }
+.kg-engine .answers.pics .ans, .kg-engine .match .opic, .kg-engine .bin .opic{ padding:6px; background:#fff; }
+.kg-engine .match .ans.m:has(.opic){ padding:4px; background:#fff; } .kg-engine .match .opic{ max-height:110px; }
+.kg-engine .pool .tile:has(.opic){ padding:4px; background:#fff; } .kg-engine .pool .tile .opic, .kg-engine .slots .slot .opic{ max-height:100px; }
+.kg-engine .bin b .opic{ max-height:120px; } .kg-engine .bin .in .slot .opic{ max-height:60px; }
+.kg-engine .vcard .opic{ max-height:130px; } .kg-engine .vcard b{ font-size:22px; }
+.kg-engine .cards.pics{ grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); } .kg-engine .cards.pics .card{ flex-direction:column; text-align:center; }
+.kg-engine .saybox{ text-align:center; font-weight:800; font-size:22px; color:#1E6FB8; margin:6px 0; }
+.kg-engine .drawwrap{ position:relative; touch-action:none; margin:6px auto; max-width:720px; }
+.kg-engine .drawwrap img{ display:block; width:100%; border-radius:16px; user-select:none; -webkit-user-drag:none; pointer-events:none; }
+.kg-engine .drawwrap canvas{ position:absolute; inset:0; width:100%; height:100%; }
+.kg-engine .palette{ display:flex; gap:10px; justify-content:center; align-items:center; flex-wrap:wrap; margin:8px 0; }
+.kg-engine .palette [data-c]{ width:42px; height:42px; border-radius:50%; border:4px solid #fff; box-shadow:0 2px 0 rgba(0,0,0,.2); cursor:pointer; }
+.kg-engine .palette [data-c].on{ transform:scale(1.2); border-color:#2B2118; }
+.kg-engine .drawdone{ display:block; margin:8px auto; }
+.kg-engine .qimg[src^="/kg1/"]{ max-height:28vh; width:auto; max-width:100%; object-fit:contain; display:block; margin-inline:auto; }
+.kg-engine .turn{ text-align:center; font-weight:800; color:#1E6FB8; margin:4px 0; }
+.kg-engine /* KG: the book's pictures are small — show them whole and never zoom past their size */
+.stage img[src^="/kg1/"]{ object-fit:contain; background:#fff; animation:none; }
+.kg-engine .start .cover[src^="/kg1/"]{ object-fit:contain; background:#fff; max-height:42vh; }
+.kg-engine .stage:has(img[src^="/kg1/"]){ background:#fff; max-height:46vh; margin-inline:auto; }
+.kg-engine /* تقييمات / مراجعة pictures are cut from the books: always show the whole picture, .kg-engine never crop it to 16:9 */
+.qimg[src*="/review1/"], .kg-engine .qimg[src*="tq/img/"]{ aspect-ratio:auto; object-fit:contain; width:auto; max-width:100%; max-height:46vh; display:block; margin-inline:auto; background:#fff; }
+.kg-engine /* تقييمات by book page (lesson.byPage): «📖 صفحة ١٣ في الكتاب», .kg-engine then each exercise of that page in order */
+.pagehead{ margin:0 0 12px; text-align:center; font-weight:800; font-size:clamp(17px, 4.6vw, 21px); background:#FFF3D6; border-radius:999px; padding:6px 14px; }
+.kg-engine .pblocks{ display:grid; gap:22px; }
+.kg-engine .pblock{ border-top:3px dashed #f1e8d8; padding-top:14px; }
+.kg-engine .pblock:first-child{ border-top:0; padding-top:0; }
+.kg-engine .ptitle{ margin:0 0 8px; font-size:clamp(16px, 4.3vw, 19px); font-weight:800; line-height:1.7; color:#5a3d00; }
+.kg-engine .psect{ margin:0 0 6px; font-size:clamp(17px, 4.6vw, 20px); font-weight:800; line-height:1.7; color:#2B2118; }
+.kg-engine .pblock h4.ptitle{ color:#5a3d00; }
+.kg-engine /* the «free part is over» card: one big sign-up button, .kg-engine two quiet links under it */
+.freebtns{ display:grid; gap:12px; justify-items:center; margin-top:8px; }
+.kg-engine .freebtns .go{ min-width:240px; }
+.kg-engine .freebtns .lnk{ all:unset; cursor:pointer; color:#1E6FB8; font-weight:800; font-size:17px; text-decoration:underline; }
+
+.kg-engine /* grade on the finish screen + start-again link + voice recording (2026-10-29) */
+.grade{ display:grid; justify-items:center; gap:4px; margin:10px auto 16px; padding:14px 18px; max-width:340px; background:#FFF6D8; border:3px solid #FFC94D; border-radius:22px; }
+.kg-engine .grade span{ font-size:44px; line-height:1; }
+.kg-engine .grade b{ font-size:28px; font-weight:800; color:#2B2118; }
+.kg-engine .grade i{ font-style:normal; font-size:17px; font-weight:800; color:#7a4b12; text-align:center; }
+.kg-engine .start .restart{ all:unset; cursor:pointer; display:block; margin:14px auto 0; color:#1E6FB8; font-weight:800; font-size:16px; text-decoration:underline; text-align:center; }
+.kg-engine .recbox{ display:grid; justify-items:center; gap:8px; margin:10px 0; }
+.kg-engine .recbox .rec.on{ background:#E5484D; color:#fff; animation:recpulse 1s infinite; }
+.kg-engine .recbox audio{ width:100%; max-width:320px; }
+@keyframes recpulse { 50% { transform:scale(1.06); } }
+
+.kg-engine /* ✨ excitement (2026-10-29): the cheering buddy, .kg-engine streak/badge pop-ups, .kg-engine livelier right answers */
+.buddy{ position:fixed; left:12px; bottom:90px; z-index:40; display:flex; align-items:center; gap:8px; pointer-events:none;
+  transform:translateY(140%) scale(.6); opacity:0; transition:transform .35s cubic-bezier(.3,1.6,.5,1), opacity .25s; }
+.kg-engine .buddy.show{ transform:none; opacity:1; }
+.kg-engine .buddy .bface{ font-size:52px; filter:drop-shadow(0 4px 0 rgba(0,0,0,.15)); animation:bounce .6s infinite alternate; }
+.kg-engine .buddy.sad .bface{ animation:wig .5s 2; }
+.kg-engine .buddy .bsay{ background:#fff; border:3px solid #FFC94D; border-radius:18px 18px 18px 4px; padding:8px 14px; font-weight:800; font-size:18px; color:#2B2118; box-shadow:0 4px 0 rgba(0,0,0,.12); white-space:nowrap; }
+.kg-engine .buddy.sad .bsay{ border-color:#9BC6F0; }
+@keyframes bounce { to { transform:translateY(-8px) rotate(-6deg); } }
+.kg-engine .badgepop{ position:fixed; left:50%; top:38%; z-index:60; transform:translate(-50%,-50%); background:linear-gradient(160deg,#FFE066,#FFB938);
+  color:#2B2118; font-weight:800; font-size:24px; text-align:center; line-height:1.5; padding:18px 28px; border-radius:26px; border:5px solid #fff;
+  box-shadow:0 10px 30px rgba(0,0,0,.25); animation:badgein 2.2s ease forwards; pointer-events:none; }
+.kg-engine .badgepop b{ font-size:34px; }
+@keyframes badgein { 0% { transform:translate(-50%,-50%) scale(.2) rotate(-12deg); opacity:0; } 15% { transform:translate(-50%,-50%) scale(1.12) rotate(3deg); opacity:1; }
+  25% { transform:translate(-50%,-50%) scale(1); } 80% { opacity:1; } 100% { transform:translate(-50%,-70%) scale(.9); opacity:0; } }
+.kg-engine /* right answer shown after 2 wrong tries (2026-11-30) */
+.reveal{ outline:3px dashed var(--leaf, #3c8d40); outline-offset:3px; animation:yes .5s; }
+.kg-engine .ans.reveal{ background:#C8EBC1; }
+.kg-engine .bin.reveal{ background:#E3F5E1; }
+.kg-engine /* question pictures always whole — never cropped (owner 2026-12-01: «make sure all pictures are full») */
+.stage-card .qimg, .kg-engine .gq .qimg, .kg-engine .qimg{ aspect-ratio:auto !important; object-fit:contain !important; height:auto; max-height:52vh; width:auto; max-width:100%; display:block; margin-inline:auto; }
