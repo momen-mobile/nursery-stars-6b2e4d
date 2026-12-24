@@ -104,3 +104,63 @@
 .kg-emoji { line-height: 1; display: inline-block; }
 .kg-stars { display: inline-flex; gap: 4px; align-items: center; direction: rtl; }
 .kg-stars i { font-style: normal; }
+
+/* ---------- large screens (tablet and laptop) ---------- */
+@media (min-width: 600px) {
+  .kg-wrap { max-width: 980px; padding: 18px 24px 100px; }
+  .kg-title { font-size: 26px; }
+  .kg-ask { font-size: 21px; }
+  .kg-text { font-size: 20px; }
+  .kg-lessons { grid-template-columns: 1fr 1fr; }
+  .kg-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .kg-opt { min-height: 120px; }
+  .kg-drawwrap { max-width: min(460px, 62vh); }
+}
+@media (min-width: 900px) {
+  .kg-wrap { max-width: 1100px; }
+  .kg-units { grid-template-columns: 1fr 1fr; }
+  .kg-lessons { grid-template-columns: 1fr 1fr 1fr; }
+  .kg-years { max-width: 720px; }
+  .kg-screen-body { padding: 22px 26px; }
+}
+
+/* ---------- phone landscape (short viewport) ---------- */
+@media (orientation: landscape) and (max-height: 560px) {
+  .kg-wrap { padding: 6px 18px 64px; max-width: 900px; }
+  .kg-top { margin-bottom: 4px; }
+  .kg-title { font-size: 18px; }
+  .kg-lead { margin: 0 0 6px; font-size: 13px; }
+  .kg-years { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .kg-year { padding: 10px 8px; border-radius: 18px; }
+  .kg-year-badge { font-size: 22px; }
+  .kg-year-name { font-size: 14px; }
+  .kg-year-sub { font-size: 11px; }
+  .kg-units { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .kg-unit { padding: 10px; border-radius: 16px; }
+  .kg-unit-title { font-size: 14px; }
+  .kg-lessons { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .kg-lesson { padding: 8px 10px; border-radius: 14px; }
+  .kg-lesson-num { width: 28px; height: 28px; font-size: 12px; }
+  .kg-lesson-body b { font-size: 13px; }
+  .kg-lesson-body small { font-size: 10px; }
+  .kg-screen-body { padding: 10px 12px; gap: 8px; border-radius: 16px; }
+  .kg-ask { font-size: 15px; }
+  .kg-h3 { font-size: 15px; }
+  .kg-text { font-size: 14px; line-height: 1.6; }
+  .kg-story { grid-template-columns: 96px 1fr; align-items: center; gap: 8px; justify-items: start; }
+  .kg-story .kg-audio { grid-column: 2; }
+  .kg-drawwrap { max-width: min(300px, 50vh); }
+  .kg-match { align-items: start; }
+  .kg-col { gap: 6px; }
+  .kg-opt.sm { min-height: 0; height: 54px; }
+  .kg-opt { min-height: 0; height: 64px; }
+  .kg-options { align-items: start; }
+  .kg-wrap { padding-bottom: 118px; }
+  .kg-stage { padding: 4px; }
+  .kg-opt { min-height: 62px; padding: 6px; }
+  .kg-card { padding: 6px 4px; }
+  .kg-btn { padding: 8px 16px; font-size: 14px; }
+  .kg-pmeta { font-size: 11px; }
+  .kg-done { padding: 14px; }
+  .kg-trophy { font-size: 34px; }
+}
