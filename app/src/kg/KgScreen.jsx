@@ -58,6 +58,22 @@ function Guide({ kind }) {
     "copy-line": <g><path d="M40 90 C 90 30, 210 30, 260 90" {...stroke} /><path d="M40 210 C 90 150, 210 150, 260 210" {...stroke} opacity=".35" /></g>,
     "dots-line": <g><circle cx="50" cy="150" r="10" fill="#c9b79a" /><circle cx="110" cy="110" r="10" fill="#c9b79a" /><circle cx="170" cy="170" r="10" fill="#c9b79a" /><circle cx="250" cy="120" r="10" fill="#c9b79a" /></g>,
     "free": null,
+    "medal": <g><circle cx="150" cy="150" r="70" {...stroke} /><path d="M120 60 L150 110 L180 60" {...stroke} /></g>,
+    "family": <g><circle cx="95" cy="110" r="26" {...stroke} /><circle cx="205" cy="110" r="26" {...stroke} /><path d="M60 235 Q95 165 130 235" {...stroke} /><path d="M170 235 Q205 165 240 235" {...stroke} /></g>,
+    "tree": <g><path d="M150 250 L150 150" {...stroke} /><path d="M150 175 L95 120" {...stroke} /><path d="M150 175 L205 120" {...stroke} /><circle cx="95" cy="110" r="24" {...stroke} /><circle cx="205" cy="110" r="24" {...stroke} /></g>,
+    "face": <g><circle cx="150" cy="150" r="90" {...stroke} /><circle cx="120" cy="130" r="8" fill="#c9b79a" /><circle cx="180" cy="130" r="8" fill="#c9b79a" /><path d="M115 185 Q150 215 185 185" {...stroke} /></g>,
+    "gift": <g><rect x="70" y="130" width="160" height="110" rx="10" {...stroke} /><path d="M150 130 V 240" {...stroke} /><path d="M150 130 Q110 80 90 110" {...stroke} /><path d="M150 130 Q190 80 210 110" {...stroke} /></g>,
+    "toy": <g><circle cx="150" cy="150" r="70" {...stroke} /><path d="M80 150 H220" {...stroke} /><path d="M150 80 V220" {...stroke} /></g>,
+    "box": <g><path d="M70 120 L150 80 L230 120 L150 160 Z" {...stroke} /><path d="M70 120 V 220 L150 260 V 160" {...stroke} /><path d="M230 120 V 220 L150 260" {...stroke} /></g>,
+    "house": <g><path d="M60 140 L150 70 L240 140" {...stroke} /><path d="M85 140 V 240 H215 V 140" {...stroke} /><rect x="135" y="185" width="30" height="55" {...stroke} /></g>,
+    "room": <g><rect x="60" y="100" width="180" height="140" rx="10" {...stroke} /><path d="M60 170 H240" {...stroke} /></g>,
+    "letters-row": <g><path d="M40 160 V 90" {...stroke} /><path d="M85 150 Q100 180 115 150" {...stroke} /><path d="M140 150 V 90 M140 120 H170 V 150" {...stroke} /><path d="M200 150 Q215 180 230 150" {...stroke} /><path d="M255 90 Q275 90 255 150" {...stroke} /></g>,
+    "letter-alef": <g><path d="M150 90 V 230" {...stroke} /><path d="M132 72 Q150 58 168 72" {...stroke} /></g>,
+    "letter-beh": <g><path d="M60 150 Q150 230 240 150" {...stroke} /><circle cx="150" cy="205" r="9" fill="#c9b79a" /></g>,
+    "letter-meem": <g><circle cx="150" cy="150" r="46" {...stroke} /><path d="M196 150 Q215 200 175 225" {...stroke} /></g>,
+    "letter-hah": <g><path d="M70 140 Q150 215 230 140" {...stroke} /></g>,
+    "letter-jeem": <g><path d="M70 130 Q150 205 230 130" {...stroke} /><circle cx="150" cy="205" r="9" fill="#c9b79a" /></g>,
+    "letter-dal": <g><path d="M95 110 Q120 190 200 190" {...stroke} /></g>,
   };
   return (
     <svg className="kg-guide" viewBox="0 0 300 300" aria-hidden="true">

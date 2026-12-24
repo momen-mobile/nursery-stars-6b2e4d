@@ -3,6 +3,8 @@
    story · vocab · choice · match · multi · sort · order · draw · open
    الرسم كله إيموجي من مكتبة التطبيق (om/) أو SVG بنعمله هنا — مفيش أي صورة من بره. */
 
+import { KG1_U2 } from "./kgU2.js";
+
 export const KG_TYPES = {
   story: "قصة مسموعة",
   vocab: "كلمات وصور",
@@ -282,7 +284,7 @@ export const KG_YEARS = [
     sub: "رياض الأطفال ١",
     units: [
       KG1_U1,
-      { id: "u2", title: "الوحدة الثانية: أنا وأسرتي", book: "ص ٣٠ لـ ٦١", color: "#3aa64b", soon: true, lessons: [] },
+      KG1_U2,
       { id: "u3", title: "الوحدة الثالثة: الطبيعة من حولي", book: "ص ٦٣ لـ ٩٣", color: "#3aa6a6", soon: true, lessons: [] },
     ],
   },
