@@ -210,3 +210,44 @@
   .kg-screen-body { overflow-y: auto; padding-bottom: 6px; }
   .kg-wrap { padding-bottom: 84px; }
 }
+
+/* ===== صور محتوى يلا نتعلم (نفس ملفاتهم زي ما هي) ===== */
+.kg-photo { display: block; max-width: 100%; border-radius: 12px; object-fit: contain; }
+.kg-photo.big { max-height: 42vh; margin: 0 auto; }
+.kg-photo.q { max-height: 24vh; }
+.kg-photo.scene { max-height: 30vh; }
+.kg-photo.thumb { width: 48px; height: 48px; object-fit: cover; border-radius: 12px; flex: none; }
+.kg-card.img, .kg-opt.img { padding: 5px; place-items: center; }
+.kg-card.img .kg-photo, .kg-opt.img .kg-photo { width: 100%; height: 100%; max-height: 110px; object-fit: contain; }
+.kg-opt.img { min-height: 96px; }
+.kg-opt.img.sm { min-height: 0; }
+.kg-card.img.tiny .kg-photo { max-height: 64px; }
+.kg-slot .kg-photo { max-height: 64px; }
+.kg-drawwrap .kg-photo.drawbg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: .95; z-index: 0; border-radius: 18px; }
+.kg-drawwrap canvas { z-index: 2; }
+.kg-bin { position: relative; overflow: hidden; }
+.kg-bin .kg-photo.binbg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .3; border-radius: 0; }
+.kg-bin-in { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
+.kg-bin-in .kg-photo.inchip { width: 34px; height: 34px; object-fit: cover; border-radius: 8px; }
+.kg-ideas { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.kg-idea { border: 0; background: #fff3d6; color: #7a5a12; border-radius: 999px; padding: 8px 12px; font: 700 14px inherit; text-align: right; }
+.kg-concept { text-align: center; padding: 0 6px; line-height: 1.7; }
+@media (min-width: 600px) {
+  .kg-photo.big { max-height: 46vh; }
+  .kg-card.img .kg-photo, .kg-opt.img .kg-photo { max-height: 150px; }
+}
+
+/* صورة ناقصة: بلوك هادي بدل أيقونة الصورة المكسورة */
+.kg-photo.ph { display: grid; place-items: center; width: 100%; min-height: 64px; background: #f5eee1; color: #c3b39a;
+  border-radius: 12px; font-size: 24px; }
+.kg-photo.ph.big, .kg-photo.ph.scene, .kg-photo.ph.q { min-height: 130px; }
+.kg-photo.ph.thumb { min-height: 0; height: 48px; font-size: 18px; }
+
+/* قائمة الدروس: عمود واحد لحد ٩٠٠px، والعنوان العربي يلفّ من غير ما يتقطع */
+.kg-lessons { grid-template-columns: 1fr !important; }
+@media (min-width: 900px) { .kg-lessons { grid-template-columns: 1fr 1fr !important; } }
+.kg-lesson { min-width: 0; }
+.kg-lesson-body { min-width: 0; }
+.kg-lesson-body b { font-size: 15px; line-height: 1.45; white-space: normal; overflow-wrap: anywhere; }
+.kg-photo.ph.thumb { width: 48px; min-width: 48px; max-width: 48px; height: 48px; min-height: 0; flex: none; font-size: 18px; }
+.kg-photo.ph { max-width: 100%; }

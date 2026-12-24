@@ -607,7 +607,7 @@ export default function App() {
                 <NavIcon name="settings" size={24} />
               </button>
               <FullScreenButton />
-              <h1 className="title">{t("يلا نتعلم")}</h1>
+              <h1 className="title">{t("تميم")}</h1>
               <motion.button
                 className="photo"
                 whileTap={{ scale: 0.96 }}

@@ -5,6 +5,7 @@ export default {
   "تميم": "Tamim",
   "تميم مؤمن اللبان": "Tamim Momen Ellaban",
   "يلا نتعلم": "Let's Learn",
+  "تميم": "Tamim",
   "يلا بينا نذاكر يا تميم": "Let's learn together, Tamim",
 
   /* ===== المدح والتصحيح ===== */
