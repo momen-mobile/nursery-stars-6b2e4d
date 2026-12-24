@@ -153,7 +153,9 @@
   .kg-match { align-items: start; }
   .kg-col { gap: 6px; }
   .kg-opt.sm { min-height: 0; height: 54px; }
-  .kg-opt { min-height: 0; height: 64px; }
+  .kg-opt { min-height: 0 !important; height: 64px; }
+  .kg-opt.sm { min-height: 0 !important; height: 54px; }
+  .kg-card { min-height: 0 !important; }
   .kg-options { align-items: start; }
   .kg-wrap { padding-bottom: 118px; }
   .kg-stage { padding: 4px; }
