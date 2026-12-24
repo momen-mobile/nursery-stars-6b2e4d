@@ -373,6 +373,7 @@ export function DailyTab() {
 export function QuranTab() {
   const [open, setOpen] = useState(null);
   const [playing, setPlaying] = useState(false);
+  const [ytPlay, setYtPlay] = useState(false);
   const [loop, setLoop] = useState(false);
   const [missing, setMissing] = useState({});
   const [blocked, setBlocked] = useState({});
@@ -512,14 +513,20 @@ export function QuranTab() {
           )}
           {videoId && (
             <div className="quran-video">
-              <iframe
-                src={`https://www.youtube-nocookie.com/embed/${videoId}?rel=0&modestbranding=1&playsinline=1`}
-                title={open.name}
-                allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="strict-origin-when-cross-origin"
-              />
+              {ytPlay ? (
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${videoId}?rel=0&modestbranding=1&playsinline=1&autoplay=1`}
+                  title={open.name}
+                  allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                  referrerPolicy="strict-origin-when-cross-origin"
+                />
+              ) : (
+                <button className="yt-poster" onClick={() => setYtPlay(true)} aria-label={t("شغّل الفيديو")}>
+                  <img src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`} alt="" loading="lazy" decoding="async" />
+                  <span className="yt-play" aria-hidden="true">▶</span>
+                </button>
+              )}
             </div>
           )}
         </div>
