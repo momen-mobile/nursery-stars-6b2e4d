@@ -430,7 +430,11 @@ function Player({ lesson, unitPath, starTotal, onExit, onFinish }) {
   const V = { story: StoryView, vocab: VocabView, mcq: ChoiceView, multi: MultiView, match: MatchView, sort: SortView, order: OrderView, draw: DrawView, open: OpenView, rate: OpenView }[sc.b.type] || OpenView;
   const scored = SCORED.includes(sc.b.type);
   const nItems = (PER_ITEM.includes(sc.b.type) && (sc.b.items || []).length) || 1;
-  const counter = ar(i + 1) + " / " + ar(screens.length);
+  const stepsOf = (s) => 1 + (s.b.type === "story" ? ((s.b.scenes || []).length || 1) : 1);
+  const steps = screens.reduce((n, s) => n + stepsOf(s), 0);
+  const before = screens.slice(0, i).reduce((n, s) => n + stepsOf(s), 0);
+  const cur = before + 1 + (opened ? (sc.b.type === "story" && sub.n > 1 ? sub.k + 1 : 1) : 0);
+  const counter = ar(cur) + " / " + ar(steps);
   const canNext = !scored || solved[i];
   const concept = sc.b.concept || sc.b.tapText || "";
   return (
@@ -439,7 +443,7 @@ function Player({ lesson, unitPath, starTotal, onExit, onFinish }) {
         <button className="back" onClick={() => { sfx.tap(); onExit(); }} aria-label="رجوع">→</button>
         <div className="gmeta">
           <b>{lesson.title}</b>
-          <div className="pbar"><i style={{ width: ((i + (solved[i] ? 1 : 0)) / screens.length) * 100 + "%" }} /></div>
+          <div className="pbar"><i style={{ width: (cur / steps) * 100 + "%" }} /></div>
         </div>
         <span className="gstars">{ar(starTotal || 0)} ⭐</span>
       </div>
@@ -447,7 +451,7 @@ function Player({ lesson, unitPath, starTotal, onExit, onFinish }) {
         <div className="kg-stagewrap" key={i + (opened ? "o" : "c")}>
           {!opened ? (
             <div className="stage-card concept">
-              <p className="cmeta">{sc.b.heading || lesson.title}</p>
+              {(sc.b.heading || "") !== lesson.title && sc.b.heading ? <p className="cmeta">{sc.b.heading}</p> : null}
               {sc.b.image && <div className="cimg"><Img src={sc.b.image} /></div>}
               <h2 className="chead">
                 <span>{sc.b.heading || lesson.title}</span>
