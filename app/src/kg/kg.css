@@ -161,6 +161,8 @@
   .kg-pbar { display: none; }
   .kg-pmeta { margin: 0 0 2px; }
   .kg-col { grid-template-rows: repeat(4, 40px); }
+  .kg-opt .kg-swatch, .kg-card .kg-swatch { width: 26px !important; height: 26px !important; }
+  .kg-opt.sm .kg-swatch { width: 26px !important; height: 26px !important; }
   .kg-opt.sm { height: 40px !important; }
   .kg-type { display: none; }
   .kg-top { margin-bottom: 2px; }
@@ -178,4 +180,16 @@
   .kg-pmeta { font-size: 11px; }
   .kg-done { padding: 14px; }
   .kg-trophy { font-size: 34px; }
+}
+
+/* swatches follow the size of the row they sit in */
+.kg-opt .kg-swatch, .kg-card .kg-swatch { width: 46px !important; height: 46px !important; }
+.kg-opt.sm .kg-swatch { width: 40px !important; height: 40px !important; }
+.kg-opt .kg-art, .kg-opt .kg-emoji, .kg-card .kg-art, .kg-card .kg-emoji { max-width: 100%; max-height: 100%; }
+.kg-lesson-body small { display: block; }
+
+@media (orientation: landscape) and (max-height: 560px) {
+  .kg-opt .kg-swatch, .kg-card .kg-swatch { width: 26px !important; height: 26px !important; }
+  .kg-opt.sm .kg-swatch { width: 26px !important; height: 26px !important; }
+  .kg-opt.sm { padding: 2px !important; }
 }

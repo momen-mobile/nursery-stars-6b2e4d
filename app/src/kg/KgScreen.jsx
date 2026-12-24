@@ -438,7 +438,7 @@ export default function KgScreen({ onExit }) {
                 onClick={() => { sfx.tap(); setView({ name: "units", year: y }); }}>
                 <span className="kg-year-badge">{y.label}</span>
                 <span className="kg-year-name">{y.sub}</span>
-                <span className="kg-year-sub">{ar(y.units.length)} وحدات · {lessons ? ar(lessons) + " دروس" : "لسه بنجهزه"}</span>
+                <span className="kg-year-sub">{ar(y.units.length)} وحدات</span><span className="kg-year-sub">{lessons ? ar(lessons) + " دروس" : "لسه بنجهزه"}</span>
                 {done > 0 && <span className="kg-year-sub">خلصت {ar(done)}</span>}
               </motion.button>
             );
@@ -459,7 +459,7 @@ export default function KgScreen({ onExit }) {
               style={{ "--u": u.color }}
               onClick={() => { if (u.soon) return; sfx.tap(); setView({ name: "lessons", year: y, unit: u }); }}>
               <span className="kg-unit-title">{u.title}</span>
-              <span className="kg-unit-sub">{u.book} · {u.soon ? "لسه بنجهزه" : ar(u.lessons.length) + " دروس"}</span>
+              <span className="kg-unit-sub">{u.book}</span><span className="kg-unit-sub">{u.soon ? "لسه بنجهزه" : ar(u.lessons.length) + " دروس"}</span>
             </button>
           ))}
         </div>
@@ -480,7 +480,7 @@ export default function KgScreen({ onExit }) {
                 <span className="kg-lesson-num">{ar(k + 1)}</span>
                 <span className="kg-lesson-body">
                   <b>{l.title}</b>
-                  <small>{l.book} · {ar(l.screens.length)} شاشة</small>
+                  <small>{l.book}</small><small>{ar(l.screens.length)} شاشة</small>
                 </span>
                 <span className="kg-lesson-star">{stars[key] ? "⭐".repeat(Math.min(stars[key], 3)) : ""}</span>
               </button>
