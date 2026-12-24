@@ -309,3 +309,22 @@ body.kg-playing .app.has-dock { padding-bottom: 0 !important; }
 
 .kg-engine .kg-player > .stage-card { flex:1 1 auto; }
 .kg-engine .kg-player > .stage-card.start { justify-content:flex-start; }
+
+/* كارتهم: ٥٨٪ من الشاشة، الشريط السفلى بعد الكارت مش ملزوق في الآخر */
+.kg-engine .kg-player { display:block; min-height:0; }
+.kg-engine .kg-stagewrap { display:block; }
+.kg-engine .kg-stagewrap > .stage-card, .kg-engine .kg-player > .stage-card { flex:none; min-height:58svh; display:block; padding:20px 16px 22px; }
+.kg-engine .gbar .gmeta b { text-align:right; }
+.kg-engine .gbar { gap:10px; }
+.kg-engine .concept { display:block; text-align:center; }
+.kg-engine .concept .cmeta { margin:0 0 8px; text-align:right; font-size:14px; font-weight:800; color:#8a7a63; }
+.kg-engine .concept .cimg { display:grid; place-items:center; min-height:110px; margin:6px 0 10px; }
+.kg-engine .concept .cimg .opic { max-height:140px; }
+.kg-engine .concept .chead { display:flex; align-items:center; justify-content:center; gap:10px; margin:6px 0 8px; }
+.kg-engine .concept .chead .spk { width:46px; height:46px; min-width:46px; font-size:20px; }
+.kg-engine .concept .say { font-weight:700; }
+.kg-engine .concept .go { margin:14px auto 0; }
+
+.kg-engine .concept .chead span { background:none; padding:0; font-size:inherit; font-weight:800; }
+.kg-engine .concept .chead { justify-content:center; }
+.kg-engine .concept .say { font-size:clamp(20px,5vw,25px); font-weight:700; line-height:1.9; }

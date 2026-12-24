@@ -430,29 +430,31 @@ function Player({ lesson, unitPath, starTotal, onExit, onFinish }) {
   const V = { story: StoryView, vocab: VocabView, mcq: ChoiceView, multi: MultiView, match: MatchView, sort: SortView, order: OrderView, draw: DrawView, open: OpenView, rate: OpenView }[sc.b.type] || OpenView;
   const scored = SCORED.includes(sc.b.type);
   const nItems = (PER_ITEM.includes(sc.b.type) && (sc.b.items || []).length) || 1;
-  const counter = sub.n > 1 ? ar(sub.k + 1) + " / " + ar(sub.n) : (nItems > 1 ? ar(sc.i + 1) + " / " + ar(nItems) : ar(i + 1) + " / " + ar(screens.length));
+  const counter = ar(i + 1) + " / " + ar(screens.length);
   const canNext = !scored || solved[i];
   const concept = sc.b.concept || sc.b.tapText || "";
   return (
     <div className="kg-player">
       <div className="gbar">
-        <span className="gstars">⭐ {ar(starTotal || 0)}</span>
+        <button className="back" onClick={() => { sfx.tap(); onExit(); }} aria-label="رجوع">→</button>
         <div className="gmeta">
           <b>{lesson.title}</b>
           <div className="pbar"><i style={{ width: ((i + (solved[i] ? 1 : 0)) / screens.length) * 100 + "%" }} /></div>
         </div>
-        <button className="back" onClick={() => { sfx.tap(); onExit(); }} aria-label="رجوع">→</button>
+        <span className="gstars">{ar(starTotal || 0)} ⭐</span>
       </div>
 
         <div className="kg-stagewrap" key={i + (opened ? "o" : "c")}>
           {!opened ? (
             <div className="stage-card concept">
-              <h2><span>{KIND[sc.b.type] || ""}</span>{sc.b.heading || lesson.title}</h2>
-              {concept && <p className="say">{concept}</p>}
-              <div className="row center" style={{ marginTop: 10 }}>
+              <p className="cmeta">{sc.b.heading || lesson.title}</p>
+              {sc.b.image && <div className="cimg"><Img src={sc.b.image} /></div>}
+              <h2 className="chead">
+                <span>{sc.b.heading || lesson.title}</span>
                 <button className="spk" onClick={replay} aria-label="اسمع الشرح">🔊</button>
-                <button className="go" onClick={() => { sfx.tap(); setOpened(true); }}>يلا نجرّب!</button>
-              </div>
+              </h2>
+              {concept && <p className="say">{concept}</p>}
+              <button className="go" onClick={() => { sfx.tap(); setOpened(true); }}>يلا نجرّب!</button>
             </div>
           ) : (
             <div className="stage-card">
@@ -462,7 +464,7 @@ function Player({ lesson, unitPath, starTotal, onExit, onFinish }) {
         </div>
 
       <div className="gnav">
-        <button className="nbtn next skip" onClick={() => { sfx.tap(); jump(i + 1); }}>تخطّي</button>
+        <button className={"nbtn " + (opened ? "next skip" : "next ready")} onClick={() => { sfx.tap(); if (!opened) setOpened(true); else jump(i + 1); }}>{opened ? "تخطّي" : "التالي"}</button>
         <span className="where">{counter}</span>
         <button className={"nbtn circle " + (canNext ? "next ready" : "next")} disabled={!canNext}
           onClick={() => { sfx.tap(); if (!opened) setOpened(true); else jump(i + 1); }} aria-label="التالي">▶</button>
