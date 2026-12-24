@@ -490,3 +490,87 @@ body.kg-playing .app.has-dock { padding-bottom: 0 !important; }
     object-fit: contain; margin: 0 auto;
   }
 }
+
+/* ===== المشهد: الصورة جوه الكارت بالظبط، والأزرار سطر لوحدها ===== */
+@media (orientation: landscape) and (max-height: 600px) {
+  .kg-engine .story-where { font-size: 11px; font-weight: 800; color: #8a7a63; margin-inline-start: 6px; }
+  .kg-engine .kg-view:has(.storywrap) { display: flex; flex-direction: column; min-height: 0; height: 100%; }
+  .kg-engine .kg-view:has(.storywrap) > h2 { flex: 0 0 auto; }
+  .kg-engine .storywrap {
+    flex: 1 1 auto; min-height: 0;
+    grid-template-columns: 0.9fr 1.1fr;
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    align-content: stretch;
+  }
+  .kg-engine .storywrap > .stage {
+    grid-column: 1; grid-row: 1 / span 3;
+    display: flex; align-items: center; justify-content: center;
+    min-height: 0; min-width: 0; overflow: hidden;
+  }
+  .kg-engine .storywrap > .stage img,
+  .kg-engine .storywrap > .stage .opic {
+    width: auto; height: auto;
+    max-width: 100%; max-height: 100%;
+    object-fit: contain;
+  }
+  .kg-engine .storywrap > .text { grid-column: 2; grid-row: 1; text-align: right; }
+  .kg-engine .storywrap > .round.small { grid-column: 2; grid-row: 2; }
+  .kg-engine .kg-view:has(.storywrap) > .row.center {
+    flex: 0 0 auto; margin-top: 4px; gap: 6px; flex-wrap: nowrap; justify-content: center;
+  }
+}
+
+/* أقل من ٦٤٠px عرض: عمود واحد — النص فوق، الصورة تاخد الباقى، الأزرار سطر تحت */
+@media (orientation: landscape) and (max-height: 600px) and (max-width: 640px) {
+  .kg-engine .storywrap {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+  .kg-engine .storywrap > .text { grid-column: 1; grid-row: 1; text-align: center; }
+  .kg-engine .storywrap > .stage { grid-column: 1; grid-row: 2; }
+  .kg-engine .storywrap > .round.small { grid-column: 1; grid-row: 3; justify-self: center; }
+}
+
+/* شبكة أمان: الصورة عمرها ما تعدى ارتفاع الكارت ولا الشاشة */
+@media (orientation: landscape) and (max-height: 600px) {
+  .kg-engine .storywrap > .stage img,
+  .kg-engine .storywrap > .stage .opic { max-height: min(100%, 42svh); }
+}
+@media (orientation: landscape) and (max-height: 420px) {
+  .kg-engine .storywrap > .stage img,
+  .kg-engine .storywrap > .stage .opic { max-height: min(100%, 30svh); }
+}
+
+/* الحاوية نفسها كمان متعديش ارتفاع الصورة المسموح */
+@media (orientation: landscape) and (max-height: 600px) {
+  .kg-engine .storywrap > .stage { max-height: 42svh; }
+}
+@media (orientation: landscape) and (max-height: 420px) {
+  .kg-engine .storywrap > .stage { max-height: 30svh; }
+}
+
+/* عمودين: الصورة تاخد ارتفاع العمود كامل بدل ما تفضل صغيرة */
+@media (orientation: landscape) and (max-height: 600px) and (min-width: 521px) {
+  .kg-engine .storywrap > .stage { height: 100%; max-height: 42svh; }
+  .kg-engine .storywrap > .stage img,
+  .kg-engine .storywrap > .stage .opic {
+    height: 100%; width: auto; max-width: 100%; max-height: 100%; object-fit: contain;
+  }
+}
+
+/* عمودين (٦٤١px+): ارتفاع ثابت للصورة عشان تاخد مساحة العمود من غير ما تطلع بره الكارت */
+@media (orientation: landscape) and (max-height: 600px) and (min-width: 641px) {
+  .kg-engine .storywrap > .stage { height: 32svh; max-height: 32svh; }
+  .kg-engine .storywrap > .stage img,
+  .kg-engine .storywrap > .stage .opic { height: 100%; width: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
+}
+@media (orientation: landscape) and (max-height: 420px) and (min-width: 641px) {
+  .kg-engine .storywrap > .stage { height: 28svh; max-height: 28svh; }
+}
+
+/* عمود واحد (≤٦٤٠px): الصورة بارتفاع محدد، مش ١٠٠٪ */
+@media (orientation: landscape) and (max-height: 600px) and (max-width: 640px) {
+  .kg-engine .storywrap > .stage { height: auto; max-height: 30svh; }
+  .kg-engine .storywrap > .stage img,
+  .kg-engine .storywrap > .stage .opic { height: auto; width: auto; max-width: 100%; max-height: 30svh; object-fit: contain; }
+}

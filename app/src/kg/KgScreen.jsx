@@ -108,7 +108,7 @@ function StoryView({ sc, base, onDone, has, onStep }) {
   useEffect(() => { onStep && onStep(i, scenes.length); }, [i, scenes.length]);
   return (
     <div className="kg-view">
-      <h2>{sc.b.heading}</h2>
+      <h2>{sc.b.heading} <span className="where story-where">{ar(i + 1)} من {ar(scenes.length)}</span></h2>
       <div className="storywrap">
         <div className="stage"><Img src={cur.img} /></div>
         <p className="text">{cur.text}</p>
@@ -116,7 +116,6 @@ function StoryView({ sc, base, onDone, has, onStep }) {
       </div>
       <div className="row center">
         <button className="nbtn" disabled={i === 0} onClick={() => { sfx.tap(); setI(i - 1); play(i - 1); }}>→ اللي فات</button>
-        <span className="where">{ar(i + 1)} من {ar(scenes.length)}</span>
         {i < scenes.length - 1
           ? <button className="nbtn" onClick={() => { sfx.tap(); setI(i + 1); play(i + 1); }}>اللي بعده ←</button>
           : <button className="go" onClick={() => { sfx.tap(); onDone(); }}>خلصت ✓</button>}
