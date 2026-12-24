@@ -157,7 +157,20 @@
   .kg-opt.sm { min-height: 0 !important; height: 54px; }
   .kg-card { min-height: 0 !important; }
   .kg-options { align-items: start; }
-  .kg-wrap { padding-bottom: 118px; }
+  .kg-wrap { padding-bottom: 96px; }
+  .kg-pbar { display: none; }
+  .kg-pmeta { margin: 0 0 2px; }
+  .kg-col { grid-template-rows: repeat(4, 40px); }
+  .kg-opt.sm { height: 40px !important; }
+  .kg-type { display: none; }
+  .kg-top { margin-bottom: 2px; }
+  .kg-title { font-size: 16px; }
+  .kg-match { align-items: start; }
+  .kg-screen-body { padding: 6px 8px; gap: 4px; }
+  .kg-ask { margin: 0; }
+  .kg-wrap { padding-top: 2px; padding-bottom: 96px; }
+  .kg-story { grid-template-columns: 74px 1fr; }
+  .kg-grid { grid-template-columns: repeat(auto-fit, minmax(74px, 1fr)); }
   .kg-stage { padding: 4px; }
   .kg-opt { min-height: 62px; padding: 6px; }
   .kg-card { padding: 6px 4px; }
