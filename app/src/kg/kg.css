@@ -420,3 +420,73 @@ body.kg-playing .app.has-dock { padding-bottom: 0 !important; }
   .kg-engine .kg-player > .stage-card.start h1 { grid-column: 2; grid-row: 2; margin: 0; font-size: clamp(16px, 2.6vw, 23px); }
   .kg-engine .kg-player > .stage-card.start .bigplay { grid-column: 2; grid-row: 3; padding: 8px 26px; font-size: 17px; animation: none; }
 }
+
+/* ===== شاشات اللاندسكيب الضيقة (568×320): عمود واحد + مفيش عنصر بره الكارت ===== */
+@media (orientation: landscape) and (max-height: 600px) {
+  .kg-engine .storywrap {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto auto;
+    align-content: start;
+  }
+  .kg-engine .storywrap > .stage { grid-column: 1; grid-row: 1; align-self: auto; overflow: hidden; display: grid; place-items: center; }
+  .kg-engine .storywrap > .text { grid-column: 1; grid-row: 2; text-align: center; }
+  .kg-engine .storywrap > .round.small { grid-column: 1; grid-row: 3; }
+  .kg-engine .storywrap > .row.center { grid-column: 1; grid-row: 4; }
+  .kg-engine .storywrap > .stage img,
+  .kg-engine .storywrap > .stage .opic {
+    max-height: 30svh; max-width: 100%; width: auto; height: auto;
+    object-fit: contain; margin-inline: auto;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 420px) {
+  .kg-engine .stage-card { padding: 6px 10px 8px !important; }
+  .kg-engine .concept .chead { font-size: 15px; gap: 6px; margin: 0 0 2px; }
+  .kg-engine .concept .chead .spk { width: 30px; height: 30px; min-width: 30px; font-size: 14px; }
+  .kg-engine .concept .say { font-size: 13px; line-height: 1.45; margin: 2px 0; }
+  .kg-engine .concept .go { padding: 6px 18px; font-size: 14px; margin: 4px auto 0; }
+  .kg-engine .concept .cimg { margin: 0; }
+  .kg-engine .concept .cimg .opic { max-height: 16svh; }
+  .kg-engine .gbar { padding: 1px 0 2px; margin-bottom: 3px; gap: 6px; }
+  .kg-engine .gnav { padding: 2px 0 2px; margin-top: 3px; }
+  .kg-engine .nbtn { padding: 5px 12px; font-size: 13px; }
+  .kg-engine .nbtn.circle { width: 36px; height: 36px; font-size: 15px; }
+  .kg-engine .where { font-size: 12px; }
+  .kg-engine .question, .kg-engine .kg-view > h2 { font-size: 14px; margin: 0 0 3px; }
+  .kg-engine .storywrap > .text { font-size: 12px; line-height: 1.5; }
+  .kg-engine .storywrap > .stage img { max-height: 26svh; }
+}
+
+/* 568×320: الشريطين فوق وتحت مضغوطين عشان الكارت ياخد المساحة */
+@media (orientation: landscape) and (max-height: 420px) {
+  .kg-engine .gbar { padding: 0; margin-bottom: 2px; min-height: 0; gap: 5px; }
+  .kg-engine .gbar .back { width: 32px; height: 32px; border-radius: 10px; font-size: 16px; }
+  .kg-engine .gstars { padding: 2px 8px; font-size: 12px; }
+  .kg-engine .gmeta b { font-size: 11px; }
+  .kg-engine .pbar { height: 6px; margin-top: 2px; }
+  .kg-engine .gnav { padding: 1px 0 2px; margin-top: 2px; min-height: 0; }
+  .kg-engine .nbtn { padding: 4px 10px; font-size: 12px; }
+  .kg-engine .nbtn.circle { width: 30px; height: 30px; font-size: 13px; }
+  .kg-engine .where { font-size: 11px; }
+  .kg-engine .kg-view { min-height: 0; }
+  .kg-engine .storywrap > .stage { min-height: 0; }
+  .kg-engine .storywrap > .stage img, .kg-engine .storywrap > .stage .opic { max-height: 22svh; }
+}
+
+/* بين ٥٢٠ و٧٠٠px عرض: عمودين تانى، بس الصورة متقاسة على عمودها */
+@media (orientation: landscape) and (max-height: 600px) and (min-width: 521px) {
+  .kg-engine .storywrap {
+    grid-template-columns: 0.85fr 1.15fr;
+    grid-template-rows: auto auto auto;
+    align-content: center;
+  }
+  .kg-engine .storywrap > .stage { grid-column: 1; grid-row: 1 / span 3; overflow: hidden; display: grid; place-items: center; }
+  .kg-engine .storywrap > .text { grid-column: 2; grid-row: 1; text-align: right; }
+  .kg-engine .storywrap > .round.small { grid-column: 2; grid-row: 2; }
+  .kg-engine .storywrap > .row.center { grid-column: 2; grid-row: 3; }
+  .kg-engine .storywrap > .stage img,
+  .kg-engine .storywrap > .stage .opic {
+    width: auto; height: auto; max-width: 100%; max-height: 100%;
+    object-fit: contain; margin: 0 auto;
+  }
+}
