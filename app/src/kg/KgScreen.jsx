@@ -69,16 +69,16 @@ function Guide({ kind }) {
     "room": <g><rect x="60" y="100" width="180" height="140" rx="10" {...stroke} /><path d="M60 170 H240" {...stroke} /></g>,
     "letters-row": <g><path d="M40 160 V 90" {...stroke} /><path d="M85 150 Q100 180 115 150" {...stroke} /><path d="M140 150 V 90 M140 120 H170 V 150" {...stroke} /><path d="M200 150 Q215 180 230 150" {...stroke} /><path d="M255 90 Q275 90 255 150" {...stroke} /></g>,
     "letter-alef": <g><path d="M150 90 V 230" {...stroke} /><path d="M132 72 Q150 58 168 72" {...stroke} /></g>,
-    "letter-beh": <g><path d="M60 150 Q150 230 240 150" {...stroke} /><circle cx="150" cy="205" r="9" fill="#c9b79a" /></g>,
+    "letter-beh": <g><path d="M60 150 Q150 230 240 150" {...stroke} /><circle cx="150" cy="212" r="11" fill="#c9b79a" /></g>,
     "letter-meem": <g><circle cx="150" cy="150" r="46" {...stroke} /><path d="M196 150 Q215 200 175 225" {...stroke} /></g>,
     "letter-hah": <g><path d="M70 140 Q150 215 230 140" {...stroke} /></g>,
-    "letter-jeem": <g><path d="M70 130 Q150 205 230 130" {...stroke} /><circle cx="150" cy="205" r="9" fill="#c9b79a" /></g>,
+    "letter-jeem": <g><path d="M70 130 Q150 205 230 130" {...stroke} /><circle cx="150" cy="212" r="11" fill="#c9b79a" /></g>,
     "letter-dal": <g><path d="M95 110 Q120 190 200 190" {...stroke} /></g>,
-    "letter-kha": <g><circle cx="150" cy="130" r="40" {...stroke} /><path d="M110 175 Q150 205 190 175" {...stroke} /><circle cx="150" cy="210" r="8" fill="#c9b79a" /></g>,
-    "letter-teh": <g><path d="M70 140 Q150 215 230 140" {...stroke} /><path d="M135 120 H 165" {...stroke} /><circle cx="150" cy="100" r="8" fill="#c9b79a" /></g>,
+    "letter-kha": <g><path d="M70 150 Q150 225 230 150" {...stroke} /><circle cx="150" cy="95" r="11" fill="#c9b79a" /></g>,
+    "letter-teh": <g><path d="M70 150 Q150 225 230 150" {...stroke} /><circle cx="130" cy="105" r="11" fill="#c9b79a" /><circle cx="170" cy="105" r="11" fill="#c9b79a" /></g>,
     "letter-lam": <g><path d="M150 70 V 200 Q150 235 115 235" {...stroke} /></g>,
     "letter-seen": <g><path d="M60 165 Q80 135 100 165 Q120 195 140 165 Q160 135 180 165 Q200 195 220 165" {...stroke} /></g>,
-    "letter-noon": <g><circle cx="150" cy="140" r="40" {...stroke} /><circle cx="150" cy="205" r="8" fill="#c9b79a" /></g>,
+    "letter-noon": <g><path d="M70 150 Q150 235 230 150" {...stroke} /><circle cx="150" cy="100" r="11" fill="#c9b79a" /></g>,
     "flower": <g><circle cx="150" cy="120" r="34" {...stroke} /><path d="M150 154 V 240" {...stroke} /><path d="M150 200 Q110 190 100 160" {...stroke} /><path d="M150 215 Q190 205 200 175" {...stroke} /></g>,
     "leaf": <g><path d="M90 200 Q150 60 220 110 Q170 230 90 200" {...stroke} /><path d="M100 195 Q150 150 205 120" {...stroke} /></g>,
     "seed": <g><path d="M110 240 V 150" {...stroke} /><path d="M110 150 Q150 110 190 150" {...stroke} /><path d="M60 240 H 240" {...stroke} /></g>,
@@ -346,7 +346,7 @@ function DrawView({ s, onDone }) {
   const wipe = () => { const c = cv.current; c.getContext("2d").clearRect(0, 0, c.width, c.height); setInked(0); };
   const colours = ["#e53935", "#1e88e5", "#43a047", "#fb8c00", "#8e24aa", "#2b2118"];
   return (
-    <div className="kg-screen-body">
+    <div className="kg-screen-body kg-drawbody">
       <p className="kg-ask">{s.ask}</p>
       <div className="kg-drawwrap">
         {s.art && <div className="kg-drawart"><Art art={s.art} size={80} /></div>}

@@ -114,10 +114,11 @@
   .kg-lessons { grid-template-columns: 1fr 1fr; }
   .kg-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
   .kg-opt { min-height: 120px; }
-  .kg-drawwrap { max-width: min(460px, 62vh); }
+  .kg-drawwrap { max-width: min(600px, 70vh); }
 }
 @media (min-width: 900px) {
   .kg-wrap { max-width: 1100px; }
+  .kg-drawwrap { max-width: min(640px, 72vh); }
   .kg-units { grid-template-columns: 1fr 1fr; }
   .kg-lessons { grid-template-columns: 1fr 1fr 1fr; }
   .kg-years { max-width: 720px; }
@@ -192,4 +193,11 @@
   .kg-opt .kg-swatch, .kg-card .kg-swatch { width: 26px !important; height: 26px !important; }
   .kg-opt.sm .kg-swatch { width: 26px !important; height: 26px !important; }
   .kg-opt.sm { padding: 2px !important; }
+}
+
+/* the tracing card fills tall screens instead of leaving the bottom empty */
+.kg-drawbody { align-content: space-between; min-height: 62vh; }
+@media (min-width: 600px) {
+  .kg-drawbody { min-height: 74vh; }
+  .kg-drawwrap { max-width: min(680px, 74vh); }
 }
