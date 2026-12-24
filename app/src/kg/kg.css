@@ -695,3 +695,75 @@ body.kg-playing .app.has-dock { padding-bottom: 0 !important; }
     gap: 8px; margin: 4px 0; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
   .kg-engine.kg-engine .palette [data-c] { width: 38px; height: 38px; flex: 0 0 auto; }
 }
+
+/* لاندسكيب قصير: تمرين التوصيل ٤ أعمدة (كل عمود جوّه ٢) عشان الصفوف تدخل في الكارت */
+@media (orientation: landscape) and (max-height: 600px) {
+  .kg-engine.kg-engine .match { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px 6px; }
+  .kg-engine.kg-engine .match .col { grid-column: span 2; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 6px; align-content: start; }
+  .kg-engine.kg-engine .match .ans.m { padding: 1px; border-width: 2px; border-radius: 12px; }
+  .kg-engine.kg-engine .match .opic { max-height: 15vh; padding: 1px; }
+}
+
+/* لاندسكيب قصير جدًا (568×320): ضغط إضافي عشان تمرين التوصيل يدخل بالكامل */
+@media (orientation: landscape) and (max-height: 340px) {
+  .kg-engine.kg-engine .stage-card { padding: 6px 10px 8px; }
+  .kg-engine.kg-engine .match { gap: 3px 5px; }
+  .kg-engine.kg-engine .match .col { gap: 3px 5px; }
+  .kg-engine.kg-engine .match .ans.m { padding: 0; border-width: 1px; }
+  .kg-engine.kg-engine .match .opic { max-height: 12vh; padding: 0; border-radius: 8px; }
+  .kg-engine.kg-engine .hintbox { font-size: 10px; line-height: 1.35; padding: 3px 7px; margin: 2px 0 0; }
+  .kg-engine.kg-engine .stage-card > h2, .kg-engine.kg-engine .question { font-size: 13px; margin: 0 0 2px; }
+  .kg-engine.kg-engine .gnav { padding: 2px 0; margin-top: 3px; }
+}
+
+@media (orientation: landscape) and (max-height: 340px) {
+  .kg-engine.kg-engine .match .opic { max-height: 11vh; }
+  .kg-engine.kg-engine .hintbox { padding: 2px 6px; line-height: 1.3; }
+}
+
+@media (orientation: landscape) and (max-height: 340px) {
+  .kg-engine.kg-engine .hintbox { margin: 0; }
+}
+
+@media (orientation: landscape) and (max-height: 340px) {
+  .kg-engine.kg-engine .stage-card { padding-bottom: 4px; }
+}
+
+/* العدّاد «٢ / ٢٨» يترتب منطقيًا من الشمال لليمين مهما كان اتجاه الأب */
+.kg-engine .where.step-where { direction: ltr; unicode-bidi: bidi-override; }
+
+/* لاندسكيب: أزرار الرسم والنص المفتوح والمفردات تدخل في الكارت */
+@media (orientation: landscape) and (max-height: 600px) {
+  .kg-engine.kg-engine .mini { min-height: 40px; padding: 8px 14px; }
+  .kg-engine.kg-engine textarea { min-height: 50px; max-height: 60px; font-size: 14px; padding: 6px 8px; border-width: 2px; }
+  .kg-engine.kg-engine .stage-card > .go, .kg-engine.kg-engine .kg-view > .go {
+    position: sticky; bottom: 0; z-index: 4; background: #fff; margin-top: auto; }
+  .kg-engine.kg-engine .vocab { grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 6px; }
+  .kg-engine.kg-engine .vocab .opic { max-height: 14vh; }
+  .kg-engine.kg-engine .vcard { padding: 3px; }
+}
+
+@media (orientation: landscape) and (max-height: 340px) {
+  .kg-engine.kg-engine .bins { gap: 4px; }
+  .kg-engine.kg-engine .bin { min-height: 44px; padding: 3px; }
+  .kg-engine.kg-engine .bin .opic { max-height: 10vh; }
+  .kg-engine.kg-engine .bin b { font-size: 12px; }
+  .kg-engine.kg-engine .pool { gap: 4px; }
+  .kg-engine.kg-engine .pool .tile { padding: 3px 8px; font-size: 12px; }
+  .kg-engine.kg-engine .pool .tile .opic { max-height: 9vh; }
+  .kg-engine.kg-engine .slots .slot .opic { max-height: 9vh; }
+}
+
+@media (orientation: landscape) and (max-height: 340px) {
+  .kg-engine.kg-engine .vocab { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
+    overflow-x: auto; gap: 6px; }
+  .kg-engine.kg-engine .vocab .opic { max-height: 12vh; }
+  .kg-engine.kg-engine .vcard b { font-size: 12px; }
+}
+
+@media (orientation: landscape) and (max-height: 340px) {
+  .kg-engine.kg-engine .cards.pics { grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); gap: 4px; }
+  .kg-engine.kg-engine .cards.pics .card { padding: 2px; }
+  .kg-engine.kg-engine .cards.pics .opic { max-height: 12vh; }
+  .kg-engine.kg-engine .cards .opic { max-height: 12vh; }
+}

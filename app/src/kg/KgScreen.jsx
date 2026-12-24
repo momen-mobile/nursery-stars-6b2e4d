@@ -475,7 +475,7 @@ function Player({ lesson, unitPath, starTotal, onExit, onFinish }) {
 
       <div className="gnav">
         <button className={"nbtn " + (opened ? "next skip" : "next ready")} onClick={() => { sfx.tap(); if (!opened) setOpened(true); else jump(i + 1); }}>{opened ? "تخطّي" : "التالي"}</button>
-        <span className="where">{counter}</span>
+        <span className="where step-where" dir="ltr">{counter}</span>
         <button className={"nbtn circle " + (canNext ? "next ready" : "next")} disabled={!canNext}
           onClick={() => { sfx.tap(); if (!opened) setOpened(true); else jump(i + 1); }} aria-label="التالي">▶</button>
       </div>
