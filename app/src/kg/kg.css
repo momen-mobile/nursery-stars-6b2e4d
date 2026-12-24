@@ -1133,8 +1133,7 @@ body.kg-playing .app.has-dock { padding-bottom: 0 !important; }
 
 @media (orientation: landscape) { .kg-engine.kg-engine .kg-view > .go { min-height: 40px !important; padding: 6px 16px !important; } }
 
-/* landscape round 4: give the cards row room by capping the question image when cards are present */
+/* landscape round 4: give the cards row room by trimming the question image when cards are present */
 @media (orientation: landscape) {
-  .kg-engine.kg-engine .kg-view:has(.cards.pics) > .qimgwrap { max-height: 20vh !important; overflow: hidden; }
-  .kg-engine.kg-engine .kg-view:has(.cards.pics) > .qimgwrap > .qimg { max-height: 100% !important; width: auto !important; object-fit: contain !important; }
+  .kg-engine.kg-engine .kg-view:has(.cards.pics) > .qimgwrap > .qimg { height: min(72px, 22vh) !important; width: auto !important; max-width: 100% !important; object-fit: contain !important; }
 }
