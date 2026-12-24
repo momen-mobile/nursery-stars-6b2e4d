@@ -987,3 +987,32 @@ body.kg-playing .app.has-dock { padding-bottom: 0 !important; }
   .kg-engine.kg-engine .kg-view:has(.drawwrap) > .go { background: var(--leaf); color: #fff; }
   .kg-engine.kg-engine .kg-view:has(.drawwrap) > .go:disabled { opacity: .55; }
 }
+
+@media (orientation: landscape) and (max-height: 600px) {
+  .kg-engine.kg-engine .kg-view:has(.drawwrap) > .mini {
+    grid-column: 1; grid-row: 3; justify-self: end; align-self: center; margin: 0 6px 0 0; }
+  .kg-engine.kg-engine .kg-view:has(.drawwrap) > .go { grid-column: 1; grid-row: 3; justify-self: center; }
+  .kg-engine.kg-engine .kg-view:has(.drawwrap) > .palette { grid-column: 2; grid-row: 1 / 4; }
+}
+
+@media (orientation: landscape) and (max-height: 420px) {
+  .kg-engine.kg-engine .bins { gap: 2px; }
+  .kg-engine.kg-engine .bin { padding: 2px; min-height: 40px; }
+  .kg-engine.kg-engine .hintbox { font-size: 10px; line-height: 1.2; padding: 2px 6px; margin: 2px 0 0; }
+  .kg-engine.kg-engine .cards.pics { max-width: 100%; }
+  .kg-engine.kg-engine .cards.pics .card { min-width: 0; }
+}
+
+@media (orientation: landscape) and (max-height: 420px) {
+  .kg-engine.kg-engine .match .opic { max-height: 13vh; }
+  .kg-engine.kg-engine .match .ans.m { padding: 1px; }
+  .kg-engine.kg-engine .match { gap: 3px 8px; }
+}
+
+@media (orientation: landscape) and (max-height: 420px) {
+  .kg-engine.kg-engine .bin .opic { max-height: 12vh; }
+  .kg-engine.kg-engine .bin b { font-size: 12px; }
+  .kg-engine.kg-engine .pool .tile .opic { max-height: 10vh; }
+  .kg-engine.kg-engine .pool .tile { padding: 2px 8px; font-size: 12px; }
+  .kg-engine.kg-engine .hintbox { font-size: 9px; line-height: 1.15; padding: 1px 5px; max-height: 26px; overflow: hidden; }
+}

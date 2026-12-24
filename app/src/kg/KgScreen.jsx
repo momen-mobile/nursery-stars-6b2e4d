@@ -365,8 +365,8 @@ function DrawView({ sc, onDone }) {
         {colours.map((c) => (
           <button key={c} style={{ background: c }} className={c === col ? "on" : ""} onClick={() => { sfx.tap(); setCol(c); }} aria-label="لون" />
         ))}
-        <button className="mini" onClick={wipe}>امسح</button>
       </div>
+      <button className="mini" onClick={wipe}>امسح</button>
       <button className="go" disabled={inked < 8} onClick={() => { sfx.correct(); playUrl("/arabic/v/bravo1.m4a"); onDone(); }}>
         {inked < 8 ? "ارسم بصباعك الأول ✍️" : "خلصت ✓"}
       </button>
