@@ -332,3 +332,6 @@ body.kg-playing .app.has-dock { padding-bottom: 0 !important; }
 /* صورة المشهد: كاملة بنسبتها الطبيعية، مفيش قص ولا أشرطة */
 .kg-engine .stage { aspect-ratio:auto; max-height:none; overflow:visible; background:transparent; }
 .kg-engine .stage img, .kg-engine .stage .opic { width:auto; height:auto; max-width:100%; max-height:44vh; object-fit:contain; display:block; margin-inline:auto; }
+
+/* غلاف شاشة البداية: الصورة كاملة بنسبتها (contain) زي شاشتهم */
+.kg-engine .stage-card.start .cover, .kg-engine .start .cover { width:100%; height:auto; max-height:44vh; object-fit:contain; background:#fff; border-radius:20px; margin-bottom:10px; }

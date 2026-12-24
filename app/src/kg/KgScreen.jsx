@@ -451,7 +451,7 @@ function Player({ lesson, unitPath, starTotal, onExit, onFinish }) {
         <div className="kg-stagewrap" key={i + (opened ? "o" : "c")}>
           {!opened ? (
             <div className="stage-card concept">
-              {(sc.b.heading || "") !== lesson.title && sc.b.heading ? <p className="cmeta">{sc.b.heading}</p> : null}
+              
               {sc.b.image && <div className="cimg"><Img src={sc.b.image} /></div>}
               <h2 className="chead">
                 <span>{sc.b.heading || lesson.title}</span>
@@ -596,14 +596,14 @@ export default function KgScreen({ onExit }) {
           <div className="kg-player">
             <div className="gbar">
               <span className="gstars">⭐ {ar(Object.values(stars).reduce((a, b) => a + b, 0))}</span>
-              <div className="gmeta"><b>{view.unit.title}</b></div>
+              <div className="gmeta"><b>{lesson.title}</b></div>
               <button className="back" onClick={() => { sfx.tap(); back(); }} aria-label="رجوع">→</button>
             </div>
             <div className="stage-card start">
               {lesson.cover && <Img src={lesson.cover} className="cover" />}
               <span className="tag">{lesson.tag || view.unit.title}</span>
               <h1>{lesson.title}</h1>
-              <button className="bigplay" onClick={() => { sfx.tap(); setStarted(true); }}>يلا نلعب</button>
+              <button className="bigplay" onClick={() => { sfx.tap(); setStarted(true); }}>{lesson.startLabel || "يلا نلعب ▶"}</button>
             </div>
           </div>
         ) : (
