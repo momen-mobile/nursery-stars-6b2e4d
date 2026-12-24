@@ -145,10 +145,10 @@ function Card({ item, index, onPlay }) {
           ) : null}
         </span>
       </span>
-      <span className="media-title">{item.t}</span>
-      <span className="media-desc">{item.d}</span>
-      <span className="media-needs">{item.n}</span>
-      <span className="media-acct">{item.a}</span>
+      <span className="media-title" dir={item.l === "en" ? "ltr" : undefined} style={item.l === "en" ? { textAlign: "left" } : undefined}>{item.t}</span>
+      <span className="media-desc" dir={item.l === "en" ? "ltr" : undefined} style={item.l === "en" ? { textAlign: "left" } : undefined}>{item.d}</span>
+      <span className="media-needs" dir={item.l === "en" ? "ltr" : undefined} style={item.l === "en" ? { textAlign: "left" } : undefined}>{item.n}</span>
+      <span className="media-acct" dir={item.l === "en" ? "ltr" : undefined} style={item.l === "en" ? { textAlign: "left" } : undefined}>{item.a}</span>
     </motion.button>
   );
 }

@@ -2066,3 +2066,23 @@ body {
   .know-grid, .media-grid, .jobs-grid, .clay-grid, .social-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
   .meal-items { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
 }
+
+/* ===== دفعة إصلاحات ٢٤/١٢: عناوين تحت الهيدر، جريد مش تحت البار، نص مش طالع بره الكارت ===== */
+@media (orientation: landscape) and (max-height: 600px) {
+  .tabpage { padding-top: 2px; }
+  .tabpage > .h2, .tab-head-row .h3 { margin-top: 0; line-height: 1.25; }
+  .meal, .checklist-box, .know-card, .job-card { overflow-wrap: anywhere; }
+  .checklist-grid, .memory-grid, .games-grid, .daily-grid, .social-grid { padding-bottom: 10px; }
+  .quran-video { aspect-ratio: 16 / 9; }
+  .surah-card { min-height: 44px; }
+}
+/* عنوان الفيديو: خلفية داكنة مضمونة ورا أي نص فوق صورة */
+.video-title, .vid-title, .quran-video-note { background: rgba(24, 20, 16, .82); color: #fff; border-radius: 10px; padding: 4px 10px; }
+/* نص إنجليزى جوه كارت عربى: مفيش قص ولا قلب حروف، والكارت يتمدّد */
+.media-title, .media-desc, .media-needs { overflow-wrap: anywhere; white-space: normal; }
+[dir="ltr"].media-title, [dir="ltr"].media-desc, [dir="ltr"].media-needs, [dir="ltr"].media-acct { text-align: left; direction: ltr; unicode-bidi: isolate; }
+.media-acct[dir="ltr"] { white-space: normal; text-overflow: clip; }
+@media (orientation: landscape) and (max-height: 600px) {
+  .media-card, .media-card .media-desc { max-height: none; }
+  .media-grid { align-items: start; }
+}

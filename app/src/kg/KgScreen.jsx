@@ -595,9 +595,9 @@ export default function KgScreen({ onExit }) {
         {!started ? (
           <div className="kg-player">
             <div className="gbar">
-              <span className="gstars">⭐ {ar(Object.values(stars).reduce((a, b) => a + b, 0))}</span>
-              <div className="gmeta"><b>{lesson.title}</b></div>
               <button className="back" onClick={() => { sfx.tap(); back(); }} aria-label="رجوع">→</button>
+              <div className="gmeta"><b>{lesson.title}</b></div>
+              <span className="gstars">{ar(Object.values(stars).reduce((a, b) => a + b, 0))} ⭐</span>
             </div>
             <div className="stage-card start">
               {lesson.cover && <Img src={lesson.cover} className="cover" />}

@@ -291,7 +291,7 @@ export function DailyTab() {
 
       <section className="meal checklist-box">
         <div className="tab-head-row">
-          <h3 className="h3">{t("جدول يومي النهاردة ({a} / {b} ⭐)", { a: doneCount, b: DAILY_CHECKLIST.length })}</h3>
+          <h3 className="h3">{t("جدول يومي النهاردة")} <span dir="ltr">{doneCount} / {DAILY_CHECKLIST.length}</span> ⭐</h3>
         </div>
         <div className="checklist-grid">
           {DAILY_CHECKLIST.map((h) => {
@@ -505,7 +505,7 @@ export function QuranTab() {
         </div>
         <div className={"quran-card" + (videoId ? " has-video" : "")}>
           {text.ayahs.map((ay, i) => (
-            <p key={i} className="ayah">{ay}</p>
+            <p key={i} className="ayah">{ay.replace(/[ۭ۟۠]/g, "")}</p>
           ))}
           {!open.yt && open.comp && (
             <p className="hint quran-video-note">{t("السورة جوه الفيديو ده")}</p>
