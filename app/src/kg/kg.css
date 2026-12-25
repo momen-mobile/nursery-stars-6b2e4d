@@ -1195,7 +1195,8 @@ body.kg-playing .app.has-dock { padding-bottom: 0 !important; }
     display: flex; flex-direction: column; gap: 6px; flex: 1 1 auto; min-height: 0; overflow: hidden;
   }
   .kg-engine.kg-engine .kg-player .kg-stagewrap > .stage-card:not(.start) > .kg-view > .go { flex: 0 0 auto; align-self: center; }
-  .kg-engine.kg-engine .kg-player .kg-stagewrap > .stage-card:not(.start) > .kg-view > .qimgwrap { flex: 0 1 auto; min-height: 0; }
+  .kg-engine.kg-engine .kg-player .kg-stagewrap > .stage-card:not(.start) > .kg-view > .qimgwrap { flex: 0 1 auto; min-height: 0; overflow: hidden; border-radius: 12px; }
+  .kg-engine.kg-engine .kg-player .kg-stagewrap > .stage-card:not(.start) > .kg-view > .qimgwrap img { object-fit: contain; display: block; margin: 0 auto; }
   .kg-engine.kg-engine .kg-player .kg-stagewrap > .stage-card:not(.start) > .kg-view > .qimgwrap .qimg,
   .kg-engine.kg-engine .kg-player .kg-stagewrap > .stage-card:not(.start) > .kg-view > .qimgwrap img { max-height: 100%; }
   .kg-engine.kg-engine .kg-player .kg-stagewrap > .stage-card:not(.start) > .kg-view > .cards.pics { flex: 1 1 auto; min-height: 92px; height: auto; }
