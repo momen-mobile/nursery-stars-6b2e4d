@@ -1210,3 +1210,9 @@ body.kg-playing .app.has-dock { padding-bottom: 0 !important; }
     max-height: 46px !important; min-height: 0 !important; width: auto !important; max-width: 100% !important; object-fit: contain !important;
   }
 }
+
+/* landscape short: a cards.pics activity shows its items in the row, so the scene strip is dropped rather than squeezed */
+@media (orientation: landscape) and (max-height: 400px) {
+  .kg-engine.kg-engine .kg-player .kg-stagewrap > .stage-card:not(.start) > .kg-view:has(.cards.pics) > .qimgwrap { display: none; }
+  .kg-engine.kg-engine .kg-player .kg-stagewrap > .stage-card:not(.start) > .kg-view > .cards.pics { min-height: 112px; }
+}
