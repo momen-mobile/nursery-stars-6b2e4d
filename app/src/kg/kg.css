@@ -1325,7 +1325,7 @@ body.kg-playing .app.has-dock { padding-bottom: 0 !important; }
   .kg-engine.kg-engine .kg-view:has(.drawwrap) > .palette { min-height: 32px; height: 32px; gap: 4px; }
   .kg-engine.kg-engine .kg-view:has(.drawwrap) > .palette > button { width: 32px; height: 32px; min-width: 32px; min-height: 32px; padding: 0; }
   .kg-engine.kg-engine .kg-view:has(.drawwrap) > .mini { min-height: 30px; height: 30px; padding: 2px 14px; font-size: 14px; }
-  .kg-engine.kg-engine .kg-view:has(.drawwrap) > .go { min-height: 34px; height: 34px; padding: 2px 18px; margin: 0; }
+  .kg-engine.kg-engine .kg-view:has(.drawwrap) > .go { min-height: 34px !important; height: 34px !important; padding: 2px 18px !important; margin: 0 !important; }
   .kg-engine.kg-engine .kg-view:has(.drawwrap) > .mini { margin: 0; }
   .kg-engine.kg-engine .kg-view:has(.drawwrap) > .palette { margin: 0; }
 }
