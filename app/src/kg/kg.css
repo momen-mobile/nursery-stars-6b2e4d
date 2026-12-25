@@ -1176,3 +1176,14 @@ body.kg-playing .app.has-dock { padding-bottom: 0 !important; }
   .kg-engine.kg-engine .pool .opic[data-big], .kg-engine.kg-engine .slots .opic[data-big],
   .kg-engine.kg-engine .bins .opic[data-big], .kg-engine.kg-engine .bin .opic[data-big] { min-height: 70px !important; }
 }
+
+/* landscape round 6: the 120px image floor must not win over the question-image cap when a cards row is present */
+@media (orientation: landscape) {
+  .kg-engine.kg-engine .kg-view:has(.cards.pics) > .qimgwrap > .qimg {
+    height: min(70px, 21vh) !important;
+    min-height: 0 !important;
+    max-height: min(70px, 21vh) !important;
+    width: auto !important;
+    object-fit: contain !important;
+  }
+}
