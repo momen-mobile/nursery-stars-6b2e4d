@@ -1317,3 +1317,12 @@ body.kg-playing .app.has-dock { padding-bottom: 0 !important; }
   .kg-engine.kg-engine .kg-view:has(.drawwrap) > .drawmain > .drawwrap canvas {
     max-height: none; height: 100%; }
 }
+
+/* landscape: draw screen budget — question one line, palette and clear at 32px, tighter gaps */
+@media (orientation: landscape) {
+  .kg-engine.kg-engine .kg-view:has(.drawwrap) { gap: 3px; }
+  .kg-engine.kg-engine .kg-view:has(.drawwrap) > .question { font-size: 12px; line-height: 1.25; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kg-engine.kg-engine .kg-view:has(.drawwrap) > .palette { min-height: 32px; height: 32px; gap: 4px; }
+  .kg-engine.kg-engine .kg-view:has(.drawwrap) > .palette > button { width: 32px; height: 32px; min-width: 32px; min-height: 32px; padding: 0; }
+  .kg-engine.kg-engine .kg-view:has(.drawwrap) > .mini { min-height: 32px; height: 32px; padding: 2px 14px; font-size: 14px; }
+}
