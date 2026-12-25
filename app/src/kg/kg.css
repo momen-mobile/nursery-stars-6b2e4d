@@ -1310,9 +1310,9 @@ body.kg-playing .app.has-dock { padding-bottom: 0 !important; }
 
 /* landscape all heights: the draw canvas keeps a real height instead of collapsing to a strip */
 @media (orientation: landscape) {
-  .kg-engine.kg-engine .kg-view:has(.drawwrap) > .drawmain { min-height: 74px; flex: 1 1 auto; }
+  .kg-engine.kg-engine .kg-view:has(.drawwrap) > .drawmain { min-height: 66px; flex: 1 1 auto; }
   .kg-engine.kg-engine .kg-view:has(.drawwrap) > .drawmain > .drawwrap {
-    min-height: 74px; max-height: none; height: 100%; }
+    min-height: 66px; max-height: none; height: 100%; }
   .kg-engine.kg-engine .kg-view:has(.drawwrap) > .drawmain > .drawwrap img,
   .kg-engine.kg-engine .kg-view:has(.drawwrap) > .drawmain > .drawwrap canvas {
     max-height: none; height: 100%; }
@@ -1324,5 +1324,5 @@ body.kg-playing .app.has-dock { padding-bottom: 0 !important; }
   .kg-engine.kg-engine .kg-view:has(.drawwrap) > .question { flex: 0 0 auto; min-height: 16px; font-size: 12px; line-height: 1.25; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .kg-engine.kg-engine .kg-view:has(.drawwrap) > .palette { min-height: 32px; height: 32px; gap: 4px; }
   .kg-engine.kg-engine .kg-view:has(.drawwrap) > .palette > button { width: 32px; height: 32px; min-width: 32px; min-height: 32px; padding: 0; }
-  .kg-engine.kg-engine .kg-view:has(.drawwrap) > .mini { min-height: 32px; height: 32px; padding: 2px 14px; font-size: 14px; }
+  .kg-engine.kg-engine .kg-view:has(.drawwrap) > .mini { min-height: 30px; height: 30px; padding: 2px 14px; font-size: 14px; }
 }
