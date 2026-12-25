@@ -1307,3 +1307,13 @@ body.kg-playing .app.has-dock { padding-bottom: 0 !important; }
     margin: 0 !important; align-self: center !important; object-fit: contain !important;
   }
 }
+
+/* landscape all heights: the draw canvas keeps a real height instead of collapsing to a strip */
+@media (orientation: landscape) {
+  .kg-engine.kg-engine .kg-view:has(.drawwrap) > .drawmain { min-height: 96px; flex: 1 1 auto; }
+  .kg-engine.kg-engine .kg-view:has(.drawwrap) > .drawmain > .drawwrap {
+    min-height: 96px; max-height: none; height: 100%; }
+  .kg-engine.kg-engine .kg-view:has(.drawwrap) > .drawmain > .drawwrap img,
+  .kg-engine.kg-engine .kg-view:has(.drawwrap) > .drawmain > .drawwrap canvas {
+    max-height: none; height: 100%; }
+}
