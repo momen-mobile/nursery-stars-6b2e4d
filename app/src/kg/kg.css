@@ -1188,6 +1188,18 @@ body.kg-playing .app.has-dock { padding-bottom: 0 !important; }
   }
 }
 
+/* landscape round 8: activity card is a flex column; the row takes the space left by the go button */
+@media (orientation: landscape) {
+  .kg-engine.kg-engine .kg-player > .stage-card { display: flex; flex-direction: column; overflow: hidden; }
+  .kg-engine.kg-engine .kg-player > .stage-card .kg-view {
+    display: flex; flex-direction: column; gap: 6px; flex: 1 1 auto; min-height: 0; overflow: hidden;
+  }
+  .kg-engine.kg-engine .kg-player > .stage-card .kg-view > .go { flex: 0 0 auto; align-self: center; }
+  .kg-engine.kg-engine .kg-player > .stage-card .kg-view > .cards { flex: 0 1 auto; min-height: 0; }
+  .kg-engine.kg-engine .kg-player > .stage-card .kg-view > .cards.pics { flex: 1 1 auto; min-height: 0; height: auto; }
+  .kg-engine.kg-engine .kg-player > .stage-card .kg-view > .cards.pics .card { height: 100%; min-height: 0; }
+}
+
 /* landscape round 7: cells in a cards row clip their own overflow; inner images shrink to fit */
 @media (orientation: landscape) {
   .kg-engine.kg-engine .kg-view:has(.cards.pics) .cards.pics > * { overflow: hidden; }
