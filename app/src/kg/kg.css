@@ -1187,3 +1187,11 @@ body.kg-playing .app.has-dock { padding-bottom: 0 !important; }
     object-fit: contain !important;
   }
 }
+
+/* landscape round 7: cells in a cards row clip their own overflow; inner images shrink to fit */
+@media (orientation: landscape) {
+  .kg-engine.kg-engine .kg-view:has(.cards.pics) .cards.pics > * { overflow: hidden; }
+  .kg-engine.kg-engine .kg-view:has(.cards.pics) .cards.pics > * > img {
+    max-height: 46px !important; min-height: 0 !important; width: auto !important; max-width: 100% !important; object-fit: contain !important;
+  }
+}
