@@ -1146,3 +1146,26 @@ body.kg-playing .app.has-dock { padding-bottom: 0 !important; }
   .kg-engine.kg-engine .kg-view:has(.hintbox) > .hintbox { flex: 0 0 auto !important; margin-bottom: 0 !important; }
   .kg-engine.kg-engine .kg-view:has(.hintbox) > *:not(.hintbox) { flex: 0 1 auto; min-height: 0; }
 }
+
+/* قرارات مومن 2026-12-25: نص عربي يمين دايمًا، صور واضحة بحد أدنى 120×100، الوحدات صف واحد */
+@media (orientation: landscape) {
+  .kg-engine.kg-engine .concept, .kg-engine.kg-engine .concept .say, .kg-engine.kg-engine .question,
+  .kg-engine.kg-engine .hintbox, .kg-engine.kg-engine .stage-card { text-align: right !important; direction: rtl; }
+  .kg-engine.kg-engine .concept .cimg { min-height: 0; }
+  .kg-engine.kg-engine .concept .cimg .opic { max-height: min(40svh, 160px) !important; }
+  .kg-engine.kg-engine .kg-units { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .kg-engine.kg-engine .opic[data-big]:not(.drawref) { min-width: 120px; min-height: 100px; }
+}
+@media (orientation: portrait) {
+  .kg-engine.kg-engine .concept, .kg-engine.kg-engine .concept .say, .kg-engine.kg-engine .question,
+  .kg-engine.kg-engine .hintbox { text-align: right !important; direction: rtl; }
+  .kg-engine.kg-engine .opic[data-big]:not(.drawref) { min-width: 120px; min-height: 100px; }
+}
+
+/* شبكة الوحدات صف واحد (٣ كروت على السطر) — الشاشة دى مش جوه .kg-engine */
+@media (orientation: landscape) {
+  .kg-units { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 10px !important; }
+  .kg-unit { padding: 10px 12px !important; }
+  .kg-unit-title { font-size: 14px !important; }
+  .kg-unit-sub { font-size: 11px !important; }
+}

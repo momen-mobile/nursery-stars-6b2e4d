@@ -84,7 +84,9 @@ function Img({ src, className = "", alt = "" }) {
   const [bad, setBad] = useState(false);
   if (!src) return null;
   if (bad) return <span className={"opic ph " + className} aria-label={alt}>🖼</span>;
-  return <img className={"opic " + className} src={mirror(src)} alt={alt} loading="lazy" draggable="false" onError={() => setBad(true)} />;
+  return <img className={"opic " + className} src={mirror(src)} alt={alt} loading="lazy" draggable="false"
+    onLoad={(e) => { const i = e.currentTarget; if (i.naturalWidth >= 200) i.setAttribute("data-big", "1"); }}
+    onError={() => setBad(true)} />;
 }
 
 /* الخانة: صورة من المحتوى، أو نص (حرف/مقطع) لما المحتوى نص */
