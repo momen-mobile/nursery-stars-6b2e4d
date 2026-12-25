@@ -1216,3 +1216,94 @@ body.kg-playing .app.has-dock { padding-bottom: 0 !important; }
   .kg-engine.kg-engine .kg-player .kg-stagewrap > .stage-card:not(.start) > .kg-view:has(.cards.pics) > .qimgwrap { display: none; }
   .kg-engine.kg-engine .kg-player .kg-stagewrap > .stage-card:not(.start) > .kg-view > .cards.pics { min-height: 112px; }
 }
+
+/* landscape: item image dominates the cards.pics cell, slot stays small, row stays 112px */
+@media (orientation: landscape) {
+  .kg-engine.kg-engine .kg-view:has(.cards.pics) .cards.pics > * > img {
+    height: 60px !important; max-height: 60px !important; min-height: 0 !important;
+    width: auto !important; max-width: 100% !important; object-fit: contain !important; flex: 0 1 auto;
+  }
+  .kg-engine.kg-engine .kg-view:has(.cards.pics) .cards.pics > * .slot {
+    flex: 0 0 34px !important; height: 34px !important; min-height: 34px !important; max-height: 34px !important;
+  }
+}
+@media (orientation: landscape) and (max-height: 400px) {
+  .kg-engine.kg-engine .kg-player .kg-stagewrap > .stage-card:not(.start) > .kg-view > .cards.pics { min-height: 112px !important; }
+}
+
+/* landscape: item image dominates the cards.pics cell (player is NOT inside .kg-engine on every screen) */
+@media (orientation: landscape) {
+  .kg-player > .kg-stagewrap > .stage-card:not(.start) > .kg-view > .cards.pics > .card > img,
+  .kg-player > .kg-stagewrap > .stage-card:not(.start) > .kg-view > .cards.pics > * > img {
+    height: 60px !important; max-height: 60px !important; min-height: 0 !important;
+    width: auto !important; max-width: 100% !important; object-fit: contain !important; flex: 0 1 auto !important;
+  }
+  .kg-player > .kg-stagewrap > .stage-card:not(.start) > .kg-view > .cards.pics > * > .slot {
+    flex: 0 0 34px !important; height: 34px !important; min-height: 34px !important; max-height: 34px !important;
+  }
+}
+
+@media (orientation: landscape) {
+  .kg-player > .kg-stagewrap > .stage-card:not(.start) > .kg-view > .cards.pics > .card > img,
+  .kg-player > .kg-stagewrap > .stage-card:not(.start) > .kg-view > .cards.pics > * > img {
+    width: 64px !important; min-width: 0 !important; max-width: 100% !important;
+    height: 60px !important; min-height: 0 !important; max-height: 60px !important;
+    aspect-ratio: auto !important; object-fit: contain !important;
+  }
+}
+
+@media (orientation: landscape) {
+  .kg-player > .kg-stagewrap > .stage-card:not(.start) > .kg-view > .cards.pics > .card > img,
+  .kg-player > .kg-stagewrap > .stage-card:not(.start) > .kg-view > .cards.pics > * > img {
+    flex: 0 0 auto !important; align-self: center !important;
+    width: 64px !important; min-width: 0 !important; max-width: 100% !important;
+    height: 60px !important; min-height: 60px !important; max-height: 60px !important;
+    object-fit: contain !important;
+  }
+}
+
+@media (orientation: landscape) {
+  .kg-player > .kg-stagewrap > .stage-card:not(.start) > .kg-view > .cards.pics > * {
+    overflow: hidden !important; justify-content: center !important; align-items: center !important;
+  }
+  .kg-player > .kg-stagewrap > .stage-card:not(.start) > .kg-view > .cards.pics > .card > img,
+  .kg-player > .kg-stagewrap > .stage-card:not(.start) > .kg-view > .cards.pics > * > img {
+    height: 56px !important; min-height: 0 !important; max-height: 56px !important;
+    width: auto !important; min-width: 0 !important; max-width: 100% !important;
+    flex: 0 0 auto !important; object-fit: contain !important;
+  }
+}
+
+@media (orientation: landscape) {
+  .kg-player > .kg-stagewrap > .stage-card:not(.start) > .kg-view > .cards.pics > .card > img,
+  .kg-player > .kg-stagewrap > .stage-card:not(.start) > .kg-view > .cards.pics > * > img {
+    align-self: flex-start !important; margin-top: 2px !important;
+  }
+}
+
+@media (orientation: landscape) {
+  .kg-player > .kg-stagewrap > .stage-card:not(.start) > .kg-view > .cards.pics > * {
+    justify-content: flex-start !important; padding: 4px !important;
+  }
+  .kg-player > .kg-stagewrap > .stage-card:not(.start) > .kg-view > .cards.pics > .card > img,
+  .kg-player > .kg-stagewrap > .stage-card:not(.start) > .kg-view > .cards.pics > * > img {
+    margin-top: 0 !important;
+  }
+}
+
+/* landscape: slot 30px, item image 56px fully visible, cell tall enough to hold both */
+@media (orientation: landscape) {
+  .kg-player > .kg-stagewrap > .stage-card:not(.start) > .kg-view > .cards.pics > * {
+    max-height: 108px !important; height: 100% !important; justify-content: flex-start !important;
+    padding: 4px !important; gap: 6px !important; overflow: hidden !important;
+  }
+  .kg-player > .kg-stagewrap > .stage-card:not(.start) > .kg-view > .cards.pics > *::before {
+    width: 26px !important; height: 26px !important; border-width: 2px !important; flex: 0 0 auto !important;
+  }
+  .kg-player > .kg-stagewrap > .stage-card:not(.start) > .kg-view > .cards.pics > .card > img,
+  .kg-player > .kg-stagewrap > .stage-card:not(.start) > .kg-view > .cards.pics > * > img {
+    height: 56px !important; min-height: 0 !important; max-height: 56px !important;
+    width: auto !important; max-width: 100% !important; flex: 0 0 auto !important;
+    margin: 0 !important; align-self: center !important; object-fit: contain !important;
+  }
+}
