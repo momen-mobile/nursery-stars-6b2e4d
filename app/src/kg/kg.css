@@ -1169,3 +1169,10 @@ body.kg-playing .app.has-dock { padding-bottom: 0 !important; }
   .kg-unit-title { font-size: 14px !important; }
   .kg-unit-sub { font-size: 11px !important; }
 }
+
+/* الصور الكبيرة جوه خلايا الاختيارات/البِنز تسيب مكان للاسم وتفضل جوه الكارت */
+@media (orientation: landscape) {
+  .kg-engine.kg-engine .answers .opic[data-big], .kg-engine.kg-engine .cards .opic[data-big],
+  .kg-engine.kg-engine .pool .opic[data-big], .kg-engine.kg-engine .slots .opic[data-big],
+  .kg-engine.kg-engine .bins .opic[data-big], .kg-engine.kg-engine .bin .opic[data-big] { min-height: 70px !important; }
+}
