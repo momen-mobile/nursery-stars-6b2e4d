@@ -1329,3 +1329,31 @@ body.kg-playing .app.has-dock { padding-bottom: 0 !important; }
   .kg-engine.kg-engine .kg-view:has(.drawwrap) > .mini { margin: 0; }
   .kg-engine.kg-engine .kg-view:has(.drawwrap) > .palette { margin: 0; }
 }
+
+/* exercise images: make the cell image the dominant element (cards/match/answers) */
+@media (orientation: landscape) {
+  .kg-player > .kg-stagewrap > .stage-card:not(.start) > .kg-view > .cards.pics > .card > img,
+  .kg-player > .kg-stagewrap > .stage-card:not(.start) > .kg-view .match .ans .opic {
+    height: 88px !important; min-height: 88px !important; max-height: 88px !important;
+    width: auto !important; min-width: 0 !important; max-width: 100% !important;
+    flex: 0 0 auto !important; object-fit: contain !important;
+  }
+  .kg-player > .kg-stagewrap > .stage-card:not(.start) > .kg-view .answers .ans .opic {
+    height: 74px !important; min-height: 74px !important; max-height: 74px !important;
+    width: auto !important; min-width: 0 !important; max-width: 100% !important; object-fit: contain !important;
+  }
+}
+
+@media (orientation: landscape) {
+  .kg-player > .kg-stagewrap > .stage-card:not(.start) > .kg-view .answers .ans .opic {
+    height: auto !important; min-height: 0 !important; max-height: 78px !important;
+    width: 100% !important; max-width: 100% !important; object-fit: contain !important;
+  }
+}
+
+@media (orientation: landscape) {
+  .kg-player > .kg-stagewrap > .stage-card:not(.start) > .kg-view .match .ans .opic {
+    height: 62px !important; min-height: 62px !important; max-height: 62px !important;
+    width: auto !important; max-width: 100% !important; object-fit: contain !important;
+  }
+}
